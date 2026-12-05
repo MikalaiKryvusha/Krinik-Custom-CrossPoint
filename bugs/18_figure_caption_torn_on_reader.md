@@ -12,7 +12,7 @@
 
 **Status:** 🔴 OPEN · **Severity:** S1 (the owner's trust: «чиним две недели это» · «отвратительная работа») ·
 **Version/build:** `cp-2.0.0-kccp-1.1.4-debug3` (firmware `fc97043d`) on his X4 Pro, his GEB copy, his settings ·
-**When/context:** 2026-11-20 17:33–17:36 +03:00, minutes after debug3 reached his card · **Fixing:** this session
+**When/context:** 2026-11-20 17:33–17:36 +03:00, minutes after debug3 reached his card · **Fixing:** next firmware session following the 2026-12-06 handoff
 
 ## Goal vector
 
@@ -57,6 +57,10 @@ caption, and a black-and-white figure (15, 17) opens in the viewer clean.
 - H3 (measured): the detector's white ≥ 50 % misses dark-heavy black-and-white drawings.
 
 ## Fix plan
+
+The 2026-12-05 cleanup moved the workspace `.tmp` to the Windows Recycle Bin. The old `.tmp/kel_out3/` bound EPUB,
+`.tmp/b18_geb_*` cards, and `.tmp/b18_runs/` output paths are absent from the workspace. Recover the selected inputs
+from the bin or recreate them from the owner's local EPUB and settings before replaying the simulator runs above.
 
 1. The run on both books: reproduce the torn caption on the original book; observe the bound book.
 2. C1 in the firmware's figure group: a caption longer than what fits keeps ≥ 2 lines with the picture (independent

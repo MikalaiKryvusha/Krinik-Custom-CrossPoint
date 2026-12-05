@@ -1,39 +1,25 @@
 # STATUS — Krinik Custom CrossPoint (KCCP)
 
-Updated 2026-11-20 17:42 +03:00 (the 17:03 chat's closing: debug3 on the card, bug 18 opened, the BMP work parked). Licence: MIT (owner, 2026-11-08: «как у оригинального CP, или MIT»); fonts OFL, firmware images GPLv3.
+Updated 2026-12-06 00:02 +03:00 (KAIF 2.10 and firmware handoff). Licence: MIT (owner, 2026-11-08: «как у оригинального CP, или MIT»); fonts OFL, firmware images GPLv3.
  Moved off the owner's laptop, where it lived as a loose folder (`~/Xteink`) beside an unrelated
 work project. From now on it is a standalone project.
 
 ## Where to continue
 
 - **KAIF 2.10 stable (v2.10).** The pinned release and signed rehearsal receipt carried the RC2 deployment forward. `update-verify` passed. The same two localized files merged in both runs. The release ends automatic context refresh at the first measured 75% of a Codex thread, and reserves real local rule conflicts for owner review. A fresh Codex thread on the trusted lowercase drive spelling observed the hook. The two new registrations, PreToolUse and automatic PreCompact, await trust in Codex. See the [field report](reports/KAIF_UPDATES/KCCP_KAIF_2.10_UPDATE_REPORT.md).
+- **Handover.** Resume firmware work in the next chat (owner's decision in [Project History](PROJECT_HISTORY.md#2026-12-06--kaif-210-migration-and-firmware-handoff)). The firmware checkout is `wip/kccp-1.1.4` at `fc97043d` (debug3). Start with bug 18. Restore the scratch fixtures from the Windows Recycle Bin or regenerate them from the owner's book and settings. Replay both book variants on the simulator. The archived November 20 handover records the parked BMP work and the debug3 test evidence.
+  KNOWLEDGE: accepted Codex window thresholds → [HOUSE_RULES П6](HOUSE_RULES.md#п6-пороги-контекстного-окна-kaif-210). Recovery of ignored scratch inputs after whole-directory cleanup → [EXPERIENCE.md](EXPERIENCE.md), EXP-0047, and bug 18.
 - **FIRST — bug 18 (S1, the owner's trust)** `bugs/18_figure_caption_torn_on_reader.md`: on debug3 the owner met figure 15
   dirty and the captions of figures 17 and 18 torn from their pictures — `[OWNER] 2026-11-20 17:34 · chat: «чиним две
   недели это»` · 17:36 «отвратительная работа» and his rule: a long caption keeps ≥ 2 lines on the picture's page, the rest
   carried. Found: (1) his card holds the OLD GEB (no caption binding); the linter's bound book
-  `.tmp/kel_out3/Дуглас Хофштадтер. Гёдель, Эшер, Бах. Эта бесконечная гирлянда.epub` (2026-11-18) was NEVER copied to the
+  `.tmp/kel_out3/Дуглас Хофштадтер. Гёдель, Эшер, Бах. Эта бесконечная гирлянда.epub` (2026-11-18, restore or rebuild) was NEVER copied to the
   card — **to the card, not copied yet** (EXP-0046); on the simulator with his settings the bound book keeps figures 17
   and 18 with their captions (figure 18 shrunk, 4 caption lines under it, the rest carried — show him the shrink);
   (2) the detector misses dark-heavy line art: figure 15 `i_019` white 47.1 %, figure 17 `i_021` white 42.1 % vs
   `kMinWhitePercent` 50. Do, in order: a detector rule measured over all 174 GEB pictures (`«white ≥ black»` rejected —
   misses `i_021`, lets in the halftone `i_144`), flipped pictures shown to him; then the bound book + a new image to his
   card in one visit (the grep of HOUSE_RULES «Сборка под читалку» before ejecting).
-- **The 2026-11-20 17:03 chat — closed 2026-11-20 17:42 +03:00** on `[OWNER] 2026-11-20 17:37–17:39 · chat: «закрывай нахуй
-  чат. продолжим в новом. Я недоволен.» · «с церемониями» · «БЕЗ СУДЕЙСТВА!» · «НО МЯГКО!»` — full ceremonies, the judge pass
-  skipped on his word (it stays a debt). Done: idea 14 (filter + N) merged into `wip/kccp-1.1.4` → `fc97043d` = debug3;
-  host suite 1008 no new failure; smoke + viewer cases — `testcases/reports/2026-11-20_kccp114_debug3.md`; image
-  `firmware-builds/cp-2.0.0-kccp-1.1.4-debug3.bin` (SHA256 `5b13f6dc…`, 83.3 % of app0) on his card `/.firmware/` 17:24
-  (hash equal), ejected; the stands' `settings.json` refreshed from his card. **In work, NOT built:** idea 14 point 1 (BMP in
-  the viewer) — firmware `76eb0688` + `ee134d23` on the local branch `wip/kccp-idea14-bmp` (from `fc97043d`; the 1.1.4
-  checkout stays on `fc97043d`); the independent review ran, no BLOCKER/MAJOR, 9 findings to apply first — listed in
-  `ideas/14_viewer_smart_filter_bw_lowres.md` → «State at the 2026-11-20 17:03 chat's close»; BMP stand cards
-  `.tmp/b17_bmp_{016_on,016_off,140_on}`, compare `.tmp/bug17/compare_view_cache_file.py`, cases 10–14 in
-  `testcases/TC_idea14_smart_filter.md`. This repo pushed 2026-11-20 17:45 +03:00 (`50082d4..d8f9d9d`) on `[OWNER] 2026-11-20
-  17:44 · chat: «разрешаю пуш»` (the classifier had refused it at 17:19); firmware branches local (П3).
-  KNOWLEDGE: the BMP converter (internal map — `adjustPixel` is a no-op, Atkinson whitens ≥ 150); `BmpToBmpTest` builds on
-  Windows (known list); the `sim_run` WAIT-time trap and the card-visit grep (HOUSE_RULES); EXP-0044 (the clock placeholder
-  ⟦ ⟧ is U+27E6/27E7), EXP-0045 (the closing mode by urgency words only), EXP-0046 (a fix on the device is done only on the
-  device); bug 18's forensics.
 - **The repo's GitHub issues #1–#4 (filed 2026-11-11, never tracked in `bugs/` or here)** — checked against the code
   2026-11-20 15:39 +03:00 on the owner's question «из этого мы всё починили?»: #1 (Library duplicates / stale book cache after
   USB Drive) not fixed — `UsbDriveActivity::onExit` marks nothing, the EPUB cache is keyed by path only; #2 (`text-align:
@@ -44,7 +30,7 @@ work project. From now on it is a standalone project.
 - **Idea 14 — next, in order** (the owner's words 16:30–16:52, idea 14 «N by content, not by scale»):
   1. BMP in the full-screen viewer gets the filter and N too — `[OWNER] 2026-11-20 16:30 · chat: «нет, чистим всё в
      полноэкранном вьювере. Это работа с рендером изображения во вьювере»` (`BmpToBmpConverter`, `Bitmap::readRowGray`).
-     In work: `wip/kccp-idea14-bmp` `ee134d23`, not built — the review's findings first (the 17:03 block above).
+     In work: `wip/kccp-idea14-bmp` `ee134d23`, not built — the review's findings first (see the 17:03 handover in `PROJECT_HISTORY.md`).
   2. N by content: text and diagrams → N, drawings with hatching → the bilinear — `[OWNER] 2026-11-20 16:52 · chat: «1
      справа луче, так как это рисунок, не чертеж · 2 слева лучше, так как это текста · 3 слева лучше, так как мелкие
      текста»`; a third detector class (recon → GEB mock-up → his eye); the `[AI]` ×2 minimum goes.
@@ -84,12 +70,9 @@ work project. From now on it is a standalone project.
   HOUSE_RULES П5 item 6 (the pre-release order); `tools/shot_rows.py`; `shot_diff … 32` in landscape (HOUSE_RULES); the
   internal map (ReaderToolbarUi, Page.{h,cpp}, the squeeze); the flash report.
 
-- **DEBT — the closing judge pass of the 2026-11-18 08:44 chat** was skipped on the owner's word `[OWNER] 2026-11-18 10:41 ·
-  chat: «пока этот чат закрывать. Сразу после твоего суб-агента, без судейства»` — the next `/end-chat-soft` runs
-  `/fable-judge` over this chat's claims (the 1.1.4 block below, the two run reports of 2026-11-18, the linter `6343dcc`).
-  content); the stand row «Книга Николая на его настройках» and `tools/sim_pages.sh`, `tools/park_runs.sh`,
-  `tools/kel_tests.sh`, `TARGETS=` of `tools/host_tests.sh`; EXPERIENCE 0037–0039; the maps (BlockStyle heading keep, the
-  shade model, `epub-linter/`); researches on FB2 converters and the update channel; ideas 11–13.
+- **Firmware verification debt.** The 2026-11-18 08:44 chat's closing judge pass was deferred on `[OWNER] 2026-11-18 10:41 ·
+  chat: «пока этот чат закрывать. Сразу после твоего суб-агента, без судейства»`. On 2026-12-06 the two November 18 run reports
+  and linter commit `6343dcc` were located, and the original reports explicitly record their simulator scope. A full replay still needs the scratch fixtures. The November 20 debug3 closing judgement also remains in the archived handover.
 
 - **Moved (STATUS trim 10):** the GEB proofreading record of 2026-11-18 (its book is bug 18's first step), the trim-8 pointer and the 2026-11-18 chat's KNOWLEDGE line → `PROJECT_HISTORY.md` → «STATUS trim 10».
 - **Epic 16 «FB2 → EPUB converter» — the owner's word 2026-11-18 09:45** (`ideas/04`, verbatim): PC prototype first (a

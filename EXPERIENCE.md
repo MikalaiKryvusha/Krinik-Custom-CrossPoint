@@ -59,7 +59,7 @@
 >      field-dropped-in-rebuild, shared-machine-not-checked, ritual-run-by-hand,
 >      overwrote-tracked, tool-crash, false-defect, wrong-directory, missing-dependency, own-process-killed,
 >      wrote-outside-project, suite-not-run, owner-as-tester, guessed-instead-of-measured, fixture-not-real-data,
-     owner-word-misread -->
+     owner-word-misread, scratch-fixture-availability -->
 >
 > | Class slug | The failure it names |
 > |---|---|
@@ -82,6 +82,14 @@
 > Skill: `/experience` (capture a lesson · recall relevant lessons).
 
 ## Entries
+
+### EXP-0047 · 2026-12-06 · ✅ · #scratch #test
+class: scratch-fixture-availability
+none-cheap: replay inputs include the owner's local book and settings, and the agent identifies which copies a handoff needs
+**Context:** after the workspace `.tmp` moved to the Recycle Bin, bug 18 still named its test EPUB, simulator cards and run evidence there.
+**Result:** the directory was absent after the move to the Windows Recycle Bin. The tracked reports retained their findings.
+**Lesson:** record a recovery or regeneration path for each missing replay input before handing over a task after scratch cleanup. → [bug 18](bugs/18_figure_caption_torn_on_reader.md)
+**Repro:** `Test-Path -LiteralPath '.tmp/kel_out3'` reports whether the bound book's output directory exists in the workspace.
 
 ### EXP-0046 · 2026-11-20 · ❌ · #card #delivery #owner #captions #book
 class: owner-decision-not-applied

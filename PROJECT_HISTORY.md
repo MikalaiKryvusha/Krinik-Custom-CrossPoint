@@ -27,6 +27,39 @@
 
 ## Entries (newest first)
 
+### 2026-12-06 — KAIF 2.10 migration and firmware handoff
+
+- Upgraded RC2 to the verified stable release in `3b90d29`. The [field report](reports/KAIF_UPDATES/KCCP_KAIF_2.10_UPDATE_REPORT.md) records the release hashes, rehearsal, checks, and new Codex registrations pending trust. The owner's accepted thresholds are in HOUSE_RULES П6 (`4f409b8`).
+- `[OWNER]` 2026-12-05 23:56 +03:00 · chat: «удали `.tmp`  , разрешаю». The folder went to the Windows Recycle Bin and was absent after the operation. Bug 18 records how to recover its fixtures.
+- `[OWNER]` 2026-12-06 00:00 +03:00 · chat: «работа выполнена, чат можем закрывать? и в новом продолжим делать прошивку?» Firmware was at `fc97043d` on `wip/kccp-1.1.4` at handoff.
+
+### 2026-12-06 - STATUS trim: November 18 knowledge pointers
+
+  content); the stand row «Книга Николая на его настройках» and `tools/sim_pages.sh`, `tools/park_runs.sh`,
+  `tools/kel_tests.sh`, `TARGETS=` of `tools/host_tests.sh`; EXPERIENCE 0037–0039; the maps (BlockStyle heading keep, the
+  shade model, `epub-linter/`); researches on FB2 converters and the update channel; ideas 11–13.
+
+### 2026-12-06 - STATUS trim: 2026-11-20 17:03 handover
+
+Moved verbatim from `STATUS.md`.
+
+- **The 2026-11-20 17:03 chat — closed 2026-11-20 17:42 +03:00** on `[OWNER] 2026-11-20 17:37–17:39 · chat: «закрывай нахуй
+  чат. продолжим в новом. Я недоволен.» · «с церемониями» · «БЕЗ СУДЕЙСТВА!» · «НО МЯГКО!»` — full ceremonies, the judge pass
+  skipped on his word (it stays a debt). Done: idea 14 (filter + N) merged into `wip/kccp-1.1.4` → `fc97043d` = debug3;
+  host suite 1008 no new failure; smoke + viewer cases — `testcases/reports/2026-11-20_kccp114_debug3.md`; image
+  `firmware-builds/cp-2.0.0-kccp-1.1.4-debug3.bin` (SHA256 `5b13f6dc…`, 83.3 % of app0) on his card `/.firmware/` 17:24
+  (hash equal), ejected; the stands' `settings.json` refreshed from his card. **In work, NOT built:** idea 14 point 1 (BMP in
+  the viewer) — firmware `76eb0688` + `ee134d23` on the local branch `wip/kccp-idea14-bmp` (from `fc97043d`; the 1.1.4
+  checkout stays on `fc97043d`); the independent review ran, no BLOCKER/MAJOR, 9 findings to apply first — listed in
+  `ideas/14_viewer_smart_filter_bw_lowres.md` → «State at the 2026-11-20 17:03 chat's close»; BMP stand cards
+  `.tmp/b17_bmp_{016_on,016_off,140_on}`, compare `.tmp/bug17/compare_view_cache_file.py`, cases 10–14 in
+  `testcases/TC_idea14_smart_filter.md`. This repo pushed 2026-11-20 17:45 +03:00 (`50082d4..d8f9d9d`) on `[OWNER] 2026-11-20
+  17:44 · chat: «разрешаю пуш»` (the classifier had refused it at 17:19); firmware branches local (П3).
+  KNOWLEDGE: the BMP converter (internal map — `adjustPixel` is a no-op, Atkinson whitens ≥ 150); `BmpToBmpTest` builds on
+  Windows (known list); the `sim_run` WAIT-time trap and the card-visit grep (HOUSE_RULES); EXP-0044 (the clock placeholder
+  ⟦ ⟧ is U+27E6/27E7), EXP-0045 (the closing mode by urgency words only), EXP-0046 (a fix on the device is done only on the
+  device); bug 18's forensics.
+
 ### 2026-11-20 — STATUS trim 10: the 14:14 and 17:03 chats closing (idea 14 into 1.1.4, debug3 to the card, bug 18)
 
 Moved verbatim from `STATUS.md` → «Where to continue» by the 17:03 chat's `/end-chat-soft`.
