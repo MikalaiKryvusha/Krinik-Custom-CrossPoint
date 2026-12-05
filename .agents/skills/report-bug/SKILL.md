@@ -1,6 +1,7 @@
 ---
 name: report-bug
-description: File a bug document in bugs/ by the project's rules, when the agent hits a defect during development/testing (a crash, wrong behavior, regression, library defect). The agent keeps its OWN bug backlog — one md per noticed bug, by the canon of the existing bugs/ docs. Branches for a defect of the KAIF framework ITSELF (a doc/skill/machinery rake) — bugs/KAIF/ with templates A/B, dedup against existing tickets, origin delivery by tracking mode. Invoked by the agent when it finds a bug (including inside autoloops) AND by the human ("file a bug", "report this bug", "report-bug", "write this bug down", "заведи баг", "зарепорти баг").
+description: >-
+  File a bug document in bugs/ by the project's rules, when the agent hits a defect during development/testing (a crash, wrong behavior, regression, library defect). The agent keeps its OWN bug backlog — one md per noticed bug, by the canon of the existing bugs/ docs. Branches for a defect of the KAIF framework ITSELF (a doc/skill/machinery rake) — bugs/KAIF/ with templates A/B, dedup against existing tickets, origin delivery by tracking mode. Invoked by the agent when it finds a bug (including inside autoloops) AND by the human ("file a bug", "report this bug", "report-bug", "write this bug down", "заведи баг", "зарепорти баг"). Trigger aliases (ru): «заведи баг», «зарепорти баг», «запиши этот баг»
 ---
 
 # /report-bug — file a bug document in bugs/ (the agent keeps its own bug backlog)
@@ -217,7 +218,7 @@ language's headings and labels — `node .kaif/tools/kaif-testrun-lint.mjs bug -
 
 4. **Record in the backlog/process:**
    - If important/blocking — a short line in `STATUS.md`.
-   - Commit (in autoloops, by the usual discipline): run `git add -A, then git commit -m "<msg>", then git push — each its own tool call` with `<msg>` = `docs(bugNN): …`.
+   - Commit (in autoloops, by the usual discipline): run `git add -- <each intended path>, then git diff --cached --stat, then git commit -m "<msg>", then git push — each its own tool call` with `<msg>` = `docs(bugNN): …`.
 
 5. **Lifecycle:** while open — file WITHOUT `DONE`. When CONFIRMED closed (fixed and verified) — rename
    `git mv bugs/NN_x.md bugs/NN_DONE_x.md` and append a `## ✅ STATUS: DONE (date + time)` section (what was

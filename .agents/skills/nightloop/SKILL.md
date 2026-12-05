@@ -59,7 +59,7 @@ Until one fires — don't stop, don't wait for confirmations, work.
    approach-level lesson to `EXPERIENCE.md` after a meaningful success/failure (skill: `/experience`). Then say the knowledge line:
    `KNOWLEDGE: <what the item taught about the project · the document it is written in>` or `KNOWLEDGE: nothing new` (2.10, epic MM).
 6. **Commit and PUSH** (per `AGENT_GUIDE.md`): after each finished task or every ~20–30 minutes.
-   `git add -A, then git commit -m "<msg>", then git push — each its own tool call`. **The one-step rule:** one meaningful change = one full gate run = one commit —
+   `git add -- <each intended path>, then git diff --cached --stat, then git commit -m "<msg>", then git push — each its own tool call`. **The one-step rule:** one meaningful change = one full gate run = one commit —
    no batch commits (a big diff can't be honestly reviewed; a judged failure rolls back one file, not a
    night). `/fable-judge` pass before every push.
 7. **Short chat report** (1–3 lines): so in the morning the human sees the progress.

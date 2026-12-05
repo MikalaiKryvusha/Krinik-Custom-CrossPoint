@@ -80,8 +80,7 @@ without those resources.
    `ideas/*`; update `STATUS.md`. After a meaningful success or failure, append the approach-level lesson
    to `EXPERIENCE.md` (skill: `/experience`) — don't wait for the human. Then say the knowledge line:
    `KNOWLEDGE: <what the item taught about the project · the document it is written in>` or `KNOWLEDGE: nothing new` (2.10, epic MM).
-10. **Commit** a small commit (don't lose progress): `git add -A, then git commit -m "<msg>", then git push — each its own tool call` (style from `AGENT_GUIDE.md`,
-   with the Co-Authored-By trailer). **The one-step rule:** one meaningful change = one full gate run
+10. **Commit** a small commit (don't lose progress): `git add -- <each intended path>, then git diff --cached --stat, then git commit -m "<msg>", then git push — each its own tool call` (style from `AGENT_GUIDE.md`). **The one-step rule:** one meaningful change = one full gate run
    (build + tests + checks) = one commit — never batch half a day of work into one commit: a big diff
    can't be honestly reviewed even by its author, and when the judge finds trouble, the rollback is one
    file instead of a session. `git diff --stat` before committing — anything you didn't intend, stop.

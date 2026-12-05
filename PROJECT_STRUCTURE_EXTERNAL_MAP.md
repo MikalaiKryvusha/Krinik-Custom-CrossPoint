@@ -31,7 +31,9 @@ KCCP/                         # the reader workspace — NO firmware source here
 ├── STATUS.md · GOAL.md · MASTER_PLAN.md · AGENT_GUIDE.md …   # KAIF canon (KAIF_FRAMEWORK.md lists it)
 ├── plans/ ideas/ bugs/ homeworks/ reports/   # KAIF working dirs (each with its README)
 ├── testcases/                # case sets TC_<feature>.md + reports/<date>_<work>.md (run reports, kaif-testrun-lint)
-├── .kaif/ · .claude/ .agents/ .grok/ .cline/ .roo/   # KAIF machinery and agent skills
+├── .kaif/                    # KAIF machinery and shared templates
+│   └── skills-canonical/     # source that kaif-core.mjs sync copies to agent skill directories
+├── .claude/ · .agents/ · .grok/ · .cline/ · .roo/   # per-agent skill copies
 ├── simulator/                # (ignored) clone of MikalaiKryvusha/crosspoint-simulator, branch windows (native Windows port)
 ├── epub-linter/              # (ignored) sub-project: clone of MikalaiKryvusha/Krinik-EPUB-Linter (Python CLI that checks and
 │                             #   repairs the owner's books; developed here, lives in its own GitHub repo)

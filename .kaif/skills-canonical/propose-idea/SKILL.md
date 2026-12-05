@@ -1,6 +1,6 @@
 ---
 name: propose-idea
-description: Propose an idea/feature/improvement that aligns with the project's master plan and the human's vision, filed as a separate md in ideas/ by the accepted rules. An idea born from the agent is an element of the product VISION, so it REQUIRES the human's approval (the agent does NOT implement it until approved). Invoked by the agent when a worthwhile idea arises (including in autoloops) AND by the human ("propose an idea", "file an idea", "propose-idea", "предложи идею", "оформи идею").
+description: Propose an idea/feature/improvement that aligns with the project's master plan and the human's vision, filed as a separate md in ideas/ by the accepted rules. An idea born from the agent is an element of the product VISION, so it REQUIRES the human's approval (the agent does NOT implement it until approved). Invoked by the agent when a worthwhile idea arises (including in autoloops) AND by the human ("propose an idea", "file an idea", "propose-idea", "предложи идею", "оформи идею"). Trigger aliases (ru): «предложи идею», «оформи идею»
 ---
 
 # /propose-idea — file an idea in ideas/ (for the human's approval)
@@ -59,7 +59,7 @@ status "awaiting approval" and is **NOT implemented until the human approves it*
 
 4. **Mark for review and do NOT implement:**
    - A line in `STATUS.md`: "❓ awaiting human review: idea NN — <one line>".
-   - Commit the document: run `git add -A, then git commit -m "<msg>", then git push — each its own tool call` with `<msg>` = `docs(ideaNN): proposal — …`.
+   - Commit the document: run `git add -- <each intended path>, then git diff --cached --stat, then git commit -m "<msg>", then git push — each its own tool call` with `<msg>` = `docs(ideaNN): proposal — …`.
    - **Do NOT start implementing** until the human explicitly approves. In an autoloop — continue with OTHER tasks.
 
 5. **After the human reacts:**

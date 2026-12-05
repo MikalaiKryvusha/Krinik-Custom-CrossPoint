@@ -1,54 +1,39 @@
 {
-  "from": "2.9",
-  "to": "2.10-rc2",
+  "from": "2.10-rc2",
+  "to": "2.10",
   "route": "core-update",
-  "source": "F:/Temp/kccp-kaif-210rc2-6dd34381/dist",
+  "source": "D:\\work\\ai_sandbox\\KCCP\\.tmp\\kaif-2.10-final-20261205\\target",
   "counters": {
-    "replaced": 19,
-    "mergedModules": 3,
-    "added": 53,
-    "kept": 45
+    "replaced": 43,
+    "mergedModules": 6,
+    "added": 1,
+    "kept": 67
   },
-  "diverged": [
-    ".kaif/tools/contour/core.mjs"
-  ],
-  "divergedModules": {
-    "AGENT_GUIDE.md": [
-      "## Project identity (CANON — use these, don't invent)",
-      "## Test harness (how the agent observes & drives the software)",
-      "## Git workflow"
-    ]
-  },
-  "ownerConvention": [
-    "STATUS.md",
-    "PROJECT_HISTORY.md",
-    "GOAL.md",
-    "MASTER_PLAN.md",
-    "PROJECT_STRUCTURE_EXTERNAL_MAP.md",
-    "PROJECT_ARCHITECTURE_INTERNAL_MAP.md",
-    "KAIF_FRAMEWORK.md"
-  ],
+  "diverged": [],
+  "divergedModules": {},
+  "ownerConvention": [],
   "verdicts": {
     "AGENT_GUIDE.md": {
       "baseFound": 31,
       "baseN": 31,
       "ceiling": 4,
       "outcome": "merged"
+    },
+    ".kaif/skills-canonical/release/SKILL.md": {
+      "baseFound": 12,
+      "baseN": 12,
+      "ceiling": 1,
+      "outcome": "merged"
     }
   },
-  "newModules": {
-    ".kaif/hooks/README.md": [
-      "### Codex installation and update",
-      "### Work-area knowledge"
-    ]
-  },
+  "newModules": {},
   "translatedFiles": [],
   "deprecations": {
     "retired": 0,
     "kept": 0
   },
-  "date": "2026-12-05T21:53:04+03:00",
-  "core": "164c9d6eda8cafa460fb517b91f0e24c71937113d6650c616db10281a43f258c",
-  "judgeVerdict": "VERIFIED WITH CAVEATS — The named rehearsal receipt matched the live mechanical pass. The original tracked paths, KCCP adaptations, marker, contour cases and framework gates were checked. Fresh Codex entry and the post-commit worktree are reported below from their own runs.",
-  "verifiedAt": "2026-12-05T21:55:59+03:00"
+  "date": "2026-12-05T23:47:45+03:00",
+  "core": "079abf1a039f50af8dd7c0aa23f7bd90d668b8d3923dd48c2082f6468cf087eb",
+  "judgeVerdict": "VERIFIED WITH CAVEATS\n\n> A CLAIM IS NEVER WIDER THAN THE OBSERVATION BEHIND IT. (`AGENT_GUIDE.md`)\n\n- GitHub identifies `v2.10` as the latest stable release. Its published SHA-256 digests match all six downloaded artifacts. The live core matches the published core byte for byte, and `.kaif/kaif.json` records stable 2.10 and source build `8575a2b46fc8` with KCCP's existing identity, language, origin and agent targets.\n- The rehearsal and live receipts differ only in timestamp. Both carry the pre-update core's SHA-256 and report the same 43 replacements, 6 module merges, 1 addition and 67 retained files. Each records the same two merged files. The logs differ only in the path used to load the rehearsal receipt.\n- All 4,222 preflight tracked paths are still present. SHA-256 comparison confirmed byte identity across project content, including the house rules, decision records, binaries and test evidence. The Claude hooks configuration is byte-identical. Codex retains its existing registrations and adds `PreToolUse` and `PreCompact` for `codex-context`. The guide merges the 75% automatic refresh cutoff, and I found no contradictory owner rule pending review. After correction, the eight affected local commit flows stage intended paths by name and inspect the staged diff without introducing co-author credit.\n- Independent live checks returned exit 0. The manifest found 118 shipped files and 194 agent artifacts. The stale-claim scan found 0 old-version assertions, the lesson and attribution checks passed, and `git diff --check` was clean.\n- Caveats. The check still reports an oversized entry read for `AGENT_GUIDE.md` and the inherited undelivered RC2 report. This independent pass covered installation, configuration and hygiene. The executor's live Codex event verifies the trusted route, while the two new registrations still await trust in the owner’s Codex client. Final `update-verify` and field report delivery follow this verdict.",
+  "verifiedAt": "2026-12-05T23:53:21+03:00"
 }

@@ -130,7 +130,7 @@ downloads.)
 ## Step 5. Commit the doc/build changes (before the release)
 
 Commit the README/docs updates so the `release: X.Y` commit is a clean version bump: run
-`git add -A, then git commit -m "<msg>", then git push — each its own tool call` with `<msg>` = `docs: README for release X.Y`.
+`git add -- <each intended path>, then git diff --cached --stat, then git commit -m "<msg>", then git push — each its own tool call` with `<msg>` = `docs: README for release X.Y`.
 
 ## Step 6. Publish (after the human's confirmation)
 

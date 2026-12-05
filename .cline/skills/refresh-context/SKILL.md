@@ -1,6 +1,6 @@
 ---
 name: refresh-context
-description: Refresh the project context — re-read the master plan and project map, the key guidance docs, walk bugs/ and plans/ (open, non-DONE) and rebuild the current backlog, then take something into work. Called by the human ("refresh context", "re-read the docs", "rebuild the backlog", "освежи контекст", "перечитай доки") AND by the agent itself periodically inside long autonomous loops (nightloop/dayloop) so it doesn't lose the big picture between iterations.
+description: Refresh the project context — re-read the master plan and project map, the key guidance docs, walk bugs/ and plans/ (open, non-DONE) and rebuild the current backlog, then take something into work. Called by the human ("refresh context", "re-read the docs", "rebuild the backlog", "освежи контекст", "перечитай доки") AND by the agent itself periodically inside long autonomous loops (nightloop/dayloop) so it doesn't lose the big picture between iterations. Trigger aliases (ru): «освежи контекст», «перечитай доки», «пересобери беклог»
 ---
 
 # /refresh-context — refresh context and rebuild the backlog
@@ -14,6 +14,14 @@ For `$refresh-context window` in Codex, run `node .kaif/hooks/context-window.mjs
 (at the KAIF origin use `framework/hooks/`). Report the measured tokens and percentage.
 Exit 1 means the measurement is below soft closure; exit 2 means no usable measurement.
 Finish this read-only request here.
+
+For an automatic refresh in Codex, run `node .kaif/hooks/codex-context.mjs --refresh-due`
+(origin: `framework/hooks/`). Exit 1 means the thread already reached 75% or saved its
+handover. Skip the ritual and continue the current task. An explicit owner request still applies.
+
+For a focused refresh before the cutoff, name the task and the guidance it needs. Use the
+project maps to locate the matching sections and read those sections. Record the actual scope
+and quote the relevant line. Steps 1–2 below define the full core refresh.
 
 1. **Re-read strategy & map:**
    - `MASTER_PLAN.md` — the master plan and phases (where we're going).
