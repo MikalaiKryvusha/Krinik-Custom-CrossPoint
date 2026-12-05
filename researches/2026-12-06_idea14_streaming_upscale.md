@@ -41,6 +41,11 @@ First probe on the recovered EPUB, using full-size Pillow grayscale pixels befor
 
 The proposed cutoff 80% with at least 12 boxes selects 31 of 109 images classified as line art in the full-size census. It separates the three large known preferences and misses both previously approved small examples. It is an experiment threshold. The next comparison needs size-consistent *local* runs, ink coverage and a separate compact-text case. Keep a second book or edition aside as a whole; rotations and recompressions of one source belong to the same group. [Group-wise validation](https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data)
 
+The thumbnail inspection caught a specific false positive, the dot pattern `i_087`. Try it as a texture control
+before choosing a mode. `i_022` and `i_136` are mixed illustrations with labels or digits, so their best visual
+treatment is open. The 38 private thumbnails and raw metrics are
+`.tmp/upscale_stream_proto/content_triage.webp` and `.tmp/kccp114_content_metrics.log`.
+
 ## Prototype exit tests
 
 1. Reproduce the current exact N output for tiny inputs, zero pixel differences against the same source, scaling size, tone curve and Bayer offsets. Preserve the accepted formula fixtures.
@@ -49,3 +54,20 @@ The proposed cutoff 80% with at least 12 boxes selects 31 of 109 images classifi
 4. Record stage peak memory, the decoder's largest contiguous requirement, read/write traffic and time against the established viewer. For allocation or decode failure, no partial cache should be published and the existing scaler should still render the image.
 
 These are prototype criteria. The current firmware still contains the original N input cap and scale rule.
+
+## Host result for ordered source rows
+
+The scratch implementation feeds each source row into the 5-row horizontal ring, produces each ready vertical
+bicubic row, and immediately drains eligible final rows before the next vertical row can evict data. It retains
+the current 10 bicubic rows, three 7-row vertical-pass rings and two scratch rows. A caller supplies one output
+row. The scratch comparator keeps full images as its reference and comparison data.
+
+The host run in `.tmp/upscale_stream_proto/probe.log` matched all five GEB fixtures, six boundary sizes and 100
+deterministic generated size pairs byte for byte. The two large accepted samples matched all 336,000 and 239,040
+output bytes. The harness rejected a missing initial row, left partial input incomplete, rejected an extra row
+and stopped when the output callback refused a row. This establishes parity for the fixtures at the row interface.
+The decoder adapters and X4 Pro operating memory still need verification.
+
+The final instrumented run counted 7,015 input rows and 10,616 output rows, zero horizontal misses and zero
+recalculations of already-built vertical rows. It verified sticky refusal at the first output and a refusal after
+one accepted output. The recovered EPUB regenerates the same raw fixture hashes. [Host run](../testcases/reports/2026-12-06_upscale_stream_prototype.md)
