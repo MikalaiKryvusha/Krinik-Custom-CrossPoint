@@ -1,6 +1,6 @@
 # Plan 20 — epic 18, phase 2: measure content signals
 
-> **Created:** 2026-12-06 · **Parent:** [epic 18](18_EPIC_viewer_content_upscaling.md) → Ф2 · **Status:** measurement in progress · **Outbound:** evidence for blind comparisons
+> **Created:** 2026-12-06 · **Parent:** [epic 18](18_EPIC_viewer_content_upscaling.md) → Ф2 · **Status:** measurement complete, product choice still open · **Outbound:** evidence for blind comparisons
 
 ## Goal vector
 
@@ -16,8 +16,8 @@ Identify a lightweight positive signal for text and labels in the viewer. Retain
 
 Meta-plan anchor: **«Ф2 — признак содержания»**.
 
-- [ ] Implement a host row-wise connected component probe and compare it with the original full-image measurement. Include odd edges, very dense rows and disconnected islands.
-- [ ] Measure local alignment and size diversity on the owner's examples, faint drawings, dot patterns and prior photo controls. Record actual sample labels and uncertainty.
-- [ ] Prepare same-size comparison inputs for clear and mixed images. Keep viewing evidence private and record the next decision in the [research note](../researches/2026-12-06_idea14_streaming_upscale.md).
+- [x] Implemented and compared a host row-wise component probe with the full-image oracle, including odd edges and dense rows.
+- [x] Measured local alignment and size diversity. The exact-alignment texture counterexample still triggers the cue, and the sparse plates remain below the sample threshold.
+- [x] Prepared same-size blind comparisons and recorded the open decision in the [research note](../researches/2026-12-06_idea14_streaming_upscale.md). See the [run report](../testcases/reports/2026-12-06_upscale_content_probe.md).
 
 **Risk:** density and regular spacing alone can mistake halftone or stipple for text. The owner's line-art background preference and the N-mode decision are independent.

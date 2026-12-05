@@ -71,3 +71,33 @@ The decoder adapters and X4 Pro operating memory still need verification.
 The final instrumented run counted 7,015 input rows and 10,616 output rows, zero horizontal misses and zero
 recalculations of already-built vertical rows. It verified sticky refusal at the first output and a refusal after
 one accepted output. The recovered EPUB regenerates the same raw fixture hashes. [Host run](../testcases/reports/2026-12-06_upscale_stream_prototype.md)
+
+## Local alignment and transfer
+
+A two-row span scan reproduced full-frame component bounds and areas for 12 GEB controls. Observed live roots peaked
+at 139 in the 174-image GEB set and at 240 for a 480 × 800 checkerboard. Require neighboring components of similar
+height within each baseline group before counting it. This lowers the dot pattern `i_087` from the coarse positive
+set to a score of 0.182. The two large accepted sharp examples scored 0.602 and 0.838, while `i_088` scored 0.046.
+
+An experimental threshold of 0.55 with at least 12 compact components selects 33 of 109 line-art images. The three
+large reference choices stayed the same across the measured ink thresholds and rotations. The two small accepted
+examples still need the existing path. On the fixed 16-picture sample from the two other books, no image met the
+threshold. The result supports a narrow text cue, with sparse drawing coverage open. Seven blind pairs are prepared
+for review. [Content probe](../testcases/reports/2026-12-06_upscale_content_probe.md)
+
+## Native JPEG band prototype
+
+The portable build of the installed JPEGDEC supplies two chunks per 16-row band for `i_056`, and one for the shorter
+`i_078` width. The band-fed stream matched a full reference frame on both, the small `i_016` and two generated
+odd baseline images. The 4:4:4 fixture had 8-row bands and the 4:2:0 fixture had 16-row split bands. On a refusal
+after one output row the library returned success, so the future firmware path must check the sticky error and both
+row counts before cache publication. Progressive JPEG remains the ordinary path. [Native band run](../testcases/reports/2026-12-06_upscale_jpeg_bands.md)
+
+The native PNGdec host probe also matched the row-fed N output against the pointer oracle on its actual emitted
+grays. One compressed form of an 8-bit PNG returned 74 differing grays against Pillow despite reporting success.
+Recompressing identical filtered rows removed the difference. This is tracked as a portable decoder defect.
+[Bug 19](../bugs/19_pngdec_portable_gray_divergence.md)
+
+The BMP host objects emitted identical logical rows for top-down and bottom-up 8-bit fixtures, and exact palette
+grays for a 2-bit sample. The truncated bottom-up fixture stopped on its first logical row. All complete BMP and
+PNG fixtures matched the pointer N on the grays emitted by their decoder. [PNG and BMP run](../testcases/reports/2026-12-06_upscale_png_bmp_rows.md)

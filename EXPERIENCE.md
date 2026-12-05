@@ -90,6 +90,13 @@ none-cheap: replay inputs include the owner's local book and settings, and the a
 **Result:** the directory was absent after the move to the Windows Recycle Bin. The tracked reports retained their findings.
 **Lesson:** record a recovery or regeneration path for each missing replay input before handing over a task after scratch cleanup. → [bug 18](bugs/18_figure_caption_torn_on_reader.md)
 **Repro:** `Test-Path -LiteralPath '.tmp/kel_out3'` reports whether the bound book's output directory exists in the workspace.
+**Recovery observed 2026-12-06:** PowerShell `Shell.Application` → `NameSpace(10)` exposes the recycled directory's
+physical path. Match `.tmp` and its original KCCP directory, then copy and hash-check the named fixtures. This recovered
+both book cards and the linter output without restoring the rest of the scratch tree. → [bug 18](bugs/18_figure_caption_torn_on_reader.md)
+
+**Build-tree lesson, 2026-12-06:** the Windows full host runner executed the parked branch's old BMP test after the
+current branch's BMP target failed to compile. Compare any such case with the checked-out test source. A separate
+CMake build tree per worktree keeps the discovered cases attached to their own source. → [bug 18 run](testcases/reports/2026-12-06_bug18_filter.md)
 
 ### EXP-0046 · 2026-11-20 · ❌ · #card #delivery #owner #captions #book
 class: owner-decision-not-applied

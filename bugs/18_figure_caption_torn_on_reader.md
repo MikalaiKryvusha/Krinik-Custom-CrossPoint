@@ -56,18 +56,52 @@ caption, and a black-and-white figure (15, 17) opens in the viewer clean.
   the owner's rule C1 (two lines with the picture, the rest carried).
 - H3 (measured): the detector's white ≥ 50 % misses dark-heavy black-and-white drawings.
 
+**Detector candidate, 2026-12-06.** The current rule accepts fewer than 20% middle grays and at least 50% white.
+Also accepting fewer than 10% middle grays with at least 40% white changed only `i_019.jpg` and `i_021.jpg` among
+the 174 source images within 480 × 800 pixels of area. `i_144.jpg` kept its previous verdict. This counts full-size
+Pillow grayscale pixels with the firmware's threshold boundaries; the simulator decoder still needs verification.
+Review found crafted low-bit PNG and high-contrast histogram cases that this first candidate would whiten. The
+narrower candidate is JPEG-only and also requires at least 35% near-white pixels (248–255). Its full-size census
+again changes only the two targets. The classifier still uses the histogram as an estimate of image content.
+
+**INTENT:** Debug3 rejects the two dark drawings when white covers less than 50%. C2 requires the viewer to clean
+figures 15 and 17. Idea 14 keeps photos out of the filter. Add the measured narrow rule and bump the image cache version.
+
 ## Fix plan
 
-The 2026-12-05 cleanup moved the workspace `.tmp` to the Windows Recycle Bin. The old `.tmp/kel_out3/` bound EPUB,
-`.tmp/b18_geb_*` cards, and `.tmp/b18_runs/` output paths are absent from the workspace. Recover the selected inputs
-from the bin or recreate them from the owner's local EPUB and settings before replaying the simulator runs above.
+The 2026-12-05 cleanup moved the workspace `.tmp` to the Windows Recycle Bin. On 2026-12-06 both simulator cards
+(`.tmp/b18_geb_orig`, `.tmp/b18_geb_kel`) and `.tmp/kel_out3/` were copied back from that entry. All 21 file hashes
+matched the source before the replay. The two settings files have the same hash. The original book's SHA-256 begins
+`1fa7c1ca`, as on the owner's card, and the bound book's begins `af8ec1f5`.
 
 1. The run on both books: reproduce the torn caption on the original book; observe the bound book.
 2. C1 in the firmware's figure group: a caption longer than what fits keeps ≥ 2 lines with the picture (independent
    review before the build).
 3. The detector: a rule that accepts `i_019`, `i_021` and still refuses photos — measured over all GEB pictures, the
    flipped pictures shown to the owner.
-4. The bound book + the new image to his card, both in one go.
+4. The bound book + the new image to his card, both in one go. If replacing the EPUB under its existing path,
+   verify that the book's section layout regenerates while preserving progress. The filter version changes cached
+   pixels in the viewer and on book pages. The EPUB section layout cache uses a separate path-based key.
+
+### Replay checklist
+
+`[OWNER]` 2026-12-06 00:19 +03:00 · chat (keyboard layout decoded): «на рисунке 17 баг воспроизвелся».
+
+- [x] Original book, chapter III, spine 11: figure 15 and its caption are on page 23. Figure 17 is on page 29 and its caption on page 30. Figure 18 is on page 35 and its caption starts on page 36.
+- [x] Linter book, same firmware and settings: figure 17 and its two caption lines are on page 30. Figure 18 and its first five caption lines are on page 35, with the caption continuing on page 36. The parser shrank the image from 400 to 236 px in this run.
+- [x] Opened figures 15 and 17 from the original EPUB in the full-screen viewer. Both JPEG histograms ran at 1/1 after the image tap. Neither log contains a `Line art` decision. The WebP shots show gray stippling around the ink.
+
+See the [2026-12-06 replay](../testcases/reports/2026-12-06_bug18_replay.md). The caption minimum holds in the linter
+copy for this case on the recovered settings. The original book still reproduces both separations.
+
+### Detector candidate checklist
+
+- [x] Exercised the two target histograms, a halftone and the review's low-bit PNG and high-contrast cases. All nine filter tests pass. Removing the new branch fails both drawing expectations.
+- [x] Tapped figures 15 and 17 on copies of the debug3 cards with their old caches. The page and the viewer both applied cut 160 on the same images, and the new cache keys were exercised.
+- [x] Repeated the viewer controls on Turing's photo and the halftone `i_144`. Viewer BMP bytes and WebP pixels were identical to debug3.
+
+See the [detector run](../testcases/reports/2026-12-06_bug18_filter.md). The full Windows host run exposed an existing
+BMP compile failure and a cached test executable from the parked BMP branch. Device delivery remains open.
 
 ## Links
 

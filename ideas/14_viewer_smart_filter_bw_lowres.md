@@ -308,3 +308,33 @@ B4 — the simulator cases 10–13 (`testcases/TC_idea14_smart_filter.md`) after
 **The detector misses dark-heavy line art** (bug 18): figure 15 `i_019` (white 47.1 %) and figure 17 `i_021` (white
 42.1 %, black 49.2 %) fail `kMinWhitePercent` 50; «white ≥ black» rejected (still misses `i_021`, lets in the halftone
 `i_144`). Next: a rule measured over all 174 GEB pictures, the flipped pictures shown to the owner.
+
+**2026-12-06 BMP continuation (1.1.4).** Use the parked `ee134d23` implementation in the isolated
+`.tmp/bmp_worktree_2026-12-06/` checkout and keep bug 18's narrower JPEG rule in the shared classifier. The main
+firmware checkout remains on the detector candidate while the two device builds run.
+
+`INTENT:` Debug3 bypasses the cleanup for BMP. The owner's full-screen rule applies the existing line-art
+classifier and cleanup to BMP images. Calibration measurements use their own image path and existing conversion.
+Use the native size for a fitting 1- or 2-bit BMP and keep the direct path when no cleanup is needed.
+
+- [x] Apply the review findings in the existing BMP converter, viewer and BMP tests. Feed only the JPEG path into
+  the bug 18 exception. For BMP, skip calibration cards. Let low-bit BMPs use the regular classifier, preserving
+  the native size and direct drawing for screen-fitting images when the classifier supplies no filter.
+- [x] Keep the existing flat-source test and add a black/gray edge case that distinguishes filtering before
+  interpolation from filtering afterward. Start the Windows tests in a fresh CMake tree.
+- [x] Verify drawing, off toggle, photograph, calibration and low-bit BMP on the simulator. The original size
+  of a screen-fitting native BMP is an acceptance check. Repeat the two bug 18 JPEG taps after the shared classifier change.
+- [ ] Keep the existing decision on the darkness-weight cut. Resampling choices for JPEG drawings with hatching and
+  streaming very large images are subsequent idea 14 work.
+
+The 2026-12-06 review found three BMP cases to guard: the native 1:1 path uses the direct palette levels after
+cleanup, a failed sharp conversion frees its scratch output before using the ordinary converter, and a failed
+histogram or filter allocation leaves the result uncached so the next open retries. Use the same integer output
+geometry for both BMP converters. The unit fixtures cover noncanonical 1- and 2-bit palettes and compare pre- and
+post-interpolation cleanup of an edge. On the simulator, match the photo, disabled and calibration controls against
+`.tmp/bmp_before_2026-12-06/`, and verify source dimensions on the low-bit fixtures.
+
+BMP passed on the isolated checkout: [functional and host run](../testcases/reports/2026-12-06_bmp_viewer.md).
+
+The [next research](../researches/2026-12-06_idea14_streaming_upscale.md) records the large-source constraints, the
+accepted image comparisons and a first measured content signal.

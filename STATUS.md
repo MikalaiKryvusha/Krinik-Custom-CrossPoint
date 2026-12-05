@@ -1,25 +1,41 @@
 # STATUS — Krinik Custom CrossPoint (KCCP)
 
-Updated 2026-12-06 00:02 +03:00 (KAIF 2.10 and firmware handoff). Licence: MIT (owner, 2026-11-08: «как у оригинального CP, или MIT»); fonts OFL, firmware images GPLv3.
+Updated 2026-12-06 02:08 +03:00 (firmware checkpoint and handover). Licence: MIT (owner, 2026-11-08: «как у оригинального CP, или MIT»); fonts OFL, firmware images GPLv3.
  Moved off the owner's laptop, where it lived as a loose folder (`~/Xteink`) beside an unrelated
 work project. From now on it is a standalone project.
 
 ## Where to continue
 
+- **Continue first — 1.1.4 viewer N.** Work in `firmware/` on `wip/kccp-1.1.4` (base `fc97043d`, eight tracked files edited locally). The exact verified checkpoint is saved in `refs/kaif/handoff/kccp114-2026-12-06` (`c5e6c35f`). Confirm with `git -C firmware diff --stat` and `git -C firmware diff --quiet refs/kaif/handoff/kccp114-2026-12-06`.
+  Read [epic 18](plans/18_EPIC_viewer_content_upscaling.md), [the prototype](plans/21_epic18_p3_jpeg_band_prototype.md) and [research](researches/2026-12-06_idea14_streaming_upscale.md). The host JPEGDEC/PNGdec/Bitmap row tests match the pointer N on the same grays. The next code step is the actual bounded row producer and viewer integration, with exact parity tests and fallback/cache completion checks.
+  The content cue is provisional. It covers the three accepted large GEB comparisons, misses sparse engineering sheets and selects a synthetic dot grid. Keep the approved small formula path as a control. Show the owner the private blind images in `.tmp/upscale_stream_proto/ab` for the pending visual choice on mixed and sparse diagrams before finalizing the selector. [Content probe](testcases/reports/2026-12-06_upscale_content_probe.md)
+- **Closing verification.** The current combined firmware linked on X4 Pro with `pio run -d firmware -e x4pro-krinik-debug -t size`, exit 0. Both Windows simulator profiles built and passed headless checks. The `1.1.4-debug4` deliverable awaits the complete version scope. The physical card, OTA installation, streaming integration and whole-version verification are still pending.
+  The KAIF test hook has no mapping for this project's C++ commands and still lists the edited code. The run reports above carry the actual checks and their limits.
+- **Bug 18 and BMP checkpoints.** The bound GEB EPUB is in `.tmp/kel_out3/`, with original and repaired simulator cards in `.tmp/b18_geb_orig` and `.tmp/b18_geb_kel`. [Replay](testcases/reports/2026-12-06_bug18_replay.md) · [JPEG detector](testcases/reports/2026-12-06_bug18_filter.md) · [BMP](testcases/reports/2026-12-06_bmp_viewer.md). The EPUB is **to the card, not copied yet**. Use a distinct path or verify same-path layout refresh and progress before recording delivery.
+- **Open decoder issue.** [Bug 19](bugs/19_pngdec_portable_gray_divergence.md) reproduces a portable PNGdec difference on equivalent compressed streams. Verify on the physical reader before deciding a library fix.
+- **KNOWLEDGE:** headless SDL software capture is equivalent for the tested PNG → [HOUSE_RULES](HOUSE_RULES.md#2-стенды-окружения-и-устройства). Fresh CMake discovery isolates stale BMP tests → [EXPERIENCE](EXPERIENCE.md). Exact streaming N and decoder boundaries → [research](researches/2026-12-06_idea14_streaming_upscale.md).
+
+- **Owner debug gate for 1.1.4.** `[OWNER]` 2026-12-06 00:53 +03:00 · chat: «мне дебаг есть смысл собирать, когда весь скоум версии будешь считать сделанным». Build `debug4` for the owner after the full 1.1.4 scope is implemented and verified. See [HOUSE_RULES П5](HOUSE_RULES.md#п5-имена-образов-и-состав-релиза).
+- **New Year release goal.** `[OWNER]` 2026-12-06 00:08 +03:00 · chat: «скоро Новый год. Я очень хочу подарить маме читалку, поэтому нужно постараться скорее сделать стабильную прошивку со всеми хотелками николая на эту прошивку». The active release line is `wip/kccp-1.1.4`, starting with bug 18.
+- **Autonomous 1.1.4 work.** `[OWNER]` 2026-12-06 00:35 +03:00 · chat: «работай автономно». Working pool in order:
+  1. Bug 18 detector passed the two target and two control simulator cases. Both device environments built locally.
+     The full Windows host run exposed stale BMP coverage. The bound EPUB and device check still await the card.
+  2. Full-screen BMP [passed the simulator cases](testcases/reports/2026-12-06_bmp_viewer.md) on the isolated checkout. The
+     fresh host suite ran 1016 cases with nine known Windows failures and no new failures. The seven source files were
+     transferred byte for byte to `wip/kccp-1.1.4` before subsequent build and test annotations. The primary checkout
+     passed 25 selected BMP, line-art and version cases.
+  3. Update settings and local asset selection [passed on both X4 Pro profiles](testcases/reports/2026-12-06_kccp114_ota_settings.md).
+     The [combined reader smoke](testcases/reports/2026-12-06_kccp114_reader_smoke.md) passed for both profiles, including the Mama caption carry.
+     Physical OTA is separate.
+  4. Idea 14's content-based N and large-source path: [epic 18](plans/18_EPIC_viewer_content_upscaling.md).
+     Phase 1's row-fed prototype matched the current N in 111 cases with no missed horizontal rows or repeated vertical
+     calculations. [Phase 2](plans/20_epic18_p2_content_signals.md) measures content cues. Production decoder integration follows.
+  The direct card check waits for the reader. FB2 is assigned to 1.1.5.
+  `[OWNER]` 2026-12-06 01:07 +03:00 · chat: «работай автономно до переполнения контекста». Use the current chat's measured
+  limits and handover steps in [HOUSE_RULES П6](HOUSE_RULES.md#п6-пороги-контекстного-окна-kaif-210).
+  `[OWNER]` 2026-12-06 01:10 +03:00 · chat: «не забудь в конце работы мягко закрыть чат». Close softly at the work or
+  measured context boundary.
 - **KAIF 2.10 stable (v2.10).** The pinned release and signed rehearsal receipt carried the RC2 deployment forward. `update-verify` passed. The same two localized files merged in both runs. The release ends automatic context refresh at the first measured 75% of a Codex thread, and reserves real local rule conflicts for owner review. A fresh Codex thread on the trusted lowercase drive spelling observed the hook. The two new registrations, PreToolUse and automatic PreCompact, await trust in Codex. See the [field report](reports/KAIF_UPDATES/KCCP_KAIF_2.10_UPDATE_REPORT.md).
-- **Handover.** Resume firmware work in the next chat (owner's decision in [Project History](PROJECT_HISTORY.md#2026-12-06--kaif-210-migration-and-firmware-handoff)). The firmware checkout is `wip/kccp-1.1.4` at `fc97043d` (debug3). Start with bug 18. Restore the scratch fixtures from the Windows Recycle Bin or regenerate them from the owner's book and settings. Replay both book variants on the simulator. The archived November 20 handover records the parked BMP work and the debug3 test evidence.
-  KNOWLEDGE: accepted Codex window thresholds → [HOUSE_RULES П6](HOUSE_RULES.md#п6-пороги-контекстного-окна-kaif-210). Recovery of ignored scratch inputs after whole-directory cleanup → [EXPERIENCE.md](EXPERIENCE.md), EXP-0047, and bug 18.
-- **FIRST — bug 18 (S1, the owner's trust)** `bugs/18_figure_caption_torn_on_reader.md`: on debug3 the owner met figure 15
-  dirty and the captions of figures 17 and 18 torn from their pictures — `[OWNER] 2026-11-20 17:34 · chat: «чиним две
-  недели это»` · 17:36 «отвратительная работа» and his rule: a long caption keeps ≥ 2 lines on the picture's page, the rest
-  carried. Found: (1) his card holds the OLD GEB (no caption binding); the linter's bound book
-  `.tmp/kel_out3/Дуглас Хофштадтер. Гёдель, Эшер, Бах. Эта бесконечная гирлянда.epub` (2026-11-18, restore or rebuild) was NEVER copied to the
-  card — **to the card, not copied yet** (EXP-0046); on the simulator with his settings the bound book keeps figures 17
-  and 18 with their captions (figure 18 shrunk, 4 caption lines under it, the rest carried — show him the shrink);
-  (2) the detector misses dark-heavy line art: figure 15 `i_019` white 47.1 %, figure 17 `i_021` white 42.1 % vs
-  `kMinWhitePercent` 50. Do, in order: a detector rule measured over all 174 GEB pictures (`«white ≥ black»` rejected —
-  misses `i_021`, lets in the halftone `i_144`), flipped pictures shown to him; then the bound book + a new image to his
-  card in one visit (the grep of HOUSE_RULES «Сборка под читалку» before ejecting).
 - **The repo's GitHub issues #1–#4 (filed 2026-11-11, never tracked in `bugs/` or here)** — checked against the code
   2026-11-20 15:39 +03:00 on the owner's question «из этого мы всё починили?»: #1 (Library duplicates / stale book cache after
   USB Drive) not fixed — `UsbDriveActivity::onExit` marks nothing, the EPUB cache is keyed by path only; #2 (`text-align:
@@ -27,55 +43,16 @@ work project. From now on it is a standalone project.
   bug 15 keeps the indent off headings, body paragraphs with `text-indent: 0` still get it; #4 (SVG cover small) not fixed —
   the «never enlarge» clamp at `ChapterHtmlSlimParser.cpp` ≈ 1893. Release: 1.1.5 — `[OWNER] 2026-11-20 16:11 +03:00 ·
   chat: «4 в 1.1.5»`.
-- **Idea 14 — next, in order** (the owner's words 16:30–16:52, idea 14 «N by content, not by scale»):
-  1. BMP in the full-screen viewer gets the filter and N too — `[OWNER] 2026-11-20 16:30 · chat: «нет, чистим всё в
-     полноэкранном вьювере. Это работа с рендером изображения во вьювере»` (`BmpToBmpConverter`, `Bitmap::readRowGray`).
-     In work: `wip/kccp-idea14-bmp` `ee134d23`, not built — the review's findings first (see the 17:03 handover in `PROJECT_HISTORY.md`).
-  2. N by content: text and diagrams → N, drawings with hatching → the bilinear — `[OWNER] 2026-11-20 16:52 · chat: «1
-     справа луче, так как это рисунок, не чертеж · 2 слева лучше, так как это текста · 3 слева лучше, так как мелкие
-     текста»`; a third detector class (recon → GEB mock-up → his eye); the `[AI]` ×2 minimum goes.
-  3. N for big sources: stream the source rows from the decoder (the 8192-px whole-source limit drops `i_056`, `i_078`).
-- **Handover — the 2026-11-20 09:38 chat closed 2026-11-20 12:19 +03:00** on the owner's word `[OWNER] 2026-11-20 12:15 · chat: «и пора закрывать
-  чат»`; its full blocks moved verbatim to `PROJECT_HISTORY.md` → «STATUS trim 9». Firmware `wip/kccp-1.1.4` HEAD `8a8b44bc`
-  (local, П3) = 1.1.3 + bugs 14/15 + ideas 11/12 + the version order (`b2b92ef5`) + toolbar lists variant 2 and the night
-  circle (`48d7d52c`) + bug 16 the status-bar gap squeeze (`7173e6bd`, default 12 `8a8b44bc`). Image
-  `firmware-builds/cp-2.0.0-kccp-1.1.4-debug2.bin` (SHA256 `f4e4937e…`) built from `8a8b44bc` after a smoke of the same
-  commit (`.tmp/ui_mock_2026-11-20/d114_2_smoke`, parked: Boot → book → toolbar → shade → Home, 9 known TTF `[ERR]`), copied to the owner's card
-  `/.firmware/` 2026-11-20 12:16 +03:00, the reader ejected; he installs it. The card still holds `cp-2.0.0-krinik-1.1.2.bin` (its
-  removal was refused by the auto-mode classifier) and 1.1.3. The owner asked what to check on the device (12:16) — the list
-  went to chat: install, the page bottom, headings, the toolbar lists under a finger, the shade circle and buttons,
-  «Настройки → Чтение → Отступ над строкой состояния» 12. Simulator branch `fix/x4pro-viewable-insets` `190cff0` (local).
-  **Next, in order:**
-  1. The owner's device feedback on debug2 — read his card's `/screenshots/` when the reader is on the wire (HOUSE_RULES П4).
-  2. Interview #007 answers (`5685f78`) → a plan (`/plan-epic`: build system, i18n, hyphenation, fonts, П5 names):
-     language-variant builds — `interview #007 Q1: «можно пересобрать разные варианты сборки, типа RU, EN, PT, DE и так
-     далее? Мне с мамой хватило бы _RU_EN»`, Q2 the same for hyphenation; Q3 one light built-in font, the full fonts
-     (Literata and the approved ones) as an SD-card folder; Q4 Bluetooth — he asked «что это вообще такое???», answered in
-     chat (a wireless page-turner; he switched its button off) — removal waits for his word; Q5 keep OPDS, plugins, KOReader,
-     LCP. The numbers: `reports/2026-11-20_crosspoint_flash_budget.md` (upstream; the KCCP debug2 image is 83.2 % of app0, PlatformIO counts 83.1 %).
-  3. The OTA test release `kccp-1.1.4-test1` (`AUTH: [OWNER] 2026-11-18 10:34 · chat: «разрешаю собрать и опубликовать
-     тестовый релиз для тестирования обновления из GH по боевому пути»`): the judge's MAJOR is fixed (`b2b92ef5`); build env
-     `x4pro-krinik-otatest` from the SAME commit as debug2 (`8a8b44bc`), smoke, publish non-prerelease Latest, check
-     `gh api …/releases/latest`; a pre-release as Latest is offered to every older KCCP-channel reader (the mother's too) —
-     put the release back right after, on his word. Notes `docs/releases/kccp-1.1.4-test1.md`.
-  4. Still open from 2026-11-18 (moved blocks): his two answers — idea 11: Back from Settings/Library/Transfer opened over a
-     book goes Home (A, as now) or to the book (B); idea 12: a warning before the CrossPoint channel installs upstream (B
-     recommended); the GEB proofreading leftovers (spelling 953, punctuation 381 unreviewed); the README linking the three
-     projects; the linter's GEB `.tmp/kel_out3/…epub` to the card (not copied yet; 1.1.4's cache bump re-lays it) — now
-     bug 18's first step.
-  5. Upstream issue #4515: the reply posted 2026-11-20 12:10 +03:00 (`#issuecomment-7035293194`) on `interview #007 Q6: A`;
-     watch `AlmostGivingUp`'s answer.
-  KNOWLEDGE: the simulator's X4 Pro insets = the device's (EXP-0041, HOUSE_RULES stand row, simulator `190cff0`); font
-  metrics are not ink (EXP-0042, `Page.cpp`); a build in another worktree blocks nothing (EXP-0040, AGENT_GUIDE Build);
-  HOUSE_RULES П5 item 6 (the pre-release order); `tools/shot_rows.py`; `shot_diff … 32` in landscape (HOUSE_RULES); the
-  internal map (ReaderToolbarUi, Page.{h,cpp}, the squeeze); the flash report.
+- **Remaining release-line checks.** Continue from the tested integration above. The toolbar, shade, Home and update settings passed on both simulator profiles. The integrated caption carry was checked on the Mama profile. The live OTA install and physical reader behavior remain separate checks. Public OTA trial notes are in `docs/releases/kccp-1.1.4-test1.md`; no trial was published in this chat.
+- **Open owner decisions inherited from November.** Interview #007 contains RU/EN build preferences, fonts and feature retention. Idea 11 still has the Back behavior from Settings/Library/Transfer over a book, and idea 12 the warning before changing to official CrossPoint. See STATUS trim 9 in the [project history](PROJECT_HISTORY.md).
 
 - **Firmware verification debt.** The 2026-11-18 08:44 chat's closing judge pass was deferred on `[OWNER] 2026-11-18 10:41 ·
   chat: «пока этот чат закрывать. Сразу после твоего суб-агента, без судейства»`. On 2026-12-06 the two November 18 run reports
   and linter commit `6343dcc` were located, and the original reports explicitly record their simulator scope. A full replay still needs the scratch fixtures. The November 20 debug3 closing judgement also remains in the archived handover.
 
 - **Moved (STATUS trim 10):** the GEB proofreading record of 2026-11-18 (its book is bug 18's first step), the trim-8 pointer and the 2026-11-18 chat's KNOWLEDGE line → `PROJECT_HISTORY.md` → «STATUS trim 10».
-- **Epic 16 «FB2 → EPUB converter» — the owner's word 2026-11-18 09:45** (`ideas/04`, verbatim): PC prototype first (a
+- **Epic 16 «FB2 → EPUB converter» — KCCP 1.1.5** (`[OWNER]` 2026-12-06 00:15 +03:00 · chat: «fb2 переносим на 1.1.5»).
+  The owner's word 2026-11-18 09:45 (`ideas/04`, verbatim): PC prototype first (a
   hybrid of the best open converters + Krinik EPUB Linter, custom error handling), tested on the simulator (09:46); the
   device only after the full extended simulator testing, positive and negative (09:46); then a seamless open on the reader
   (a converter screen with a progress bar and percent, the EPUB clone beside the FB2) and a «Настройки конвертора»
@@ -90,31 +67,14 @@ work project. From now on it is a standalone project.
 
 - **Bug 08** (the shade's night button leaves pictures under the sheet negative, `bugs/08_…`): upstream issue
   #4515 opened 2026-11-17 10:24 +03:00 — `[OWNER] 2026-11-17 10:21 «Пофиксить бы, в будущем. Пока как баг заведи и нам
-  и в апстрим»` (`bugs/08_…`); watch it, the fix waits for its answer.
+  и в апстрим»` (`bugs/08_…`); watch for an upstream fix.
 - **❓ homework 09** (`homeworks/09_guide_settings_proofread.md`): the page did not work for the owner (21:49 «Кратко
   блять и тезисно»); the four lines and three A/B questions went to him in chat 21:51 as theses — his answer awaited.
 - **❓ awaiting the owner (one action):** wire the guard `tools/hooks/pretool-deny-server-timeout.mjs` (refuses
   `timeout … review.mjs` page launches — the contour server died that way twice, EXP-0013/0024) into
   `.claude/settings.json` → `hooks.PreToolUse`, matcher `Bash|PowerShell` (the exact block is in the script's header);
   the agent's hook writes are refused by the auto-mode classifier.
-- **Open work, in order:**
-  1. Epic 05 (idea 06) Ф1–Ф5 done on the simulator; epic 01 Ф4 and epic 05 Ф6 on the owner's word about the image (13.11 19:01 «со сборкой не торопись»); 2. Idea 09 — built
-     `9027b99a`, comes with the image; 3. Epic 07 (idea 03, `plans/07_EPIC_figure_caption.md`) after epic 05; 4. KCCP 1.1.3
-     assembly: merge release 1.1.2 (`198d385e`) into the debug line (conflicts `lib/hal/HalFrontlight.{cpp,h}`,
-     `test/frontlight_dither/`); the owner's open choice: light-linger hold (400 ms) vs timer-redraw hold; 5. Idea 04
-     (epic). 6. Bug 01 PR `pr/library-tab-fit` — a free upstream slot (5/5) + proofreading. 7. `bugs/05`, `bugs/06`.
-     8. The test hook does not see `tools/sim_run.sh` / ctest runs: a `testHook` block in `.kaif/kaif.json` — to be asked.
-     9. Idea 08 S6: the on-device guide `guide_settings_section.xhtml` (the nine sleep options now under «Настройки сна»).
-        Read 2026-11-17 15:02 +03:00: wider than S6 — the guide's «Настройки: Экран» is one flat list (file last changed `7a52b12`,
-        2026-11-08 14:05); the
-        sub-screens «Настройки сна», «Настройки очисток экрана», «Калибровка экрана», «Кнопки в шторке», «Кнопки
-        домашнего экрана» are missing → `plans/15_guide_settings_for_1_1_3.md` (the screens captured on the simulator;
-        corrected 2026-11-17 15:45 +03:00: the epub's guide is the NEWER text, the separate file the older one; the G4 draft reverted,
-        G4 restarts from the epub; no build tool for the epub).
-     10. Proofread `GOAL.md`. 11. Delete the partial `C:\msys64` (check the machine lock).
-  - Reviews to read: simulator PR #62 and firmware PRs #4328 #4332 #4375 #4376 #4377
-    (`gh api repos/<owner>/<repo>/pulls/<n>/comments --jq '.[]|select(.created_at>"<last read>")'`). Checked 2026-11-17 16:08 +03:00:
-    all six OPEN, no activity after 2026-11-09 (the last entries are CI bots, CodeRabbit and the owner's own).
+- **Older pending work.** Bug 01's upstream slot and proofreading, simulator bugs 05 and 06, the test-hook mapping for native tests and [on-device guide](plans/15_guide_settings_for_1_1_3.md). The earlier open list and review queue are in [the chronicle](PROJECT_HISTORY.md#2026-12-06--status-trim-for-the-114-viewer-handover).
 
 ## Language contract
 
@@ -136,7 +96,7 @@ already say KCCP. In the firmware fork it is still krinik:
 - [ ] version string `2.0.0-krinik…` → `…-kccp…` (the OTA check compares the CrossPoint part — keep it working), env names
   `x4pro-krinik*` / `simulator_x4_pro_mama`, on-device strings, the fork README, the Russian guide `РУКОВОДСТВО.epub`;
 - [ ] next releases and tags as `kccp-<version>`; released `krinik-*` tags, branch names and image file names stay as history;
-- [ ] build, host tests, simulator, then the owner checks on the reader before any release.
+- [ ] build, host tests and simulator. The agent verifies the remaining device behavior when the card and logs are accessible.
 
 ## Carry-over backlog — moved
 

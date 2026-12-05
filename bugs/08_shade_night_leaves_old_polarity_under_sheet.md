@@ -29,8 +29,9 @@ over the photo viewer (`grayglass::viewerUnderneath` → `renderer.invertScreen(
 ## Fix plan (later)
 
 Options to weigh when the fix is taken: re-express the visible frame under the sheet for the new polarity (as over the
-viewer), or let the screen underneath repaint before the sheet is drawn again. To be decided with the upstream issue's
-answer in view.
+viewer), or let the screen underneath repaint before the sheet is drawn again. On 2026-11-20 12:44 +03:00,
+[`AlmostGivingUp`](https://github.com/crosspoint-reader/crosspoint-reader/issues/4515#issuecomment-7036279061) said they
+would rebase and work on the shade render, and suggested repainting Home. The upstream issue remains open.
 
 ## Decisions made without the owner
 

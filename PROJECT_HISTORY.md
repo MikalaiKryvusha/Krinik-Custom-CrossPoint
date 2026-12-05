@@ -27,6 +27,89 @@
 
 ## Entries (newest first)
 
+### 2026-12-06 — STATUS trim for the 1.1.4 viewer handover
+
+Superseded STATUS entries are moved here verbatim.
+
+- **Handover.** Resume firmware work in the next chat (owner's decision in [Project History](PROJECT_HISTORY.md#2026-12-06--kaif-210-migration-and-firmware-handoff)). The firmware checkout is `wip/kccp-1.1.4` at `fc97043d` (debug3). Start with bug 18. Restore the scratch fixtures from the Windows Recycle Bin or regenerate them from the owner's book and settings. Replay both book variants on the simulator. The archived November 20 handover records the parked BMP work and the debug3 test evidence.
+  KNOWLEDGE: accepted Codex window thresholds → [HOUSE_RULES П6](HOUSE_RULES.md#п6-пороги-контекстного-окна-kaif-210). Recovery of ignored scratch inputs after whole-directory cleanup → [EXPERIENCE.md](EXPERIENCE.md), EXP-0047, and bug 18.
+- **FIRST — bug 18 (S1, the owner's trust)** `bugs/18_figure_caption_torn_on_reader.md`: on debug3 the owner met figure 15
+  dirty and the captions of figures 17 and 18 torn from their pictures — `[OWNER] 2026-11-20 17:34 · chat: «чиним две
+  недели это»` · 17:36 «отвратительная работа» and his rule: a long caption keeps ≥ 2 lines on the picture's page, the rest
+  carried. Found: (1) his card holds the OLD GEB (no caption binding); the linter's bound book
+  `.tmp/kel_out3/Дуглас Хофштадтер. Гёдель, Эшер, Бах. Эта бесконечная гирлянда.epub` (2026-11-18, restore or rebuild) was NEVER copied to the
+  card — **to the card, not copied yet** (EXP-0046). Both copies recovered from the Recycle Bin on 2026-12-06 and
+  [replayed](testcases/reports/2026-12-06_bug18_replay.md) on debug3. The original separates figures 17 and 18 from their
+  captions. The bound copy keeps figure 17 with its caption and figure 18 with five caption lines, shrinking it from
+  400 to 236 px on the recovered settings;
+  (2) the detector misses dark-heavy line art: figure 15 `i_019` white 47.1 %, figure 17 `i_021` white 42.1 % vs
+  `kMinWhitePercent` 50. Do, in order: a detector rule measured over all 174 GEB pictures (`«white ≥ black»` rejected —
+  misses `i_021`, lets in the halftone `i_144`), flipped pictures shown to him; then the bound book + a new image to his
+  card in one visit (the grep of HOUSE_RULES «Сборка под читалку» before ejecting).
+
+- **Idea 14 — next, in order** (the owner's words 16:30–16:52, idea 14 «N by content, not by scale»):
+  1. BMP in the full-screen viewer gets the filter and N too — `[OWNER] 2026-11-20 16:30 · chat: «нет, чистим всё в
+     полноэкранном вьювере. Это работа с рендером изображения во вьювере»` (`BmpToBmpConverter`, `Bitmap::readRowGray`).
+     Implemented and simulator-verified in the current `wip/kccp-1.1.4` working tree. [BMP run](testcases/reports/2026-12-06_bmp_viewer.md).
+  2. N by content: text and diagrams → N, drawings with hatching → the bilinear — `[OWNER] 2026-11-20 16:52 · chat: «1
+     справа луче, так как это рисунок, не чертеж · 2 слева лучше, так как это текста · 3 слева лучше, так как мелкие
+     текста»`; a third detector class (recon → GEB mock-up → his eye); the `[AI]` ×2 minimum goes.
+  3. N for big sources: stream the source rows from the decoder (the 8192-px whole-source limit drops `i_056`, `i_078`).
+- **Handover — the 2026-11-20 09:38 chat closed 2026-11-20 12:19 +03:00** on the owner's word `[OWNER] 2026-11-20 12:15 · chat: «и пора закрывать
+  чат»`; its full blocks moved verbatim to `PROJECT_HISTORY.md` → «STATUS trim 9». Firmware `wip/kccp-1.1.4` HEAD `8a8b44bc`
+  (local, П3) = 1.1.3 + bugs 14/15 + ideas 11/12 + the version order (`b2b92ef5`) + toolbar lists variant 2 and the night
+  circle (`48d7d52c`) + bug 16 the status-bar gap squeeze (`7173e6bd`, default 12 `8a8b44bc`). Image
+  `firmware-builds/cp-2.0.0-kccp-1.1.4-debug2.bin` (SHA256 `f4e4937e…`) built from `8a8b44bc` after a smoke of the same
+  commit (`.tmp/ui_mock_2026-11-20/d114_2_smoke`, parked: Boot → book → toolbar → shade → Home, 9 known TTF `[ERR]`), copied to the owner's card
+  `/.firmware/` 2026-11-20 12:16 +03:00, the reader ejected; he installs it. The card still holds `cp-2.0.0-krinik-1.1.2.bin` (its
+  removal was refused by the auto-mode classifier) and 1.1.3. The owner asked what to check on the device (12:16) — the list
+  went to chat: install, the page bottom, headings, the toolbar lists under a finger, the shade circle and buttons,
+  «Настройки → Чтение → Отступ над строкой состояния» 12. Simulator branch `fix/x4pro-viewable-insets` `190cff0` (local).
+  **Next, in order:**
+  1. The owner's device feedback on debug2 — read his card's `/screenshots/` when the reader is on the wire (HOUSE_RULES П4).
+  2. Interview #007 answers (`5685f78`) → a plan (`/plan-epic`: build system, i18n, hyphenation, fonts, П5 names):
+     language-variant builds — `interview #007 Q1: «можно пересобрать разные варианты сборки, типа RU, EN, PT, DE и так
+     далее? Мне с мамой хватило бы _RU_EN»`, Q2 the same for hyphenation; Q3 one light built-in font, the full fonts
+     (Literata and the approved ones) as an SD-card folder; Q4 Bluetooth — he asked «что это вообще такое???», answered in
+     chat (a wireless page-turner; he switched its button off) — removal waits for his word; Q5 keep OPDS, plugins, KOReader,
+     LCP. The numbers: `reports/2026-11-20_crosspoint_flash_budget.md` (upstream; the KCCP debug2 image is 83.2 % of app0, PlatformIO counts 83.1 %).
+  3. The OTA test release `kccp-1.1.4-test1` (`AUTH: [OWNER] 2026-11-18 10:34 · chat: «разрешаю собрать и опубликовать
+     тестовый релиз для тестирования обновления из GH по боевому пути»`): the judge's MAJOR is fixed (`b2b92ef5`); build env
+     `x4pro-krinik-otatest` from the SAME commit as debug2 (`8a8b44bc`), smoke, publish non-prerelease Latest, check
+     `gh api …/releases/latest`; a pre-release as Latest is offered to every older KCCP-channel reader (the mother's too) —
+     put the release back right after, on his word. Notes `docs/releases/kccp-1.1.4-test1.md`.
+  4. Still open from 2026-11-18 (moved blocks): his two answers — idea 11: Back from Settings/Library/Transfer opened over a
+     book goes Home (A, as now) or to the book (B); idea 12: a warning before the CrossPoint channel installs upstream (B
+     recommended); the GEB proofreading leftovers (spelling 953, punctuation 381 unreviewed); the README linking the three
+     projects; the linter's GEB `.tmp/kel_out3/…epub` to the card (not copied yet; verify layout refresh and progress on
+     same-path replacement) — now
+     bug 18's first step.
+  5. Upstream issue #4515: the reply posted 2026-11-20 12:10 +03:00 (`#issuecomment-7035293194`) on `interview #007 Q6: A`.
+     `AlmostGivingUp` [replied](https://github.com/crosspoint-reader/crosspoint-reader/issues/4515#issuecomment-7036279061) at 12:44 +03:00 that they would rebase and work on the shade render. The issue is still open.
+  KNOWLEDGE: the simulator's X4 Pro insets = the device's (EXP-0041, HOUSE_RULES stand row, simulator `190cff0`); font
+  metrics are not ink (EXP-0042, `Page.cpp`); a build in another worktree blocks nothing (EXP-0040, AGENT_GUIDE Build);
+  HOUSE_RULES П5 item 6 (the pre-release order); `tools/shot_rows.py`; `shot_diff … 32` in landscape (HOUSE_RULES); the
+  internal map (ReaderToolbarUi, Page.{h,cpp}, the squeeze); the flash report.
+
+- **Open work, in order:**
+  1. Epic 05 (idea 06) Ф1–Ф5 done on the simulator; epic 01 Ф4 and epic 05 Ф6 on the owner's word about the image (13.11 19:01 «со сборкой не торопись»); 2. Idea 09 — built
+     `9027b99a`, comes with the image; 3. Epic 07 (idea 03, `plans/07_EPIC_figure_caption.md`) after epic 05; 4. KCCP 1.1.3
+     assembly: merge release 1.1.2 (`198d385e`) into the debug line (conflicts `lib/hal/HalFrontlight.{cpp,h}`,
+     `test/frontlight_dither/`); the owner's open choice: light-linger hold (400 ms) vs timer-redraw hold; 5. Idea 04
+     (epic). 6. Bug 01 PR `pr/library-tab-fit` — a free upstream slot (5/5) + proofreading. 7. `bugs/05`, `bugs/06`.
+     8. The test hook does not see `tools/sim_run.sh` / ctest runs: a `testHook` block in `.kaif/kaif.json` — to be asked.
+     9. Idea 08 S6: the on-device guide `guide_settings_section.xhtml` (the nine sleep options now under «Настройки сна»).
+        Read 2026-11-17 15:02 +03:00: wider than S6 — the guide's «Настройки: Экран» is one flat list (file last changed `7a52b12`,
+        2026-11-08 14:05); the
+        sub-screens «Настройки сна», «Настройки очисток экрана», «Калибровка экрана», «Кнопки в шторке», «Кнопки
+        домашнего экрана» are missing → `plans/15_guide_settings_for_1_1_3.md` (the screens captured on the simulator;
+        corrected 2026-11-17 15:45 +03:00: the epub's guide is the NEWER text, the separate file the older one; the G4 draft reverted,
+        G4 restarts from the epub; no build tool for the epub).
+     10. Proofread `GOAL.md`. 11. Delete the partial `C:\msys64` (check the machine lock).
+  - Reviews to read: simulator PR #62 and firmware PRs #4328 #4332 #4375 #4376 #4377
+    (`gh api repos/<owner>/<repo>/pulls/<n>/comments --jq '.[]|select(.created_at>"<last read>")'`). Checked 2026-11-17 16:08 +03:00:
+    all six OPEN, no activity after 2026-11-09 (the last entries are CI bots, CodeRabbit and the owner's own).
+
 ### 2026-12-06 — KAIF 2.10 migration and firmware handoff
 
 - Upgraded RC2 to the verified stable release in `3b90d29`. The [field report](reports/KAIF_UPDATES/KCCP_KAIF_2.10_UPDATE_REPORT.md) records the release hashes, rehearsal, checks, and new Codex registrations pending trust. The owner's accepted thresholds are in HOUSE_RULES П6 (`4f409b8`).
