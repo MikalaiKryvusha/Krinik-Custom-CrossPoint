@@ -1,7 +1,7 @@
 {
   "framework": "KAIF",
-  "version": "2.9",
-  "released": "2026-10-16",
+  "version": "2.10-rc2",
+  "released": "2026-12-05",
   "origin": "https://github.com/MikalaiKryvusha/KAIF",
   "tracking": "origin",
   "sphere": "programming",
@@ -14,10 +14,18 @@
   ],
   "language": "ru",
   "canonArtifacts": [],
-  "build": "3aa4b346ba3b",
+  "build": "5d01587df960",
   "prerelease": "2.10",
   "projectName": "Krinik Custom CrossPoint",
   "contour": {
     "callName": "Николай"
-  }
+  },
+  "history": [
+    {
+      "from": "2.9",
+      "to": "2.10-rc2",
+      "route": "core-update",
+      "date": "2026-12-05T21:53:04+03:00"
+    }
+  ]
 }

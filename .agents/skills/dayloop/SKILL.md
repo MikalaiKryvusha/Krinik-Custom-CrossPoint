@@ -1,6 +1,7 @@
 ---
 name: dayloop
-description: Daytime autonomous work loop while the human is BUSY and can't attend to the chat. The agent takes ANY task from the backlog (that doesn't need a human architectural decision), writes code, builds, tests on the harness, fixes, periodically commits and PUSHES, and works CONTINUOUSLY (no pauses, no time checks). Unlike nightloop there is NO requirement to stop at a certain time — it works as long as there's a backlog. Stops ONLY when: (1) the human writes in the chat, (2) an insurmountable critical error. Invoked by the human ("run the day loop", "work on your own, I'm busy", "dayloop", "grind the backlog") and by the agent when the human is busy and offline. Trigger aliases (ru): «дневной цикл», «работай автономно», «работай сам, я занят», «гринди беклог днём»
+description: >-
+  Daytime autonomous work loop while the human is BUSY and can't attend to the chat. The agent takes ANY task from the backlog (that doesn't need a human architectural decision), writes code, builds, tests on the harness, fixes, periodically commits and PUSHES, and works CONTINUOUSLY (no pauses, no time checks). Unlike nightloop there is NO requirement to stop at a certain time — it works as long as there's a backlog. Stops ONLY when: (1) the human writes in the chat, (2) an insurmountable critical error. Invoked by the human ("run the day loop", "work on your own, I'm busy", "dayloop", "grind the backlog") and by the agent when the human is busy and offline. Trigger aliases (ru): «дневной цикл», «работай автономно», «работай сам, я занят», «гринди беклог днём»
 ---
 
 # /dayloop — daytime autonomous work while the human is busy

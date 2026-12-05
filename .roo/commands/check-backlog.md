@@ -1,5 +1,5 @@
 ---
-description: Revise the backlog — walk bugs/ and plans/ (including ideas/), find everything WITHOUT a DONE tag in the filename as open tasks and collect a current list, and for the ones that are actually finished, tag the file DONE in its name (git mv) and append a status section inside the document. Called by the human ("check the backlog", "revise the backlog", "mark done things DONE", "what's left", "проверь беклог", "пометь сделанное DONE") AND by the agent periodically in autonomous loops and at refresh-context, so the backlog doesn't rot and closed work is tagged. Trigger aliases (ru): «проверь беклог», «ревизуй беклог», «что осталось», «пометь сделанное DONE»
+description: Revise the backlog — walk bugs/ and plans/ (including ideas/), find everything WITHOUT a DONE tag in the filename as open tasks and collect a current list, and for the ones that are actually finished, tag the file DONE in its name (git mv) and append a status section inside the document. Called by the human ("check the backlog", "revise the backlog", "mark done things DONE", "what's left", "проверь беклог", "пометь сделанное DONE") AND by the agent periodically in autonomous loops and at refresh-context, so the backlog doesn't rot and closed work is tagged.
 ---
 
 # /check-backlog — backlog revision (bugs/ and plans/) and DONE tagging

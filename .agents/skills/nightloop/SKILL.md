@@ -1,6 +1,7 @@
 ---
 name: nightloop
-description: Nighttime autonomous work loop while the human is ASLEEP and can't answer the chat. The agent takes ANY backlog task (not needing a human architectural decision), writes code, builds, tests on the harness, fixes, periodically commits and PUSHES, and self-restarts the loop. Stops ONLY when: (1) a wake time has arrived, (2) the human writes in the chat, (3) an insurmountable critical error. Invoked by the human ("run the night loop", "work overnight", "nightloop", "work until morning") and by the agent when the human goes to sleep. Trigger aliases (ru): «ночной цикл», «работай до утра», «поработай ночью»
+description: >-
+  Nighttime autonomous work loop while the human is ASLEEP and can't answer the chat. The agent takes ANY backlog task (not needing a human architectural decision), writes code, builds, tests on the harness, fixes, periodically commits and PUSHES, and self-restarts the loop. Stops ONLY when: (1) a wake time has arrived, (2) the human writes in the chat, (3) an insurmountable critical error. Invoked by the human ("run the night loop", "work overnight", "nightloop", "work until morning") and by the agent when the human goes to sleep. Trigger aliases (ru): «ночной цикл», «работай до утра», «поработай ночью»
 ---
 
 # /nightloop — autonomous work until morning

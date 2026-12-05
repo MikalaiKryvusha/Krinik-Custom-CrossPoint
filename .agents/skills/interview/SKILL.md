@@ -1,6 +1,7 @@
 ---
 name: interview
-description: Interview the human about open questions the agent must NOT decide alone — UI/UX decisions, serious technical forks, choices that define the brand or architecture. A rare event: by default the agent works autonomously. Use when the agent hits such a decision, OR when the human says "interview me", "ask me", "let's do an interview", "interview", "проведи интервью", "спроси меня", "уточни у меня". Trigger aliases (ru): «возьми интервью», «задай вопросы по развилке», «интервью»
+description: >-
+  Interview the human about open questions the agent must NOT decide alone — UI/UX decisions, serious technical forks, choices that define the brand or architecture. A rare event: by default the agent works autonomously. Use when the agent hits such a decision, OR when the human says "interview me", "ask me", "let's do an interview", "interview", "проведи интервью", "спроси меня", "уточни у меня".
 ---
 
 # /interview — interview the owner

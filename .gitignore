@@ -52,3 +52,6 @@ interviews/decisions/*.lock
 
 # Claude Code personal settings of this machine (the voice engine env, KAIF_VOICE_*)
 .claude/settings.local.json
+.kaif/work-area-knowledge/
+.kaif/codex-runtime/
+.kaif/kimi-voice.log

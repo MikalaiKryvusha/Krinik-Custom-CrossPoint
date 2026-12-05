@@ -1,6 +1,7 @@
 ---
 name: autoloop
-description: Run the agent in a LONG autonomous series over a pool of AUTONOMOUS tasks (tasks that need no human and no special resources). The agent picks a task from the pool, writes code, builds, tests on the harness, fixes, commits, and takes the next one. Invoked by the human ("run the autonomous loop", "work on your own", "autopilot", "autoloop", "grind the backlog", "work while I step away", "работай сам", "автопилот", "погриндь беклог") AND by the agent on its own initiative when there is an autonomous backlog, no active interactive task, and the environment is ready (the agent enters the mode and self-restarts after each task). Trigger aliases (ru): «работай сам», «автопилот», «погриндь беклог», «запусти автономный цикл»
+description: >-
+  Run the agent in a LONG autonomous series over a pool of AUTONOMOUS tasks (tasks that need no human and no special resources). The agent picks a task from the pool, writes code, builds, tests on the harness, fixes, commits, and takes the next one. Invoked by the human ("run the autonomous loop", "work on your own", "autopilot", "autoloop", "grind the backlog", "work while I step away", "работай сам", "автопилот", "погриндь беклог") AND by the agent on its own initiative when there is an autonomous backlog, no active interactive task, and the environment is ready (the agent enters the mode and self-restarts after each task). Trigger aliases (ru): «работай сам», «автопилот», «погриндь беклог», «запусти автономный цикл»
 ---
 
 # /autoloop — long autonomous work over a task pool
@@ -10,6 +11,13 @@ grind the pool of AUTONOMOUS tasks** one by one, until the pool is empty or a bl
 tasks — short chat reports so the human can glance in and see progress.
 
 ## 🔁 Self-invoke and self-restart (the agent starts itself)
+
+In Codex, arm this thread when entering the authorized loop with
+`node .kaif/hooks/codex-context.mjs --loop-on` (at the KAIF origin use `framework/hooks/`).
+The project's Stop hook returns the next continuation while armed. Run the same script with
+`--loop-off` at completion, at a genuine blocker, on an owner stop, or before handing over
+through a closing skill. An Interrupt also disarms the thread. Manual window measurements
+use `context-window.mjs --measure`; see the project's hook README for the five levels.
 
 The agent may and SHOULD invoke this skill **on its own initiative** (via the Skill tool), without
 waiting for an explicit command, when ALL conditions hold:

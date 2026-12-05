@@ -1,0 +1,54 @@
+{
+  "from": "2.9",
+  "to": "2.10-rc2",
+  "route": "core-update",
+  "source": "F:/Temp/kccp-kaif-210rc2-6dd34381/dist",
+  "counters": {
+    "replaced": 19,
+    "mergedModules": 3,
+    "added": 53,
+    "kept": 45
+  },
+  "diverged": [
+    ".kaif/tools/contour/core.mjs"
+  ],
+  "divergedModules": {
+    "AGENT_GUIDE.md": [
+      "## Project identity (CANON — use these, don't invent)",
+      "## Test harness (how the agent observes & drives the software)",
+      "## Git workflow"
+    ]
+  },
+  "ownerConvention": [
+    "STATUS.md",
+    "PROJECT_HISTORY.md",
+    "GOAL.md",
+    "MASTER_PLAN.md",
+    "PROJECT_STRUCTURE_EXTERNAL_MAP.md",
+    "PROJECT_ARCHITECTURE_INTERNAL_MAP.md",
+    "KAIF_FRAMEWORK.md"
+  ],
+  "verdicts": {
+    "AGENT_GUIDE.md": {
+      "baseFound": 31,
+      "baseN": 31,
+      "ceiling": 4,
+      "outcome": "merged"
+    }
+  },
+  "newModules": {
+    ".kaif/hooks/README.md": [
+      "### Codex installation and update",
+      "### Work-area knowledge"
+    ]
+  },
+  "translatedFiles": [],
+  "deprecations": {
+    "retired": 0,
+    "kept": 0
+  },
+  "date": "2026-12-05T21:53:04+03:00",
+  "core": "164c9d6eda8cafa460fb517b91f0e24c71937113d6650c616db10281a43f258c",
+  "judgeVerdict": "VERIFIED WITH CAVEATS — The named rehearsal receipt matched the live mechanical pass. The original tracked paths, KCCP adaptations, marker, contour cases and framework gates were checked. Fresh Codex entry and the post-commit worktree are reported below from their own runs.",
+  "verifiedAt": "2026-12-05T21:55:59+03:00"
+}

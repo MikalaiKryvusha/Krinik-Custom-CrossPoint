@@ -88,6 +88,9 @@ export const PARSER = {
   freeFieldMarker: '<!--\\s*(?:questions-guard:no-scenario|contour:free-field)\\s+\\S',
   // the owner row of the identity table in AGENT_GUIDE.md — default for `contour.ownerName`
   identityOwnerLabels: 'Author\\s*/\\s*owner|Автор\\s*/\\s*владелец',
+  // the neutral words an anonymous deployment writes into that row instead of a name (2.10, decision №157) — and their translated twin,
+  // since a translated deployment localizes the table; such a cell is not a name (HC judge, finding 7)
+  anonymousOwnerWords: 'the\\s+project\\s+owner|владел\\p{L}*\\s+проекта',
   // headings of the questions section, dropped from the prose render (cards are the only form)
   questionsSectionHeadings: 'QUESTIONS|Вопросы',
   // the CREATION line of the document head (`> Created: …` · `> **Создан:** …`) — the archaeology axis
@@ -183,6 +186,7 @@ const EN = {
       (nWait ? ': questions without an answer ' + nWait : '') + '. The page is open.',
     proofread: (o, p, title) => o + ', ' + p + ' asks for proofreading: "' + title + '". The page is open.',
     mockup: (o, p, title) => o + ', ' + p + ' asks you to look at a mockup: "' + title + '". The page is open.',
+    permission: (o, p) => o + ', this is ' + p + '. Your permission is needed.',
     from: (s) => 'this is ' + s, // OW4 (2.8, #98): «<owner>, this is <session>. …»
     parts: { docs: (n) => 'documents ' + n, questions: (n) => 'questions without an answer ' + n, notices: (n) => 'unread notices ' + n },
   },
@@ -356,6 +360,7 @@ const RU = {
       (nWait ? ': вопросов без ответа ' + nWait : '') + '. Страница открыта.',
     proofread: (o, p, title) => o + ', ' + p + ' просит прочитать и оставить замечания: «' + title + '». Страница открыта.',
     mockup: (o, p, title) => o + ', ' + p + ' просит отсмотреть макет: «' + title + '». Страница открыта.',
+    permission: (o, p) => o + ', это ' + p + '. Нужно ваше разрешение.',
     from: (s) => 'это ' + s, // OW4 (2.8, #98): «<владелец>, это <сессия>. …»
     parts: { docs: (n) => 'документов ' + n, questions: (n) => 'вопросов без ответа ' + n, notices: (n) => 'сообщений непрочитанных ' + n },
   },

@@ -194,8 +194,9 @@ taxonomy above) is therefore RE-READ, not remembered, at four triggers:
 4. **Ritual points:** `/resume` (the full canon pass), `/refresh-context`, and every iteration of
    the long loops (`/autoloop` · `/dayloop` · `/nightloop` · `/guarded-loop`).
 
-A refresh is a VERIFIABLE ACTION, not a claim — recalling the rule does not prove following it.
-The witness has two parts, both mandatory:
+A COMPLETED closure closes the refresh contour too: after the farewell of `/end-chat-soft` or `/end-chat-force`, every automatic trigger above stays dormant for the rest of THAT session (later work, idle, an hour, compaction), with no canon re-read or repeated creed/prayer; new sessions refresh normally, explicit `/resume` and `/refresh-context` remain direct owner orders, and `.kaif/farewell-capture.json` → `closedSessionIds` is preserved across `StopFailure` (KAIF_REFERENCE.md §17).
+
+A refresh is a VERIFIABLE ACTION, not a claim — recalling the rule does not prove following it. The witness has two parts, both mandatory:
 
 - **The marker** — `.kaif/refresh-marker.json`: `{ "at": "<ISO timestamp>", "docs": [<what was
   re-read>], "trigger": "hour|heavy-task|compaction|ritual:<name>" }`, rewritten at the refresh,
@@ -293,7 +294,7 @@ task type ("writing into the owner's artifact"), not by external truth.
 
 ### Task execution discipline — the fable loop
 
-Any non-trivial task is executed by the **fable-method** loop (`.claude/skills/fable-method/`): classify the ask → define done → gather
+Any non-trivial task is executed by the **fable-method** loop (`.kaif/skills-canonical/fable-method/`): classify the ask → define done → gather
 evidence → decide → act surgically → verify by observation → report outcome-first, with its gates and **forced artifacts** (`INTENT:` /
 `AUTH:` / `TWINS:` / `PENDING:` lines at decision points — rules at decision points, not rules in lists, are what weak sessions actually
 follow; and the one carve-out of the `AUTH:` gate stands IN ITS OWN LINE, not in a paragraph elsewhere: a ticket about a defect of KAIF
@@ -304,7 +305,7 @@ excepts does not hold). Orchestrated work (parallel evidence fan-out, adversaria
 cycles, per backlog item. **A brief to a subagent has five parts** (2.10): task context · bounds · role · report · the main agent's duty
 after — subagents counted before and after against the project owner's budget, the report a finding until verified — copy
 `.kaif/_subagent-brief-template.md`; where the subagent hook is wired (`.kaif/hooks/subagent-preamble.mjs`), it adds the canon reading
-and three bounds. Whenever work is claimed complete (yours or another agent's), run a **`/fable-judge`** pass before presenting it as
+and three bounds. If the owner enables strict code review for this chat, announce the trigger and use `/strict-code-review` for each finished change. Otherwise follow the usual cadence. Whenever work is claimed complete (yours or another agent's), run a **`/fable-judge`** pass before presenting it as
 done — mandatory in the loops and in `/release`. **KAIF adds one obligation at step 5, and it is stated HERE rather than inside the
 loop's own text:** verification is not only *observed*, it is *produced*. New behaviour ships together with the artifact that checks it
 — test suite, checklist, fixture, guard — planned in the SAME step, never "later" (`TESTING_FRAMEWORK.md` → "The work produces its own
@@ -641,6 +642,7 @@ Grow this tooling over time; each command, stand and device gets its row in the 
   caught by the owner is a failure of the framework.
 - **The owner's originals are inviolable.** A document from the owner is committed verbatim BEFORE any
   edit (checklist step 18) — never "improve" an original that isn't safely in history yet.
+- **Verify the worktree at handoff.** After the final task commit, run `git status --porcelain=v1 --untracked-files=all`. Resolve task leftovers and check again. Preserve pre-existing owner files and report any remaining paths or their authorized disposition. An empty result means the worktree is clean even when the branch is ahead of its remote.
 - **One tool call — one action.** `git add`, `git commit`, `git push` — each its own tool call, never chained with `&&` or `;`:
   an auto-mode permission classifier refuses a chain it passes step by step; a chained commit command filled into a skill runs
   as its steps. Message in `-m`, text the shell mangles in a file (`-F`). A refused single action: no retry, no bypass — tell the owner.
@@ -824,7 +826,7 @@ of a MOMENT carries both, in the owner's local time:
   written down or committed. They differ, and the difference is often the interesting part.
 - **The moment is PROBED, never felt:** `date '+%Y-%m-%d %H:%M %z'` (`+0300` → write `+03:00`; PowerShell: `Get-Date -Format 'yyyy-MM-dd HH:mm zzz'`) in the SAME
   tool call as the write — a session's sense of time comes from the volume of work, not from the clock (origin issue #96: stamps 1–5 minutes ahead; "missed 12:00" said at 11:50); a decision about a named hour reads the probe too.
-  Where the clock hook is wired (`.kaif/hooks/clock-now.mjs`, 2.10), write the NOW placeholder — the word NOW in white square brackets — and the machine's clock fills it on the write; elsewhere, the probe.
+  Where the clock hook is wired (`.kaif/hooks/clock-now.mjs`, 2.10), write the NOW placeholder — `⟦NOW⟧`, the word NOW between U+27E6 and U+27E7, never ASCII `[NOW]` — and the machine's clock fills it on the write (in a code span it stays literal); elsewhere, the probe.
   Not captured → an honest `≈ 2026-08-07 10:05 +03:00` — an invented number is worse than a missing one (the three-doors rule in `PHILOSOPHY.md`).
 - **What is a stamp:** decisions, closures of tasks/phases/bugs, milestones in a document's status,
   receipts the machinery writes. **What is NOT** (a date is enough, and demanding time there is

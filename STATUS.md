@@ -6,6 +6,7 @@ work project. From now on it is a standalone project.
 
 ## Where to continue
 
+- **KAIF 2.10-rc2 — 2026-12-05.** The working update used the same pinned artifacts and signed receipt as the rehearsal. `update-verify` passed. A fresh Codex thread on the trusted `d:` spelling returned 0 for `--alive`. The local skill fills and contour decision protection carried over. See the [field report](reports/KAIF_UPDATES/KCCP_KAIF_2.10-rc2_UPDATE_REPORT.md) for reproduction and the mirror inventory repair.
 - **FIRST — bug 18 (S1, the owner's trust)** `bugs/18_figure_caption_torn_on_reader.md`: on debug3 the owner met figure 15
   dirty and the captions of figures 17 and 18 torn from their pictures — `[OWNER] 2026-11-20 17:34 · chat: «чиним две
   недели это»` · 17:36 «отвратительная работа» and his rule: a long caption keeps ≥ 2 lines on the picture's page, the rest

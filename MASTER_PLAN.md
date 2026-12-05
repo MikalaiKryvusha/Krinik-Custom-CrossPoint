@@ -23,7 +23,7 @@
 
 - **Цель фазы:** проект поднят на ПК владельца, сборка, тесты и симулятор проходят, KAIF развёрнут, правила из
   `legacy/` перенесены в канон.
-- **Шаги:** клон форка `crosspoint-reader` с SDK в `firmware/`; установка PlatformIO, CMake, Node; билд
+- **Шаги:** клон форка `crosspoint-reader` с SDK в `firmware/`; установка PlatformIO, CMake, Node; билд <!-- KAIF-VERSION-OK: version at Phase 0 deployment -->
   `x4pro-krinik-debug`, `ctest`, симулятор; KAIF 2.9 + 2.10 WIP; перенос `legacy/` в `STATUS.md`,
   `PROJECT_HISTORY.md`, `EXPERIENCE.md`.
 - **Статус:** 🔧 KAIF развёрнут 2026-11-09; `firmware/` склонирован; MSYS2 UCRT64 и PlatformIO стоят с 2026-11-09 15:24 +03:00; симулятор под Windows портируется (ресёрч 01); сборка под читалку и `ctest` на ПК ещё не запускались.

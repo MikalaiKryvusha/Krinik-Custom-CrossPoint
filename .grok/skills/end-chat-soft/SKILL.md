@@ -9,7 +9,22 @@ The human wants this chat closed — but closed WELL, not fast. The work continu
 with OTHER agent sessions that start from an empty context. Two phases: first honor the work,
 then run the full closure ritual. Never rush either phase.
 
+## Step 0. Who closes — the owner's word or a MEASURED window
+
+Close only (a) at the owner's word — pass his words verbatim in the skill's args, `owner: «…»` — or (b) when the window is measured at
+or above the project's closing level: `node .kaif/hooks/context-window.mjs --measure` (exit 0 — may close · 1 — too early, keep working ·
+2 — nothing to measure, and then only the owner's word closes; without the refresh-hooks module the window does not close the chat).
+Run the closing as the skill where the agent system knows it — with hooks running, the context-window gate measures at the call and
+denies an early one; an agent system can withhold the project's hooks and skills from a session (a folder it does not trust), and then
+this step IS the gate. «The window feels full» is not a measurement: a session closed «by the window» at 53 % (KAIF 2.10).
+Once the measured window reaches the closing level, do not take another task in this chat: enter this closure and finish it. A new owner
+message does not clear that obligation while the window remains above the level. Compaction is a closure incident, not permission for ordinary work: record it and finish the forced handover.
+
 ## Phase A. The advance order — keep working to a natural cut
+
+In Codex, run `node .kaif/hooks/codex-context.mjs --begin-handoff` before writing either handover file (origin: `framework/hooks/`).
+
+When the project registers work areas, run `node .kaif/hooks/work-area-knowledge.mjs pending --current` before saving the handover. Close each current-session check through its notes or a reasoned repeat, using the hook's session ID if requested.
 
 The order usually arrives WHILE you are working ("wrap up when you're done"). Then:
 
@@ -126,6 +141,11 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 
 Report to the human: what was recorded, what was built, the commit hash(es), what was pushed, and
 the handover in one paragraph — the main thing the NEXT chat should do first. That's the goodbye.
+
+**Write the farewell into the file yourself, then say it.** Put the whole farewell, exactly as you are about to print it, into
+`FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md` at the project root (replacing what is there), then print the same text as your last
+message. The Stop hook `stop-farewell-capture.mjs` only repeats that write; in a session whose hooks do not run (`--alive` exit 1)
+nothing else writes it, and the next chat's `/resume` reads an older chat's goodbye (2.10: a source chat's last words were lost so).
 It carries the ENTRY COST line `node .kaif/kaif-core.mjs check` printed (`ℹ entry cost: /resume reads … ~ Nk tokens — X % of …`),
 said in the owner's language: the price of entering the next chat is the owner's to see at every closing (2.8, origin issue #99).
 
@@ -141,6 +161,10 @@ the five steps BEFORE the farewell, never after it — and if a place could not 
 place and its missing retraction command instead of answering `none`.
 
 ## Notes
+
+In Codex, after saving STATUS and the farewell and just before sending the farewell, run
+`node .kaif/hooks/codex-context.mjs --handoff` (origin: `framework/hooks/`). This disarms
+the autonomous loop and identifies this thread to the Stop farewell hook.
 
 - The family in one line: **/pause — the chat continues later; /end-chat-soft — finish properly,
   then say goodbye; /end-chat-force — capture the essentials and say goodbye right now.**
