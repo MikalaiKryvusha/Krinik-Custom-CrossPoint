@@ -103,6 +103,10 @@ copy for this case on the recovered settings. The original book still reproduces
 See the [detector run](../testcases/reports/2026-12-06_bug18_filter.md). The full Windows host run exposed an existing
 BMP compile failure and a cached test executable from the parked BMP branch. Device delivery remains open.
 
+2026-12-09 18:18 +03:00: the detector reached the owner's card in `cp-2.0.0-kccp-1.1.4-debug4.bin` (firmware `9cbf7708`); figures 15 and 17
+matched the 2026-12-06 frames pixel for pixel on the simulator ([debug4 smoke](../testcases/reports/2026-12-09_kccp114_debug4_smoke.md)).
+Not verified on the reader. The caption half still needs the repaired EPUB on the card; it was not copied.
+
 ## Links
 
 - `plans/07_EPIC_figure_caption.md` (epic 07 — figure keep-together); `ideas/14_viewer_smart_filter_bw_lowres.md` (the
