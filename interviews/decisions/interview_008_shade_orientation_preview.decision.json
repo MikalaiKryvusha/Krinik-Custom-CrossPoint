@@ -1,0 +1,17 @@
+{
+  "kind": "interview",
+  "document": "interviews/interview_008_shade_orientation_preview.md",
+  "by": "Mikalai Kryvusha",
+  "at": "2026-12-10T13:28:55.817Z",
+  "atHuman": "10 декабря 2026, 16:28 (+03:00)",
+  "comment": "",
+  "answers": {
+    "Q1": {
+      "choice": "B",
+      "text": "",
+      "comment": ""
+    }
+  },
+  "rev": "c8486106872d11dbcede819884cb5deb090499767d890e3e3994e685cf66d2ee",
+  "revAfter": "94490a33ebba87d4eecf5fd2fea0388d69c5a60b34991be462f94a35121e32e2"
+}
