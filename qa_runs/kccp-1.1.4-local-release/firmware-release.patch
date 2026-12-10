@@ -1,0 +1,104 @@
+diff --git a/README.md b/README.md
+index a3f54d4d..1f95f7d1 100644
+--- a/README.md
++++ b/README.md
+@@ -1,9 +1,9 @@
+ # CrossPoint Reader — сборка krinik (Xteink X4 Pro)
+ 
+ Форк [crosspoint-reader/crosspoint-reader](https://github.com/crosspoint-reader/crosspoint-reader) 2.0.0 для
+-**Xteink X4 Pro** с экраном UC8279. Версия на экране «Об устройстве» — `cp-2.0.0-krinik-1.1.2`: имя собирается из
+-версии CrossPoint и версии форка — `cp-<CrossPoint>-krinik-<krinik>`.
+-Прошивка и руководство — на странице [Releases](../../releases) (последний — `krinik-1.1.2`).
++**Xteink X4 Pro** с контроллером экрана UC8179 или UC8279. В обычной сборке 1.1.4 на экране «Об устройстве»
++указано `cp-2.0.0-kccp-1.1.4`, в сборке для мамы — `cp-2.0.0-kccpm-1.1.4`.
++Опубликованные сборки доступны на [странице релизов KCCP](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases).
+ Оригинальный README апстрима — ниже, после этого раздела.
+ 
+ > ❤️ *Проект посвящён моей маме — Кривуше Софии Фадеевне, очень большому читателю-книголюбу, которая привила мне любовь к чтению книг.*
+@@ -88,15 +88,17 @@
+ ## Прошить
+ 
+ **С карты (через провод или веб):**
+-1. Скачать `cp-2.0.0-krinik-1.1.2.bin` со страницы [Releases](../../releases).
++1. Выбрать образ своего варианта. Для версии 1.1.4 это `cp-2.0.0-kccp-1.1.4.bin` или `cp-2.0.0-kccpm-1.1.4.bin`.
+ 2. Положить на карту — в корень или в скрытую папку `/.firmware`. Без провода: **Передача файлов** →
+    **Подключиться к сети** → открыть показанный адрес в браузере → **Files** → **Upload**.
+ 3. На читалке: **Настройки → Система → Обновление системы с SD-карты** (в krinik — «Прошивка с SD карты») →
+    выбрать файл → подтвердить. Читалка проверяет заголовок, контрольную сумму и SHA256 и повреждённый файл не запишет.
+-4. Дождаться перезагрузки, ничего не нажимая. Проверить: **Об устройстве** — `cp-2.0.0-krinik-1.1.2`.
++4. Дождаться перезагрузки. В **Настройки → Система → Об устройстве** указана версия выбранного файла без расширения `.bin`.
+ 5. Положить на карту `RUKOVODSTVO-krinik.epub` — руководство по всем настройкам — и открыть как книгу.
+ 
+-**Не соглашаться на «Проверить обновление»**: читалка поставит официальную версию и затрёт эти правки.
++Начиная с KCCP 1.1.4 для обновления по воздуху открыть **Настройки → Система → Канал обновлений**,
++выбрать канал и нажать **Проверить обновление**. В канале KCCP читалка ищет новую сборку своего варианта.
++В канале CrossPoint установка обновления заменит KCCP официальной прошивкой.
+ 
+ ## Откатиться на официальную прошивку
+ Тем же путём, с файлом `crosspoint-<версия>-x4pro.bin` со страницы
+@@ -113,7 +115,8 @@
+ ## Собрать самому
+ 
+ ```sh
+-git clone --recurse-submodules -b nikolai https://github.com/MikalaiKryvusha/crosspoint-reader.git
++# Распакуйте архив исходников прошивки и перейдите в его каталог.
++# Распакуйте содержимое архива исходников SDK в подкаталог freeink-sdk/.
+ python3 -m venv .venv && .venv/bin/pip install platformio
+ .venv/bin/pio run -e x4pro-krinik          # → .pio/build/x4pro-krinik/firmware.bin
+ .venv/bin/pio run -e x4pro-mama            # сборка для мамы
+diff --git a/platformio.ini b/platformio.ini
+index b73aecdf..e47fa01b 100644
+--- a/platformio.ini
++++ b/platformio.ini
+@@ -840,10 +840,9 @@ build_flags =
+   -DENABLE_SERIAL_LOG
+   -DLOG_LEVEL=1 ; Set log level to info for release candidate builds
+ 
+-; --- Nikolai's custom X4 Pro build: release flags + version suffix "-krinik" ------
++; --- KCCP release profiles for the X4 Pro ------
+ ;   pio run -e x4pro-krinik   →   .pio/build/x4pro-krinik/firmware.bin
+-[env:x4pro-krinik]
+-extends = env:x4pro-gh_release
++[kccp_x4pro_release]
+ build_flags =
+   ${base.build_flags}
+   -DFREEINK_DEVICE_X4PRO=1
+@@ -851,7 +850,6 @@ build_flags =
+   -DBOARD_HAS_PSRAM
+   -DUSB_PRODUCT=\"CrossPoint_X4_Pro\"
+   -DUSB_MANUFACTURER=\"CrossPoint\"
+-  -DCROSSPOINT_VERSION=\"cp-${crosspoint.version}-kccp-${krinik.version}\"
+   -DKCCP_VERSION=\"${krinik.version}\"
+   -DENABLE_SERIAL_LOG
+   -DLOG_LEVEL=1
+@@ -861,6 +859,11 @@ build_flags =
+   -DFREEINK_FRONTLIGHT_LOG_CURVE=1
+   -DFREEINK_FRONTLIGHT_DITHER=1
+ 
++[env:x4pro-krinik]
++extends = env:x4pro-gh_release
++build_flags =
++  ${kccp_x4pro_release.build_flags}
++  -DCROSSPOINT_VERSION=\"cp-${crosspoint.version}-kccp-${krinik.version}\"
+ 
+ ; Diagnostic build debug9: OTA target for debug8 with OTA and calibration checkpoints on the SD card.
+ [env:x4pro-krinik-debug]
+@@ -988,17 +991,8 @@ build_flags =
+ [env:x4pro-mama]
+ extends = env:x4pro-gh_release
+ build_flags =
+-  ${base.build_flags}
+-  -DFREEINK_DEVICE_X4PRO=1
+-  -DFREEINK_CAP_USB_MSC=1
+-  -DBOARD_HAS_PSRAM
+-  -DUSB_PRODUCT=\"CrossPoint_X4_Pro\"
+-  -DUSB_MANUFACTURER=\"CrossPoint\"
++  ${kccp_x4pro_release.build_flags}
+   -DCROSSPOINT_VERSION=\"cp-${crosspoint.version}-kccpm-${krinik.version}\"
+-  -DKCCP_VERSION=\"${krinik.version}\"
+-  -DENABLE_SERIAL_LOG
+-  -DLOG_LEVEL=1
+-  -DUSE_BLOCK_DEVICE_INTERFACE=1
+   -DKRINIK_MAMA=1
+ 
+ [env:simulator_x4_pro_mama]
