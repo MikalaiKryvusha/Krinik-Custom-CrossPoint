@@ -30,7 +30,8 @@ async function main() {
     else if (!existsSync(paused)) writeFileSync(paused, 'disarmed\n');
     rmSync(loop, { force: true }); return 0;
   }
-  const ownerPrompt = ev.hook_event_name === 'UserPromptSubmit' && !/^\s*<(?:task-notification|system-reminder|agent-message)\b/i.test(String(ev.prompt || ''));
+  const ownerPrompt = ev.hook_event_name === 'UserPromptSubmit' && typeof ev.prompt === 'string' &&
+    ev.prompt.trim() !== '' && !/^\s*<(?:task-notification|system-reminder|agent-message)\b/i.test(ev.prompt);
   if (ownerPrompt || mode === '--loop-on') rmSync(paused, { force: true });
   if (ownerPrompt) {
     rmSync(handoverStart, { force: true });
@@ -129,6 +130,10 @@ async function main() {
     }
     const stage = stageOf(sample);
     const closing = closingStage(prior, stage);
+    // A real owner follow-up can finish its turn even though a context handover remains due.
+    // Beginning a handover ends that continuation. Synthetic prompts cannot start one.
+    const ownerContinues = !existsSync(handoverStart) &&
+      (event === 'UserPromptSubmit' ? ownerPrompt && closing >= SOFT : prior.ownerContinues === true);
     const detail = sample && `KAIF Codex: ${sample.used} / ${sample.win} tokens (${Math.round(100 * sample.used / sample.win)}% used); ${sample.win - sample.used} remaining.`;
     if (manualMeasure) {
       const observed = detail ? detail + (stage ? ' ' + stage[1] : '') : 'Current Codex window measurement unavailable.';
@@ -141,11 +146,14 @@ async function main() {
     const sameWindow = prior.win === sample?.win && prior.model === (ev.model || prior.model);
     let level = sameWindow ? Math.min(prior.level || 0, stage?.[0] || 0) : 0;
     let msg = '';
-    if (stage && stage[0] > level) { level = stage[0]; msg = detail + ' ' + stage[1]; }
+    if (stage && stage[0] > level) {
+      level = stage[0];
+      msg = detail + (ownerContinues ? ' Continue the current owner request, then return to the pending handover.' : ' ' + stage[1]);
+    }
     const handoverReason = closing >= FORCE ? 'Execute $end-chat-force and save the handover.' :
       'Finish $end-chat-soft and save the handover.';
     if (event === 'PreToolUse') {
-      if (closing && (closing >= EXPEDITE || !existsSync(handoverStart)) && !handoverTool(ev, root)) {
+      if (closing && !ownerContinues && (closing >= EXPEDITE || !existsSync(handoverStart)) && !handoverTool(ev, root)) {
         console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: event, permissionDecision: 'deny',
           permissionDecisionReason: 'KAIF Codex: the measured window requires handover. ' + handoverReason } }));
       }
@@ -159,7 +167,8 @@ async function main() {
     }
     const tmp = seen + '.tmp';
     writeFileSync(tmp, JSON.stringify({ at: new Date().toISOString(), path, model: ev.model || prior.model,
-      win: sample?.win, level, closing, sampleAt: sample?.recordEnd ?? prior.sampleAt }));
+      win: sample?.win, level, closing, sampleAt: sample?.recordEnd ?? prior.sampleAt,
+      ownerContinues: event !== 'Stop' && ownerContinues }));
     renameSync(tmp, seen);
     if (msg) console.log(JSON.stringify(event === 'Stop' ? { decision: 'block', reason: msg } :
       { hookSpecificOutput: { hookEventName: event, additionalContext: msg } }));
