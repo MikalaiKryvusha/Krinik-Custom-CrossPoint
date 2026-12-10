@@ -27,6 +27,64 @@
 
 ## Entries (newest first)
 
+## 2026-12-10 — RC1 release handover
+
+- **1.1.4 prepared locally, 2026-12-10 23:03 +03:00.** Both release images, firmware and SDK sources, and SHA-256 checksums are in [the local package](.tmp/cp210-rebase/release-1.1.4/). Firmware HEAD is still `c48027b5`, SDK `e0447a9e`. The [two-file patch](qa_runs/kccp-1.1.4-local-release/firmware-release.patch) restores the Mama frontlight and updates the source README. It reproduces the packaged firmware tree `f490f9ba`. Russian Display, About, Mama Home, reader routes and local OTA asset selection passed. [Release-pair run](testcases/reports/2026-12-10_114_local_release_pair.md) · [draft notes](docs/releases/kccp-1.1.4.md). The package is local and awaits a publication decision. The owner estimates a full `/resume` entry at about 98,000 tokens.
+
+- **Handover 2026-12-10, end of chat.** Start with `git -C .tmp/cp210-rebase/firmware rev-parse --short HEAD` (`c48027b5`) and `git -C .tmp/cp210-rebase/firmware submodule status` (SDK `e0447a9e`). The public `debug9` bundle was built from `97e0919c`. The later localization commit is preserved in the local trial checkout and as a patch under `.tmp/cp210-rebase/localization-handover/`. Resume the approved 1.1.4 release preparation from there. The battery indicator request is in the backlog, with no version assigned. Keep the 1.1.4 panel and codec checks in the owner's simulator scope; use the two run reports before deciding which verification remains. Completed deliveries and obsolete debug checkpoints moved to [the chronicle](PROJECT_HISTORY.md#2026-12-10--debug9-session-handover).
+
+- **Russian firmware localization fixed.** `[OWNER]` 2026-12-10 21:46 +03:00 · chat: «появились строки на англ языке в прошивке привыбранном русском в системе. найти и локализовать». Firmware `c48027b5` fills all 42 missing Russian entries, translates known font browser groups and errors, and corrects About labels. The catalog generator recorded zero English fallbacks in Russian. The simulator passed System, Display, Controls, About and two offline font catalog routes. The X4 Pro build passed. The changes are available for the next image. [Bug 25](bugs/25_DONE_russian_ui_english_fallback.md) · [Run report](testcases/reports/2026-12-10_russian_firmware_localization.md)
+
+- **1.1.4 simulator checks complete.** `[OWNER]` 2026-12-10 21:33 +03:00 · chat: «все это тестируй на симуляторе». UC8179 and UC8279 passed the grayscale contrast and calibration, shade return and sleep/wake scenarios. All 18 cold openings and two warm JPEG reopens passed at 2,048×1,536. The first draw took 40–54 ms for JPEG, 30–39 ms for PNG and 72–85 ms for BMP on Windows. Raw PNGdec reproduced the 74 differences. The viewer caches and frames matched in both simulator profiles. [Run report](testcases/reports/2026-12-10_debug9_controller_simulator.md)
+
+- **Debug9 OTA published and exercised on the reader.** [GitHub Latest](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.4-debug9) serves `cp-2.0.0-kccp-1.1.4-debug9.bin` from firmware `97e0919c` and SDK `e0447a9e` with both source archives and checksums. Verified the public feed, live redirect and binary SHA-256 `a0ee7f74…`. `[OWNER]` 2026-12-10 21:16 +03:00 · chat: «обновил по воздуху». The SD trace from debug8 records `downloaded`, `validated` and `boot_selected` for all 5,654,912 bytes. The physical OTA slot reported 8,257,536 bytes. The trace was copied and hash-checked over USB. About and the next check on the reader remain unobserved. [Run report](testcases/reports/2026-12-10_ota_debug9.md)
+
+- **Prior handover debt.** The KAIF test hook has unresolved ledger entries for native simulator and scratch commands it did not recognize. Physical display checks remain open. The handover deferred its full README refresh and push.
+
+- **Active 1.1.4 autonomous run.** `[OWNER]` 2026-12-10 18:27 +03:00 · chat: «делаем 1.1.4» · «работай автономно. буду нужен - зови голосом. Вопросы - в интерактивном контуре.» Queue mode for the approved 1.1.4 scope. The shared viewer selector and release-line PC regression are checked. The remaining items are live OTA and the hardware cases. Call for a needed physical action under [HOUSE_RULES П7](HOUSE_RULES.md#п7-зови-николая-голосом-когда-нужна-его-помощь), and use the review contour for owner decisions.
+
+- **Next chat.** `[OWNER]` 2026-12-10 17:40 +03:00 · chat: «закрывай, в новом чате продолжим». Run `resume`, then confirm the firmware and SDK checkpoints listed below. Run `Get-Volume` to see which reader is connected and identify its controller before any device test. Follow [CP210-09](testcases/TC_crosspoint210rc_rebase.md) for contrast, calibration, shade over gray and sleep/wake. Keep the 1.1.4 debug-image gate in [HOUSE_RULES П5](HOUSE_RULES.md#п5-имена-образов-и-состав-релиза) in force.
+
+- **Verified worktrees.** `git -C .tmp/cp210-rebase/firmware rev-parse --short HEAD` → `59db5979`, `git -C .tmp/cp210-rebase/firmware submodule status` → `e0447a9e`. The tested RC baseline was `d37868bb`. Local device images are under `.tmp/cp210-rebase/firmware/.pio/build/`. Their embedded base version remains `2.0.0` from the official RC configuration. Original `firmware/` is still at `9cbf7708` with its ten pending files preserved in `f3de415d`.
+
+- **CrossPoint 2.1.0rc SDK replay.** Trial branch `trial/kccp-sdk-cp210rc` is at `e0447a9e` with `de19f154` as its RC ancestor. Pro/Picco display, SD/USB and both frontlight harnesses pass. The [host report](testcases/reports/2026-12-10_crosspoint_210rc_sdk.md) records the board-specific power-up correction and native sanitizer limitation.
+
+- **Firmware replay and local gates complete.** Trial `trial/kccp-114-cp210rc` at `d37868bb` descends from `d2270389`, includes the ten pending files and pins SDK `e0447a9e`. Both firmware builds and both simulator profiles pass. [Verification report](testcases/reports/2026-12-10_crosspoint_210rc_firmware.md) covers cache migration, Home/OPDS, N and EPUB image taps. `[OWNER]` 2026-12-10 16:28 +03:00 · [interview 008 Q1](interviews/interview_008_shade_orientation_preview.md): «B) Показывать поворот от текущей страницы, как в CrossPoint». Verified in all 16 host states and the landscape simulator run. Remaining gate is physical UC8179/UC8279 behavior. No removable reader volume was present.
+
+- **New reader, pictures calibration fixed.** Local bug 20 (`bugs/20_DONE_pictures_calibration_first_open_hang.md`): debug6 supplies the actual B/W image for the detected UC8179. `[OWNER]` 2026-12-10 15:13 +03:00 · chat: «заработало. … продолжаем делать 1.1.4». The rebase carries the controller-specific fix. The debug6 checks remain in the local bug and calibration notes.
+
+- **Bug 20 fix on the affected SD.** `[OWNER]` 2026-12-10 14:51–14:52 +03:00 · chat: «фикси» · «нужна прошивка, которая и этот контроллер тоже поддерживает» · «и работает с пониманием того, на каком контроллере она работает». KCCP 1.1.4-debug6 (`27013c7d…`) copied to `/.firmware/`, SHA-256 matched, card ejected. The same image selects the base at runtime using the detected controller. Both simulator profiles passed. Physical contrast remains pending. Local evidence is in `testcases/reports/2026-12-10_bug20_calibration.md`.
+
+- **Autonomous 1.1.4 work.** `[OWNER]` 2026-12-06 00:35 +03:00 · chat: «работай автономно». Working pool in order:
+  1. Bug 18 detector passed the two target and two control simulator cases. Both device environments built locally.
+     The full Windows host run exposed stale BMP coverage. The bound EPUB and device check still await the card.
+  2. Full-screen BMP [passed the simulator cases](testcases/reports/2026-12-06_bmp_viewer.md) on the isolated checkout. The
+     fresh host suite ran 1016 cases with nine known Windows failures and no new failures. The seven source files were
+     transferred byte for byte to `wip/kccp-1.1.4` before subsequent build and test annotations. The primary checkout
+     passed 25 selected BMP, line-art and version cases.
+  3. Update settings and local asset selection [passed on both X4 Pro profiles](testcases/reports/2026-12-06_kccp114_ota_settings.md).
+     The [combined reader smoke](testcases/reports/2026-12-06_kccp114_reader_smoke.md) passed for both profiles, including the Mama caption carry.
+     Physical OTA is separate.
+  4. Idea 14's content-based N and large-source path: [epic 18](plans/18_EPIC_viewer_content_upscaling.md).
+     Phase 1's row-fed prototype matched the current N in 111 cases with no missed horizontal rows or repeated vertical
+     calculations. [Phase 2](plans/20_epic18_p2_content_signals.md) measures content cues. Production decoder integration follows.
+  The direct card check waits for the reader. FB2 is assigned to 1.1.5.
+  `[OWNER]` 2026-12-06 01:07 +03:00 · chat: «работай автономно до переполнения контекста». Use the current chat's measured
+  limits and handover steps in [HOUSE_RULES П6](HOUSE_RULES.md#п6-пороги-контекстного-окна).
+  `[OWNER]` 2026-12-06 01:10 +03:00 · chat: «не забудь в конце работы мягко закрыть чат». Close softly at the work or
+  measured context boundary.
+
+- **Release-line checks.** The toolbar, shade, Home and update settings passed on both simulator profiles. The integrated caption carry was checked on the Mama profile. The reader OTA trace confirms that debug8 validated the debug9 payload and selected its boot partition. The two-panel and large-image checks in the owner's simulator scope passed. The Russian localization fix passed locally. Direct About and repeat OTA readback on the reader remain open in the OTA report.
+
+## Next after Task 0 — rename the firmware krinik → KCCP
+
+Owner, 2026-11-08: the custom firmware is renamed from **krinik** to **KCCP** (Krinik Custom CrossPoint). Docs of this repo
+already say KCCP. In the firmware fork it is still krinik:
+- [ ] version string `2.0.0-krinik…` → `…-kccp…` (the OTA check compares the CrossPoint part — keep it working), env names
+  `x4pro-krinik*` / `simulator_x4_pro_mama`, on-device strings, the fork README, the Russian guide `РУКОВОДСТВО.epub`;
+- [ ] next releases and tags as `kccp-<version>`; released `krinik-*` tags, branch names and image file names stay as history;
+- [ ] build, host tests and simulator. The agent verifies the remaining device behavior when the card and logs are accessible.
+
 ## 2026-12-10 — debug9 session handover
 
 - **Current chat, 1.1.4 autonomous queue.** `[OWNER]` 2026-12-10 20:57–21:00 +03:00 · chat: «собери мне очередной дебаг в гх, чтобы я проверил обновление по воздуху» · «работай автономно - буду нужен, зови голсом.» · «включай режим строгого ревью кода». Debug9 is public. Continue through the approved 1.1.4 work until no item can advance. Use the independent review gate for each finished code change in this chat and the Silero/Glass call when the reader or an owner decision is needed.

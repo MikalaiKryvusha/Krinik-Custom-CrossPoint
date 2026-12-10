@@ -60,7 +60,7 @@
 >      overwrote-tracked, tool-crash, false-defect, wrong-directory, missing-dependency, own-process-killed,
 >      wrote-outside-project, suite-not-run, owner-as-tester, guessed-instead-of-measured, fixture-not-real-data,
      owner-word-misread, scratch-fixture-availability, native-codec-include-path,
-     metadata-pass-download-redirect-fail, image-rotation-asymmetry -->
+     metadata-pass-download-redirect-fail, image-rotation-asymmetry, edition-specific-update -->
 >
 > | Class slug | The failure it names |
 > |---|---|
@@ -83,6 +83,13 @@
 > Skill: `/experience` (capture a lesson · recall relevant lessons).
 
 ## Entries
+
+### EXP-0052 · 2026-12-10 · ✅ · #ota #release
+class: edition-specific-update
+mechanized: firmware `test/kccp_version/KccpVersionTest.cpp` checks the edition suffixes. The RC1 release harness `.tmp/cp210-rebase/rc1/asset_matrix.py` additionally exercises both missing-image feeds through the production parser.
+**Context:** RC1 ships ordinary and Mama X4 Pro images under one tag. Either order of two matching assets can make a first-file selector look correct for one edition.
+**Lesson:** Exercise both clients against both asset orders and feeds missing each edition in turn. Require the exact download URL and byte count for a match, and no offer when the matching file is absent. Run the same production parser against the public Latest feed and hash the anonymous downloads. [RC1 evidence](testcases/reports/2026-12-10_114_rc1.md)
+**Repro:** `.tmp/cp210-rebase/rc1/asset_matrix.py` runs the four local feeds through `verify_feed.exe`; `verify_public.py` checks the real feed while RC1 is Latest. The physical boot and repeat check are separate observations.
 
 ### EXP-0051 · 2026-12-10 · ❌→✅ · #simulator #codec #windows
 class: native-codec-include-path
