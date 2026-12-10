@@ -2,7 +2,7 @@
 
 **Status:** 🔴 OPEN · **Severity:** S2 · **Version/build:** installed PNGdec 1.1.6, portable C/C++ build under Windows UCRT64
 **When/context:** 2026-12-06 01:54–02:01 +03:00, checking native scanlines for idea 14
-**Fixing:** verify the same sample on the X4 Pro decoder when the physical reader is available
+**Fixing:** simulator replay completed per the owner's request. The raw decoder discrepancy remains open.
 
 ## Goal and acceptance
 
@@ -34,9 +34,10 @@ the expected 159,873 grays exactly.
 ## Hypothesis and follow-up
 
 The difference is associated with the compressed stream rather than the IDAT split or the filtered scanline contents.
-The host results do not isolate inflate from the vendor input buffering around it. Compare both inputs through the
-reader's installed path before deciding on a library fix. Preserve a new failure (if observed) as a regression case
-with known pixels and a public-safe fixture before any upstream report.
+The host results do not isolate inflate from the vendor input buffering around it. The debug9 X4 Pro simulator linked
+PNGdec 1.1.6 on both controller profiles. The native Gray8 probe reproduced the 74 differences and delta 62. All three
+versions produced identical 2-bit viewer BMPs and screenshots in both simulated controllers. Preserve a public-safe
+regression fixture before any upstream report. [Follow-up run](../testcases/reports/2026-12-10_debug9_controller_simulator.md)
 
 ## Links
 
