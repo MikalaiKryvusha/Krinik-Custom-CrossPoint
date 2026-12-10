@@ -83,6 +83,15 @@
 
 ## Entries
 
+### EXP-0048 · 2026-12-10 · ❌→✅ · #build #host-tests #display
+class: suite-not-run
+mechanized: FreeInk SDK `libs/display/FreeInkDisplay/test/host/run_pro.py` and `run_picco.py`
+**Context:** The KCCP SSD1677 power-up fix moved onto the CrossPoint 2.1.0rc SDK, whose shared factory-gray path also serves Picco.
+**Result:** The Pro check passed on the first replay. The Picco YRD check failed against the same replay and passed on pinned RC. Both passed when the separate power-on was scoped to X4 Pro.
+**Lesson:** For a board-specific change replayed onto a shared driver, run the target board's harness and the neighboring board harness against the pinned base and the candidate. [Evidence](testcases/reports/2026-12-10_crosspoint_210rc_sdk.md)
+**Repro:** Run `python3 libs/display/FreeInkDisplay/test/host/run_pro.py` and `python3 libs/display/FreeInkDisplay/test/host/run_picco.py` in the SDK checkout.
+**Trigger:** Replaying a board-specific driver change after upstream adds callers to the same path.
+
 ### EXP-0047 · 2026-12-06 · ✅ · #scratch #test
 class: scratch-fixture-availability
 none-cheap: replay inputs include the owner's local book and settings, and the agent identifies which copies a handoff needs
