@@ -83,6 +83,11 @@
 
 ## Entries
 
+### EXP-0050 · 2026-12-10 · ❌→✅ · #ota #http #compatibility
+class: metadata-pass-download-redirect-fail
+mechanized: FreeInk SDK `6a208c0c` and `SecureNet/test/host/test_http_headers.cpp`
+Metadata parsing does not exercise the firmware asset redirect. Replay the received redirect against the installed client's pinned parser. Debug4 rejects GitHub's 4,203-byte header while debug7 accepts it. The capture stays private because its signed URL is temporary. [Evidence](bugs/23_kccp_ota_install_fails_from_debug4.md)
+
 ### EXP-0049 · 2026-12-10 · ❌→✅ · #viewer #geometry #rotation
 class: image-rotation-asymmetry
 mechanized: firmware `test/sharp_upscale/SharpUpscaleTest.cpp`, `SharpContentTest`
