@@ -87,6 +87,24 @@
 
 `[OWNER]` 2026-12-05 · этот чат, решение о принятии порогов KAIF 2.10.
 
+### П7. Зови Николая голосом, когда нужна его помощь
+
+Если для продолжения нужны руки Николая или короткий ответ, вызови его голосом Silero с сигналом
+Glass и продублируй просьбу в чате. Для PowerShell используй команду из строки «Голосовой движок» ниже.
+
+[OWNER] 2026-12-10 14:19 +03:00 · чат: «зови голосом, когда нужна такая моя помощь! у нас есть это в KAIF правилах! и на компе есть движок голосовой»
+
+[OWNER] 2026-12-10 14:21 +03:00 · чат: «неверный голос нашёл ты, звук Glass должен был быть»
+
+### П8. Одно поле ответа для сравнения картинок
+
+Показывай пары целиком в одном окне. Дай одно поле для общего выбора. Для страницы с несколькими парами и короткой
+инструкцией открывай документ через `review.mjs <документ> --notice`. Для одного макета подходит `--mockup`.
+Сухой рендер уведомления проверяй через `buildNoticePage`. В этой версии `--notice --no-serve` запустил страницу
+и голосовой вызов.
+
+`[OWNER]` 2026-12-10 18:49 +03:00 · чат: «я не собираюсь вычитывать этот бред по разным абзацам по одной строчке!»
+
 ## 2. Стенды, окружения и устройства
 
 Перед оконным прогоном со снимками проверь, свободен ли верхний левый угол. Если другой агент запустил там Silent Storm
@@ -131,6 +149,20 @@
 | `tar` / `curl` / `find` | Git Bash: GNU tar 1.35, curl 8.4.0 (mingw64), GNU find; PowerShell: `tar` = `C:\Windows\system32\tar.exe` (bsdtar), `curl` = псевдоним `Invoke-WebRequest`, `find` = `find.exe` Windows | `type -t tar curl find`; `Get-Command tar,curl,find` |
 | Окончания строк в git | этот репозиторий `core.autocrlf=true`; клон `firmware/` `core.autocrlf=false` (EXP-0007); помощник учётных данных `manager` | `git config --get core.autocrlf`; `git -C firmware config --get core.autocrlf` |
 | Менеджер пакетов | winget (из обеих оболочек); MSYS2 pacman в `F:\ai_sandbox\msys64` | `command -v winget` |
-| Голосовой движок (2026-11-17) | Silero в общей папке всех проектов `D:/work/ai_sandbox/tools/silero_tts`: `voice/soft_say.py` (рендер), `voice-say.mjs` (база); KCCP подключает их через `.claude/settings.local.json` → `env` (`KAIF_VOICE_RENDER`, `KAIF_VOICE_BASE_TOOL`, `KAIF_VOICE=eugene`), как KUMM; старый `say.py` падает с `ValueError` | `node .kaif/tools/contour/voice-soft.mjs --file voice/<файл>.txt --play` → строка `voice-soft: …soft.wav (KAIF_VOICE_RENDER, voice eugene)` |
+| Голосовой движок (2026-12-10) | Silero `eugene` с оригинальным `glass.opus` в `D:/work/ai_sandbox/tools/silero_tts`. В Codex унаследованный `KAIF_VOICE_TOOL` указывал на прежний движок. В вызове используй `say.py --file` через команду ниже. | `say.py --file <фраза.txt> --no-play --out .tmp/voice-check.wav` вывел `soft voice:`. После секунды тишины записан сигнал Glass, корреляция с декодированным оригиналом 0,999999918. |
 | Читалка на проводе (2026-11-17) | USB-накопитель `VID_303A&PID_1001`, карта — буква `H:` (FAT32, 14,5 ГБ; 2026-11-09 была `G:`); последовательного порта нет — живой лог так не снять | PowerShell: `Get-Volume`; `Get-PnpDevice -PresentOnly \| ? FriendlyName -match 'USB Mass'` |
 | Ловушки, оплаченные инцидентами | EXP-0004 (cp1251 в Python из Git Bash), EXP-0007 и EXP-0019 (CRLF), EXP-0008 (`grep` падает на длинном потоке), EXP-0010 (`cd` в параллельных вызовах), EXP-0017 (временные файлы вне проекта) | `EXPERIENCE.md` |
+
+Голосовой вызов из PowerShell в корне проекта:
+
+```powershell
+$env:TEMP = (Resolve-Path -LiteralPath '.tmp').Path
+$env:TMP = $env:TEMP
+$voiceDir = 'D:/work/ai_sandbox/tools/silero_tts'
+$env:KAIF_VOICE_FILE_TOOL = ConvertTo-Json -Compress -InputObject @(
+  "$voiceDir/venv/Scripts/python.exe", '-I', "$voiceDir/say.py", '--file', '{file}'
+)
+$env:KAIF_VOICE_TOOL = (Resolve-Path -LiteralPath '.kaif/tools/contour/voice-soft.mjs').Path
+$env:KAIF_VOICE_BEEPS = 'embedded'
+node .kaif/tools/contour/review.mjs --call '<что нужно>'
+```

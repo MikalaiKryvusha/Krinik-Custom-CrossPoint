@@ -89,6 +89,14 @@ simulator (tools/sim_run.sh) ──shots + log──▶ qa_runs/ ──▶ PR fr
   stays after it (host test `test/line_art_filter/`, real GEB histograms). Bug 18 adds a narrower dense-ink branch
   for JPEG. Both book and viewer pixel caches use the classifier version, while EPUB section layout has its own cache.
   `test/page_squeeze/` guards bug 16's squeeze.
+  The viewer's N scaler consumes ordered `GrayRowSink` rows through the original fixed-point kernels in
+  `SharpUpscale.h`. JPEGDEC's horizontal fragments assemble in one `JpegGrayBand`; PNGdec supplies scanlines directly,
+  and the BMP reader takes logical rows in display order. Small sources can stage at most 8,192 gray bytes so the codec
+  releases its workspace before N allocates. In `judgeLineArt`, the viewer checks the existing grayscale histogram and
+  runs `SharpContent.h` on complete source rows of enlarged line art. The probe recognizes aligned labels or sparse
+  outlines with long strokes on both axes. It explicitly vetoes regular two-axis dot patterns before the legacy tiny
+  image path. N shares the integer fit with BMP. A provisional render uses the scratch name so the next open retries,
+  and a complete selection is cached only after both decoding and bitmap output finish.
 - `lib/BmpToBmpConverter/BmpToBmpConverter.{h,cpp}` — a BMP of any depth to a screen-ready 2-bit BMP (1-bit sources stay
   1-bit): source rows by `Bitmap::readRowGray` (display order, seek per row), bilinear up / area-average down, the tone
   curve AFTER the scaling, `adjustPixel` (a no-op: `USE_BRIGHTNESS = false`, `BitmapHelpers.cpp`) and an Atkinson dither
@@ -112,6 +120,9 @@ simulator (tools/sim_run.sh) ──shots + log──▶ qa_runs/ ──▶ PR fr
   onExit): a short press pages the pictures, a long press turns the picture. Idea 09 (1.1.3-debug2, in work): every
   picture OPENS by its shape — `shapeTurns()` sets `viewTurns` in `onEnter` and `openSibling` (a wide picture in a
   portrait reader → «Альбомная 180°», a tall one in a landscape reader → «Книжная»).
+  On UC8179 the separate Absolute grayscale phase uses B/W-dependent waveforms. The viewer now draws the image's
+  B/W frame before that phase when `HalDisplay` reports a detected UC8179. The EPUB path on UC8179 paints its B/W
+  frame before Overlay. [Bug 20 device trace and correction](bugs/20_DONE_pictures_calibration_first_open_hang.md)
 - `src/activities/ActivityManager.{h,cpp}` — one current activity + a stack: `startActivityForResult` PUSHES (the parent
   stays alive, no `onExit`), `finish()` POPS (the parent's result handler runs, then the parent is repainted);
   `goTo*` REPLACES and clears the stack (`onExit` for all). The shade is PUSHED over whatever is in front (`loop()`, the

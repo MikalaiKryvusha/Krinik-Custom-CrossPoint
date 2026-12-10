@@ -51,3 +51,18 @@ screen (the converter path with the filter) — host case 14 covers the converte
 | 12 | control | card `.tmp/b17_bmp_016_off` (the setting off) | no `Gray histogram`, no `Line art`, no `Sharp upscale` | — |
 | 13 | regression | the JPEG cards of cases 1 and 3 on the new build | the same log lines as on `fc97043d`; `tools/shot_diff.py` against the `d114_3_*` shots TOTAL 0 | — |
 | 14 | hygiene | `TARGETS="BmpToBmpTest" sh tools/host_tests.sh` (`SourceFilterCleansBeforeScaling`, mutation-proven); the full suite | 5/5; no new failure | pass (BmpToBmpTest 5/5, mutant red) — the full suite after the build |
+
+### Content-based N in the full-screen viewer
+
+Basis: [confirmed comparison](../plans/20_epic18_p2_content_signals.md#owner-comparison-2026-12-10). Dimensions: source format, output scale, one-axis and two-axis alignment, filter toggle, legacy formula, partial input and fixed workspace limits. Use fresh scratch cards and the same RC commit for both simulator profiles.
+
+| # | Kind | Steps | Expected | Status |
+|---|---|---|---|---|
+| 15 | smoke | Open GEB `i_022`, `i_056` and `i_078` from Browse Files on the rebased simulator. | Each opens at its fitted size. The log selects sharp for all three and writes the completed streamed N cache. `i_022` and `i_056` exercise enlargement below ×2. | pass on both profiles |
+| 16 | format | Open lossless PNG and BMP versions of the same GEB `i_078` grayscale source. | Both select sharp and their content-derived viewer BMPs have the same pixels. | pass, byte-identical on both profiles |
+| 17 | controls | Open hatched arches, a JPEG photograph, the small dot grid and `i_056` with cleanup off. | Arches and dots keep ordinary scaling. The photo and cleanup-off case do not run the spatial probe. | pass on both profiles |
+| 18 | geometry | Open a display-size source with cleanup on, then the original small formula. | No spatial probe at ×1. The formula still selects N and matches the previous output. | pass, formula frame pixel-identical |
+| 19 | error | Drive the production probe with an incomplete row stream and an active frontier over its limit. | Incomplete input returns an unavailable result. The fixed frontier limit selects ordinary rendering. | pass on host |
+| 20 | sparse labels | Open the two approved mechanical sheets as PNGs. Run the synthetic sparse fixture with no long strokes, one axis of strokes and both axes. | Both real sheets use N. The synthetic fixture selects N only with both axes. | pass on both profiles and host, disabled-branch mutant failed |
+
+[Run report](reports/2026-12-10_kccp114_viewer_selector.md)

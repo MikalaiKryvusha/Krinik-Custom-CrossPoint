@@ -85,6 +85,12 @@ examples still need the existing path. On the fixed 16-picture sample from the t
 threshold. The result supports a narrow text cue, with sparse drawing coverage open. Seven blind pairs are prepared
 for review. [Content probe](../testcases/reports/2026-12-06_upscale_content_probe.md)
 
+## Sparse engineering sheets, 2026-12-10
+
+The two `58391-01` and `58391-03` sheets from the [content probe](../testcases/reports/2026-12-06_upscale_content_probe.md) received a positive N preference in [homework 10](../homeworks/10_DONE_sparse_diagram_upscale.md). The component-aligning cue stays below its threshold on both. Straight runs are established features for technical drawings. Orthogonal structuring elements extract straight marks in [OpenCV's example](https://docs.opencv.org/3.4.20/dd/dd7/tutorial_morph_lines_detection.html). Run-length line and arc detection works from equivalent foreground spans in [Keysers and Breuel](https://www.dfki.de/fileadmin/user_upload/import/2005_KeysersBreuelOptLineArcDetec.pdf#page=1). The KCCP cue only counts long horizontal and vertical runs of ink. No vectorization is needed for the scaling choice.
+
+Measured with `.tmp/upscale_stream_proto/measure_diagram_ink.py`: the positive sheets have 3.54% and 5.39% dark pixels and 298 and 312 compact components. At a minimum run length of one twenty-fourth of the shorter axis, their weaker axis carries 4.8% and 8.7% of the ink. The proposed branch requires at most 10% ink, one compact component per 1,024 image pixels, and at least 4% of the ink in qualifying runs along each axis. A dot grid with no such runs stays outside. The six other engineering-book samples contributed four additional candidates. None of the eight Dürer-book controls qualified. The 16 GEB candidates are text, line diagrams, notation or glyphs on contact-sheet inspection. These counts come from the offline corpus and do not establish device latency.
+
 ## Native JPEG band prototype
 
 The portable build of the installed JPEGDEC supplies two chunks per 16-row band for `i_056`, and one for the shorter

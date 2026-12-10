@@ -83,6 +83,13 @@
 
 ## Entries
 
+### EXP-0049 · 2026-12-10 · ❌→✅ · #viewer #geometry #rotation
+class: image-rotation-asymmetry
+mechanized: firmware `test/sharp_upscale/SharpUpscaleTest.cpp`, `SharpContentTest`
+**Context:** The viewer's general sharpening selector grouped compact labels by one component edge and used nonreciprocal aspect bounds.
+**Result:** An angled test failed after a quarter turn while the unrotated input passed. Checking both edges and bucket phases and applying reciprocal bounds retained the intended choices. A separate cache comparison exposed float fitting at 498×479 instead of the integer BMP fit at 498×480.
+**Lesson:** Exercise a directional pixel rule after all four quarter turns and compare different formats at the exact fitted geometry. Reuse integer fitting for the shared renderer. [Evidence](testcases/reports/2026-12-10_kccp114_viewer_selector.md)
+
 ### EXP-0048 · 2026-12-10 · ❌→✅ · #build #host-tests #display
 class: suite-not-run
 mechanized: FreeInk SDK `libs/display/FreeInkDisplay/test/host/run_pro.py` and `run_picco.py`
