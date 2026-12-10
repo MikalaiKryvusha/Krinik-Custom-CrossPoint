@@ -59,7 +59,8 @@
 >      field-dropped-in-rebuild, shared-machine-not-checked, ritual-run-by-hand,
 >      overwrote-tracked, tool-crash, false-defect, wrong-directory, missing-dependency, own-process-killed,
 >      wrote-outside-project, suite-not-run, owner-as-tester, guessed-instead-of-measured, fixture-not-real-data,
-     owner-word-misread, scratch-fixture-availability -->
+     owner-word-misread, scratch-fixture-availability, native-codec-include-path,
+     metadata-pass-download-redirect-fail, image-rotation-asymmetry -->
 >
 > | Class slug | The failure it names |
 > |---|---|
@@ -82,6 +83,13 @@
 > Skill: `/experience` (capture a lesson · recall relevant lessons).
 
 ## Entries
+
+### EXP-0051 · 2026-12-10 · ❌→✅ · #simulator #codec #windows
+class: native-codec-include-path
+none-cheap: the native-codec profile is a checkout-specific Windows test environment; the simulator build and symbol check give direct evidence without a second guard.
+**Context:** The native-codec opt-in built PNGdec and JPEGDEC, but a consumer library reached the simulator wrapper without the native dependency's include path. A global Linux define also broke AnimatedGIF on Windows.
+**Lesson:** Give the native simulator environment direct include paths to both pinned codec source directories. Preserve Windows platform macros and check that the final binary exports both native `decode` symbols. Compare raw samples and rendered frames independently. [Evidence](testcases/reports/2026-12-10_debug9_controller_simulator.md)
+**Repro:** `nm -C program.exe` shows `PNG::decode` and `JPEGDEC::decode` in the two native simulator binaries. Run the viewer and the portable Gray8 probe against equivalent encodings of the same pixels.
 
 ### EXP-0050 · 2026-12-10 · ❌→✅ · #ota #http #compatibility
 class: metadata-pass-download-redirect-fail

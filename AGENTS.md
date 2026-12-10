@@ -4,4 +4,6 @@ This project is KAIF-wrapped. Before every task read `AGENT_GUIDE.md` (the canon
 
 A message that opens with the word `resume` (or the /resume alias of your language) is an ORDER to run /resume in full before the rest of the message. An explicit cancellation follows the forms in `AGENT_GUIDE.md` → "A leading skill word is an order".
 
+In KCCP, run at most one subagent at a time. Use GPT-6.2 Astra (`gpt-6.2-astra`) with `high` reasoning effort on every launch. See `HOUSE_RULES.md` П9 and `.codex/config.toml`.
+
 Kimi Code: run a KAIF skill as `/skill:<name>` — a bare `/resume` is Kimi's own session list, so the entry ritual is `/skill:resume`. A permission mode that runs tools without asking (Never Ask) covers tool calls only. A vision-level decision of the project is never decided alone: bring it to the owner as an interview in `interviews/` through the KAIF interactive contour (`AGENT_GUIDE.md` → "Decisions the agent must NOT make alone — interviews").

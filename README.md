@@ -53,9 +53,9 @@ ways — and into contributions to the original CrossPoint.
 
 ✅ — done and tested · 🛠 **DEBUG ONLY:** before a feature — a debugging aid in debug builds, not for release · 📝 **TO DO** — planned.
 "debug → next" — done and tested in a debug build, goes into the next release.
-Versions are KCCP versions; 1.0.0–1.1.1 were released under the old name *krinik*. Latest: **[KCCP 1.1.3](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.3)**.
+Versions 1.0.0–1.1.1 were released under the old name *krinik*. The latest stable release is **[KCCP 1.1.3](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.3)**.
 
-KCCP 1.1.4 is in development on the CrossPoint 2.1.0rc base. Both X4 Pro builds passed the desktop checks. Testing the UC8179 and UC8279 panels on the readers is next. [Verification results](testcases/reports/2026-12-10_crosspoint_210rc_firmware.md)
+KCCP 1.1.4 is in development on the CrossPoint 2.1.0rc base. Calibration, Control Center and sleep/wake passed in the UC8179 and UC8279 simulator profiles. The update from debug8 to debug9 ran over Wi‑Fi on an X4 Pro reader. [Simulator results](testcases/reports/2026-12-10_debug9_controller_simulator.md) · [KCCP 1.1.4-debug9](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.4-debug9)
 
 | Feature | Status | KCCP |
 |---|---|---|
@@ -123,7 +123,7 @@ KCCP 1.1.4 is in development on the CrossPoint 2.1.0rc base. Both X4 Pro builds 
 | Russian translation with short labels — as a pull request to CrossPoint | 📝&nbsp;**TO&nbsp;DO** |
 | LED driver: current and ratings of the frontlight | 📝&nbsp;**TO&nbsp;DO** |
 
-Latest release — **[KCCP 1.1.3](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.3)**, all releases with images and SHA256 sums —
+Latest stable release — **[KCCP 1.1.3](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.3)**, all releases with images and SHA256 sums —
 [Releases](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases). The reader is flashed from the SD card:
 **Settings → System → Update from SD card**. Inside the 1.1.3 image the name is still `cp-2.0.0-krinik-1.1.3`; the rename to KCCP is
 planned.
@@ -232,9 +232,9 @@ CrossPoint firmware executable (it includes wolfSSL), with the source in the
 
 ✅ — сделано и проверено · 🛠 **ТОЛЬКО ДЛЯ ОТЛАДКИ:** перед фичей — инструмент отладки в отладочных сборках, не для релиза · 📝 **TO DO** — в планах.
 «debug → след.» — сделано и проверено в отладочной сборке, войдёт в следующий релиз.
-Версии — версии KCCP; 1.0.0–1.1.1 выпускались под прежним именем *krinik*. Последняя: **[KCCP 1.1.3](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.3)**.
+Версии 1.0.0–1.1.1 выпускались под прежним именем *krinik*. Последний стабильный релиз — **[KCCP 1.1.3](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.3)**.
 
-KCCP 1.1.4 в работе на базе CrossPoint 2.1.0rc. Обе сборки X4 Pro прошли проверки на ПК. На читалках предстоит проверить экраны UC8179 и UC8279. [Результаты проверок](testcases/reports/2026-12-10_crosspoint_210rc_firmware.md)
+KCCP 1.1.4 в работе на базе CrossPoint 2.1.0rc. Калибровка, шторка и сон с пробуждением прошли проверку на симуляторе для UC8179 и UC8279. Читалка X4 Pro обновилась с debug8 до debug9 по Wi‑Fi. [Результаты проверок](testcases/reports/2026-12-10_debug9_controller_simulator.md) · [KCCP 1.1.4-debug9](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.4-debug9)
 
 | Фича | Статус | KCCP |
 |---|---|---|
@@ -302,7 +302,7 @@ KCCP 1.1.4 в работе на базе CrossPoint 2.1.0rc. Обе сборки
 | Русский перевод с короткими подписями — пулл-реквестом в CrossPoint | 📝&nbsp;**TO&nbsp;DO** |
 | Драйвер подсветки: ток и номиналы светодиодов | 📝&nbsp;**TO&nbsp;DO** |
 
-Последний релиз — **[KCCP 1.1.3](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.3)**, все релизы с образами и суммами SHA256 —
+Последний стабильный релиз — **[KCCP 1.1.3](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.3)**, все релизы с образами и суммами SHA256 —
 [Releases](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases). Читалка прошивается с SD-карты:
 **Настройки → Система → Обновление системы с SD-карты**. Внутри образа 1.1.3 имя пока `cp-2.0.0-krinik-1.1.3`; переименование в KCCP —
 в планах.
