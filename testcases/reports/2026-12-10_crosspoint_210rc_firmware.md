@@ -32,6 +32,8 @@ Windows 11 with UCRT64 GCC 16.2.0. CMake and PlatformIO build in independent wor
 | 2026-12-10 17:04–17:13 +03:00 | `.pio-venv/Scripts/pio.exe run -d .tmp/cp210-rebase/firmware -e x4pro-krinik -e x4pro-mama -j 10` | Both X4 Pro firmware builds passed. Flash used 5,641,930 and 5,644,806 bytes out of 6,553,600, respectively. |
 | 2026-12-10 17:14 +03:00 | `.pio-venv/Scripts/python.exe -I -X utf8 .tmp/cp210-rebase/run-firmware-smoke.py rc-mama-final simulator_x4_pro_mama_win .tmp/b18_geb_kel .tmp/cp210-rebase/mama-smoke.txt` | Replayed the Mama route on the final simulator build. |
 | 2026-12-10 17:14–17:15 +03:00 | `.pio-venv/Scripts/python.exe -I -X utf8 .tmp/cp210-rebase/run-firmware-smoke.py rc-legacy-cache simulator_x4_pro_win .tmp/cp210-rebase/old-cache-card .tmp/cp210-rebase/old-cache-smoke.txt` and the same run with `old-cache-card-six` | Both copies rebuilt CSS 21 → 22 and section 78 → 79. Both started in the saved spine. |
+| 2026-12-10 17:18 +03:00 | `.pio-venv/Scripts/python.exe -I -X utf8 .tmp/cp210-rebase/run-firmware-smoke.py rc-stop-shade simulator_x4_pro_win .tmp/b18_geb_kel .tmp/cp210-rebase/shade-preview-smoke.txt` | Final committed simulator opened the shade and reflowed the reader. Four frames, zero missing-font messages. |
+| 2026-12-10 17:18 +03:00 | `.pio-venv/Scripts/python.exe -I -X utf8 .tmp/cp210-rebase/run-firmware-smoke.py rc-stop-png simulator_x4_pro_win .tmp/n-stream-fixtures/png .tmp/cp210-rebase/viewer-smoke.txt` | Opened the PNG viewer through Browse Files. Streamed N ran and the final picture WebP was byte-identical to the prior viewer. |
 
 ## 4. Checks
 
@@ -70,6 +72,7 @@ Functional run: both X4 Pro simulator profiles. Read the existing Home, book, to
 - `.tmp/cp210-rebase/{rc-main-lk450aec,rc-shade-final-z9zv3uok,rc-image-final-o7jxht93}/`, `rc-view-*` and `rc-opds-*`
 - `.tmp/cp210-rebase/{fw-sim-font-final,fw-font-host-tests,fw-device-release-pair-final}.log`
 - `.tmp/cp210-rebase/{rc-mama-final-3d2iyv07,rc-legacy-cache-453zh2lr,rc-legacy-cache-six-ofxk0bc4}/`
+- `.tmp/cp210-rebase/{rc-stop-shade-wi019g31,rc-stop-png-r2cworxj}/`
 
 ## 7. Verdict
 
