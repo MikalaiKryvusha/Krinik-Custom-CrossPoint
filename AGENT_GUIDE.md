@@ -86,8 +86,8 @@ relies entirely on this document to get to work.
 8. Read the relevant plan         # plans/<feature>.md, if the task touches a specific feature. Code by citing the plan: before implementing a step, QUOTE the anchor line you are doing right now — if you can't name the line, that's scope drift caught BEFORE the diff. A HEAVY task with no plan yet → build the ladder first (Planning discipline below; /plan-task for ordinary work, /plan-epic for epics). Filing a plan/bug/idea → goal vector + acceptance criteria FIRST, per REQUIREMENTS_FRAMEWORK.md
 9. Recon before code (external truth)  # the task rests on an external truth (an old/reference system, a foreign API, prod behavior, a vendor doc)? The FIRST artifact is a recon doc in researches/ — code is forbidden until it exists; then code by the document, not from recall. Recon docs are reused by every future session. The same door opens for an ENGINEERING FORK with a price of error (the fourth door, PHILOSOPHY.md): recon of the domain's authorities BEFORE the choice, never the agent's own reasoning alone
 10. Check the map & blast radius   # before editing code: PROJECT_ARCHITECTURE_INTERNAL_MAP.md — who is affected. Understood something new about the project, or saw a doc say other than you observe → write it into that doc (map · STATUS.md · EXPERIENCE.md · house rules) before the next step of the work and before any question to the owner — not at the commit, not only in the chat; the closing and loop rituals ask for it by the KNOWLEDGE: line
-11. Run the build (if touching code)   # pio run -d firmware -e x4pro-krinik-debug
-12. Use the test harness          # host tests (ctest in firmware/test) + simulator simulator_x4_pro driven by tools/sim_run.sh (scripted input, screenshots, log) — device check on the X4 Pro is the owner's — drive/observe the software without a human
+11. Run the build (if touching code)   # first complete the independent code review under Code style, then pio run -d firmware -e x4pro-krinik-debug
+12. Use the test harness          # KCCP host tests and simulator runs, with agent-owned device verification under HOUSE_RULES.md П2
 13. Comment the code              # comment blocks, classes, modules, important lines — with a test-status marker: fresh raw content gets [NOT-TESTED]; verified-by-observation flips to [TESTED: date · how] (TESTING_FRAMEWORK.md)
 14. Reflect on bugs in bugs/      # one md per bug; follow BUG_FIXING_FRAMEWORK.md
 15. Capture experience            # after a meaningful success/failure, append a lesson to EXPERIENCE.md (skill: /experience)
@@ -194,7 +194,7 @@ taxonomy above) is therefore RE-READ, not remembered, at four triggers:
 4. **Ritual points:** `/resume` (the full canon pass), `/refresh-context`, and every iteration of
    the long loops (`/autoloop` · `/dayloop` · `/nightloop` · `/guarded-loop`).
 
-A COMPLETED closure ends automatic refresh for that session. In Codex it ends earlier, at the first measured 75% of the current thread. Continue with the context at hand and consult the relevant sections as needed. Later prompts, idle time and compaction preserve this boundary. New sessions refresh normally, and explicit owner requests to run `/resume` or `/refresh-context` still apply.
+A COMPLETED closure ends automatic refresh for that session. In Codex it ends earlier, at the first measured 75% of the current thread. In Claude Code the first measured 75% also silences the hourly timer for the rest of the session. Continue with the context at hand and consult the relevant sections as needed. Later prompts, idle time and compaction preserve this boundary. New sessions refresh normally, and explicit owner requests to run `/resume` or `/refresh-context` still apply.
 
 A refresh is a VERIFIABLE ACTION, not a claim — recalling the rule does not prove following it. The witness has two parts, both mandatory:
 
@@ -376,9 +376,9 @@ observation — the judge hunts that too (the tested-on-hygiene-alone hunt).
 
 **KAIF adds a sixth obligation — at step 4 (act) and step 7 (report), for a claim ALREADY PUBLISHED:
 A FALSEHOOD IS CORRECTED WHERE IT STANDS.** The fifth obligation bounds a claim at its BIRTH; this one
-bounds how long a born falsehood survives once it is known. The trigger is an EVENT, not a step: the minute a
-past statement of yours is identified as false — by the owner's word, by a measurement, by a later run — <!-- attribution-ok: a trigger of the rule, no decision of the owner is claimed -->
-whatever you are doing at the time. Five steps, in this order, BEFORE the work continues:
+bounds how long a confirmed error survives. A challenge starts a check. Read the exact turn, report or test record and cite its location.
+If the record supports the original statement or the evidence is insufficient, report that finding. A confirmed error triggers the steps below.
+Apply the following five steps in order before continuing work.
 
 1. **Stop the current task.** The truth arrives in the middle of something else, and "right after this task"
    is exactly how the falsehood outlives the session.
@@ -705,9 +705,9 @@ nothing in the tree says so.
    "continue" is the kick's word (`/kaif-go`), and an alias shared by two skills is resolved by the
    skill whose rule names it.
 2. **The same word mid-sentence stays prose** ("keep reading resume.log") — position decides; an imperative before it is still
-   the order ("run resume", its Russian mirror — how two field sessions were opened), the Russian noun as a heading ("Summary:"
-   in that language, a colon after it) stays prose. Any other first word from the family fires — one extra entry ritual is
-   cheaper than one skipped.
+   the order ("run resume"). The Russian noun with a colon is a heading. An explicit cancellation
+   such as `resume — cancel` cancels the ritual. The first nonblank line below can also cancel it
+   by naming the skill, as in `cancel resume`. A task instruction such as `Do not run tests` keeps the entry order.
 3. **The mechanical half — `.kaif/hooks/prompt-resume-word.mjs`** (optional refresh-hooks module,
    wiring in its README) reads the first word of every prompt and injects the order; silent on all
    other messages. The rule is complete without it; the hook makes it hard to forget. `/fable-judge`

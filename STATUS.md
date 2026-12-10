@@ -1,6 +1,6 @@
 # STATUS — Krinik Custom CrossPoint (KCCP)
 
-Updated 2026-12-10 17:42 +03:00 (CrossPoint 2.1.0rc handover). Licence: MIT (owner, 2026-11-08: «как у оригинального CP, или MIT»); fonts OFL, firmware images GPLv3.
+Updated 2026-12-10 (KAIF 2.11 migration and CrossPoint 2.1.0rc handover). Licence: MIT (owner, 2026-11-08: «как у оригинального CP, или MIT»); fonts OFL, firmware images GPLv3.
  Moved off the owner's laptop, where it lived as a loose folder (`~/Xteink`) beside an unrelated
 work project. From now on it is a standalone project.
 
@@ -40,10 +40,10 @@ work project. From now on it is a standalone project.
      calculations. [Phase 2](plans/20_epic18_p2_content_signals.md) measures content cues. Production decoder integration follows.
   The direct card check waits for the reader. FB2 is assigned to 1.1.5.
   `[OWNER]` 2026-12-06 01:07 +03:00 · chat: «работай автономно до переполнения контекста». Use the current chat's measured
-  limits and handover steps in [HOUSE_RULES П6](HOUSE_RULES.md#п6-пороги-контекстного-окна-kaif-210).
+  limits and handover steps in [HOUSE_RULES П6](HOUSE_RULES.md#п6-пороги-контекстного-окна).
   `[OWNER]` 2026-12-06 01:10 +03:00 · chat: «не забудь в конце работы мягко закрыть чат». Close softly at the work or
   measured context boundary.
-- **KAIF 2.10 stable (v2.10).** The pinned release and signed rehearsal receipt carried the RC2 deployment forward. `update-verify` passed. The same two localized files merged in both runs. The release ends automatic context refresh at the first measured 75% of a Codex thread, and reserves real local rule conflicts for owner review. A fresh Codex thread on the trusted lowercase drive spelling observed the hook. The two new registrations, PreToolUse and automatic PreCompact, await trust in Codex. See the [field report](reports/KAIF_UPDATES/KCCP_KAIF_2.10_UPDATE_REPORT.md).
+- **KAIF 2.11 stable (v2.11).** `[OWNER]` 2026-12-10 17:53 +03:00 · chat: «обнови KAIF до 2.11 релиз». The shared autonomous loop follows KCCP's pre-build review, agent-run testing and named staging rules. The deployment fill now points to [HOUSE_RULES П2](HOUSE_RULES.md#п2-тестирует-агент-а-не-николай). Codex discovers both new skills and reports all 18 KCCP project hook registrations trusted on the lowercase drive path. On the uppercase drive path it reports 18 untrusted. The context thresholds remain in [HOUSE_RULES П6](HOUSE_RULES.md#п6-пороги-контекстного-окна). See the [field report](reports/KAIF_UPDATES/KCCP_KAIF_2.11_UPDATE_REPORT.md).
 - **The repo's GitHub issues #1–#4 (filed 2026-11-11, never tracked in `bugs/` or here)** — checked against the code
   2026-11-20 15:39 +03:00 on the owner's question «из этого мы всё починили?»: #1 (Library duplicates / stale book cache after
   USB Drive) not fixed — `UsbDriveActivity::onExit` marks nothing, the EPUB cache is keyed by path only; #2 (`text-align:

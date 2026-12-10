@@ -1,16 +1,32 @@
 {
-  "from": "2.10-rc2",
-  "to": "2.10",
+  "from": "2.10",
+  "to": "2.11",
   "route": "core-update",
-  "source": "D:\\work\\ai_sandbox\\KCCP\\.tmp\\kaif-2.10-final-20261205\\target",
+  "source": "D:\\work\\ai_sandbox\\KCCP\\.tmp\\kaif211-c4635f71\\v2.11",
   "counters": {
-    "replaced": 43,
-    "mergedModules": 6,
-    "added": 1,
-    "kept": 67
+    "replaced": 12,
+    "mergedModules": 22,
+    "added": 5,
+    "kept": 105
   },
   "diverged": [],
-  "divergedModules": {},
+  "divergedModules": {
+    ".kaif/skills-canonical/autoloop/SKILL.md": [
+      "# /autoloop — long autonomous work over a task pool",
+      "## The cycle (repeat per task)",
+      "# /autoloop — autonomous work"
+    ],
+    ".kaif/skills-canonical/dayloop/SKILL.md": [
+      "# /dayloop — daytime autonomous work while the human is busy",
+      "## 🔁 The cycle (one iteration)",
+      "# /dayloop — compatibility entry for /autoloop"
+    ],
+    ".kaif/skills-canonical/nightloop/SKILL.md": [
+      "# /nightloop — autonomous work until morning",
+      "## 🔁 The cycle (one iteration)",
+      "# /nightloop — compatibility entry for /autoloop"
+    ]
+  },
   "ownerConvention": [],
   "verdicts": {
     "AGENT_GUIDE.md": {
@@ -18,22 +34,23 @@
       "baseN": 31,
       "ceiling": 4,
       "outcome": "merged"
-    },
-    ".kaif/skills-canonical/release/SKILL.md": {
-      "baseFound": 12,
-      "baseN": 12,
-      "ceiling": 1,
-      "outcome": "merged"
     }
   },
-  "newModules": {},
+  "newModules": {
+    ".kaif/KAIF_REFERENCE.md": [
+      "### Choosing an autonomous run"
+    ],
+    ".kaif/skills-canonical/nightloop/SKILL.md": [
+      "## 🔁 The cycle"
+    ]
+  },
   "translatedFiles": [],
   "deprecations": {
     "retired": 0,
     "kept": 0
   },
-  "date": "2026-12-05T23:47:45+03:00",
-  "core": "079abf1a039f50af8dd7c0aa23f7bd90d668b8d3923dd48c2082f6468cf087eb",
-  "judgeVerdict": "VERIFIED WITH CAVEATS\n\n> A CLAIM IS NEVER WIDER THAN THE OBSERVATION BEHIND IT. (`AGENT_GUIDE.md`)\n\n- GitHub identifies `v2.10` as the latest stable release. Its published SHA-256 digests match all six downloaded artifacts. The live core matches the published core byte for byte, and `.kaif/kaif.json` records stable 2.10 and source build `8575a2b46fc8` with KCCP's existing identity, language, origin and agent targets.\n- The rehearsal and live receipts differ only in timestamp. Both carry the pre-update core's SHA-256 and report the same 43 replacements, 6 module merges, 1 addition and 67 retained files. Each records the same two merged files. The logs differ only in the path used to load the rehearsal receipt.\n- All 4,222 preflight tracked paths are still present. SHA-256 comparison confirmed byte identity across project content, including the house rules, decision records, binaries and test evidence. The Claude hooks configuration is byte-identical. Codex retains its existing registrations and adds `PreToolUse` and `PreCompact` for `codex-context`. The guide merges the 75% automatic refresh cutoff, and I found no contradictory owner rule pending review. After correction, the eight affected local commit flows stage intended paths by name and inspect the staged diff without introducing co-author credit.\n- Independent live checks returned exit 0. The manifest found 118 shipped files and 194 agent artifacts. The stale-claim scan found 0 old-version assertions, the lesson and attribution checks passed, and `git diff --check` was clean.\n- Caveats. The check still reports an oversized entry read for `AGENT_GUIDE.md` and the inherited undelivered RC2 report. This independent pass covered installation, configuration and hygiene. The executor's live Codex event verifies the trusted route, while the two new registrations still await trust in the owner’s Codex client. Final `update-verify` and field report delivery follow this verdict.",
-  "verifiedAt": "2026-12-05T23:53:21+03:00"
+  "date": "2026-12-10T17:57:16+03:00",
+  "core": "9a69aed38aeea67bef87b74b5400ad502481ec2d39f0fd8416f9b229e709ae9e",
+  "judgeVerdict": "VERIFIED WITH CAVEATS\n\n> “A verified proxy is not an observation of the thing itself.” (AGENT_GUIDE.md)\n\n- Release provenance. All six downloaded assets matched the exact `dist/` bytes at the local upstream `v2.11` tag (`2c09b7c94997`). The pinned core and bundle hashes matched, including the installed core. Rehearsal and live receipts matched except for source and timestamp. Their core digest matched the pre-update core at `4fdd38a`.\n- Preservation. The preflight inventory of 4,256 tracked files had no missing files. Fourteen of 15 pre-existing dirty or untracked paths were byte-identical. Reversing only the scoped П6 edit reproduced the fifteenth, `HOUSE_RULES.md`, byte for byte. The П6-only patch passed `git apply --cached --check`.\n- Local policy. The corrected shared loop and its mirrors order independent review before the build, keep testing with the agent, and use named staging, a staged-diff check and separate Git actions. EXP-0035 records the same testing boundary: “readiness = the agent's own test pass with its report”.\n- Verification. `check` accepted 123 files and 204 agent artifacts. The test-debt and 193 contour self-checks passed. Direct events reproduced the Codex debt lifecycle, Claude timer cutoff and resume cancellation. The two dry runs produced the expected voice introductions. Codex found both new skills and loaded the project subagent settings.\n- Caveats. Codex reported 18 trusted project hooks at lowercase `d:` and 18 untrusted at uppercase `D:`. The observed functional scope was hook events, CLI dry runs and live Codex metadata. Audible playback, autonomous recovery after disconnect and firmware execution were outside that scope.",
+  "verifiedAt": "2026-12-10T18:07:39+03:00"
 }
