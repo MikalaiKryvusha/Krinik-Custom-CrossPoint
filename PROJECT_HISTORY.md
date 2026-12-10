@@ -27,6 +27,19 @@
 
 ## Entries (newest first)
 
+### 2026-12-10 17:42 +03:00 — CrossPoint 2.1.0rc handover, STATUS trim
+
+- **Autonomous rebase work.** `[OWNER]` 2026-12-10 15:59 +03:00 · chat: «работай автономно. Будет нужна помощь и решения уровня владельца - зови голосом». Follow [SDK phase 2](plans/24_epic22_p2_freeink_sdk.md), then the firmware and integration gates in epic 22. Use the Silero/Glass route in [HOUSE_RULES П7](HOUSE_RULES.md#п7-зови-николая-голосом-когда-нужна-его-помощь).
+
+- **Scope of the CrossPoint rebase.** `[OWNER]` 2026-12-10 15:53 +03:00 · chat: «нравится твой план "Как предлагаю совместить"» · «наверное, пока общий план» · «а подробные в новом чате вместе с реализацией и тестированием». The [agreed plan](plans/22_EPIC_crosspoint_210rc_rebase.md) and [conflict inventory](researches/2026-12-10_crosspoint_210rc_rebase.md) define the full RC and KCCP behavior. Snapshot `f3de415d` preserves the old pending work.
+
+- **Bug 20 diagnostic images.** `[OWNER]` 2026-12-10 14:26 +03:00 · chat: «залей мне дебаг 4, попробую на ней» · «включи логирование, мобери дебаг 5 с логированием». Both images are in the affected card's `/.firmware/`, SHA-256 checked, card ejected. Debug5 is debug4 plus picture calibration checkpoints in `/.crosspoint/calibration_trace.txt`. [Image and verification](testcases/reports/2026-12-10_bug20_calibration.md#debug5-diagnostic-follow-up)
+
+- **debug4 is on the reader's card (2026-12-09 chat).** `[OWNER]` 2026-12-09 18:06–18:11 +03:00 · chat: «можешь собрать дебаг 4 мне?» (typed in the EN layout) · «пожалуйста» · «это всё, что прошу в этом чате» · «и залей дебаг 4 на читалку, она на проводе». This overrode HOUSE_RULES П5 item 7 for debug4 only. Done: the 2026-12-06 checkpoint committed as `0f136820`, version bump `9cbf7708`; image `firmware-builds/cp-2.0.0-kccp-1.1.4-debug4.bin` (SHA-256 `3e66b148…`) built 18:13, simulator smoke of the same commit passed on both profiles ([report](testcases/reports/2026-12-09_kccp114_debug4_smoke.md)), copied to `H:\.firmware\` with a matching hash, reader ejected. The owner flashes it himself. Not done: the old images `cp-2.0.0-krinik-1.1.2.bin` and `cp-2.0.0-kccp-1.1.4-debug2.bin` remain in the card's `/.firmware/` (the auto-mode classifier refused the deletion); the repaired GEB EPUB was not copied (owner's scope: debug4 only). debug4 has no streaming N. The closing ran without judges: `[OWNER]` 2026-12-09 18:21 +03:00 · chat: «без судей» — the clean-instance voice pass on the farewell was stopped; claims were re-checked mechanically (image hash, build after commit, smoke report).
+
+- **Debug4 closing verification.** The combined debug4 firmware linked on X4 Pro with `pio run -d firmware -e x4pro-krinik-debug -t size`, exit 0. Both Windows simulator profiles built and passed headless checks. The OTA installation, streaming integration and whole-version verification are still pending.
+  The KAIF test hook has no mapping for the native C++ simulator runner. The [final run report](testcases/reports/2026-12-10_crosspoint_210rc_firmware.md) includes the stop-hook replay. The remaining physical panel and OTA checks need connected readers.
+
 ### 2026-12-06 — STATUS trim for the 1.1.4 viewer handover
 
 Superseded STATUS entries are moved here verbatim.

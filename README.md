@@ -55,6 +55,8 @@ ways — and into contributions to the original CrossPoint.
 "debug → next" — done and tested in a debug build, goes into the next release.
 Versions are KCCP versions; 1.0.0–1.1.1 were released under the old name *krinik*. Latest: **[KCCP 1.1.3](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.3)**.
 
+KCCP 1.1.4 is in development on the CrossPoint 2.1.0rc base. Both X4 Pro builds passed the desktop checks. Testing the UC8179 and UC8279 panels on the readers is next. [Verification results](testcases/reports/2026-12-10_crosspoint_210rc_firmware.md)
+
 | Feature | Status | KCCP |
 |---|---|---|
 | Built-in panel tone curve; sleep screens are prepared flat, like for a computer (`panel_curve.txt` overrides it) | ✅ | 1.0.0 |
@@ -231,6 +233,8 @@ CrossPoint firmware executable (it includes wolfSSL), with the source in the
 ✅ — сделано и проверено · 🛠 **ТОЛЬКО ДЛЯ ОТЛАДКИ:** перед фичей — инструмент отладки в отладочных сборках, не для релиза · 📝 **TO DO** — в планах.
 «debug → след.» — сделано и проверено в отладочной сборке, войдёт в следующий релиз.
 Версии — версии KCCP; 1.0.0–1.1.1 выпускались под прежним именем *krinik*. Последняя: **[KCCP 1.1.3](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.3)**.
+
+KCCP 1.1.4 в работе на базе CrossPoint 2.1.0rc. Обе сборки X4 Pro прошли проверки на ПК. На читалках предстоит проверить экраны UC8179 и UC8279. [Результаты проверок](testcases/reports/2026-12-10_crosspoint_210rc_firmware.md)
 
 | Фича | Статус | KCCP |
 |---|---|---|
