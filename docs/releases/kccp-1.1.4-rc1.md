@@ -12,7 +12,7 @@
 - **Russian interface.** Settings, About and the font browser include the missing Russian translations.
 - **Mama edition.** Display → Precise temperature provides the same low-brightness mixing as the ordinary edition.
 
-Both RC1 editions opened About with their own version in the simulator and retained the precise-temperature setting after restart. The UC8179 and UC8279 calibration, Control Center and sleep/wake checks passed in the simulator. The physical X4 Pro Wi-Fi test covered debug8 → debug9. A physical RC1 boot is still unverified.
+Both RC1 editions opened About with their own version in the simulator and retained the precise-temperature setting after restart. The UC8179 and UC8279 calibration, Control Center and sleep/wake checks passed in the simulator. The physical X4 Pro Wi-Fi test covered debug8 → debug9. A physical RC1 boot is still unverified. [Test results](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/blob/kccp-1.1.4-rc1/testcases/reports/2026-12-10_114_rc1.md)
 
 ### Install RC1
 
@@ -37,7 +37,7 @@ The application names retain the CrossPoint base version `2.0.0` from the 2.1.0r
 - **Русский интерфейс.** Добавлены пропущенные переводы в настройках, на экране «Об устройстве» и в каталоге шрифтов.
 - **Сборка для мамы.** В разделе «Настройки → Экран» доступна «Точная температура». На малой яркости тёплый и холодный свет смешиваются так же, как в обычной сборке.
 
-В симуляторе обе сборки RC1 показали свой номер в разделе «Об устройстве» и сохранили настройку «Точная температура» после перезапуска. Для UC8179 и UC8279 в симуляторе проверены калибровка, шторка и выход из сна. На физической читалке X4 Pro проверен переход по Wi-Fi с debug8 на debug9. Запуск RC1 на самой читалке пока не проверялся.
+В симуляторе обе сборки RC1 показали свой номер в разделе «Об устройстве» и сохранили настройку «Точная температура» после перезапуска. Для UC8179 и UC8279 в симуляторе проверены калибровка, шторка и выход из сна. На физической читалке X4 Pro проверен переход по Wi-Fi с debug8 на debug9. Запуск RC1 на самой читалке пока не проверялся. [Результаты проверок](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/blob/kccp-1.1.4-rc1/testcases/reports/2026-12-10_114_rc1.md)
 
 ### Как установить RC1
 
