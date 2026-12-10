@@ -115,7 +115,13 @@ The earlier delivery manifest records the repaired EPUB on the reader under a se
 
 Functional run: opened each book on the ordinary RC1 simulator with the same recovered reader settings and paged through spine 19. In the original EPUB figure 39 (the Rosetta Stone, `i_055.jpg`) fills page 53 and its caption starts on page 54. In the repaired EPUB the picture and both caption lines share page 53. Screenshots: `.tmp/cp210-rebase/rc1-observed-orig-t54thrv2/shots/p052.webp`, `p053.webp`, and `rc1-observed-kel-ml0uyp__/shots/p052.webp`. Figure 40 received a positive owner observation in the full-screen viewer. The owner has not reported the outcome of the separate shade test.
 
-Delivery remains pending under the original filename. On the next mounted reader, identify the active book and preserve the original EPUB, the current reading position, bookmarks and annotations before replacement. Rebuild stale layout caches for that path. Verify the copied file against the repaired SHA-256, preserve the current reading anchor, and check the existing title opens the repaired copy.
+## In-place delivery — 2026-12-11
+
+At 00:02 +03:00 the owner connected the X4 Pro as a USB drive. Its saved book path selected the original filename. The copy at that path still matched the old EPUB. The current progress was spine 19, zero-based page 23, visible-text offset 8,774. The previously delivered sibling had older progress.
+
+The original book, progress, state, recent list, settings and bookmark files were backed up privately. The repaired EPUB replaced the active file at the original path. All 123 derived cache entries moved to a recovery directory on the card, leaving the original progress in place. The progress, bookmarks, settings and active path matched their pre-write hashes. Reading the EPUB back from the final path produced `af8ec1f52f1ec7f9fbf8c53e48e272fbb821bddd81771f41c66f1259b3880f2e`. The card was safely ejected.
+
+The RC1 simulator reopened the old EPUB and the actual replacement read back from the card using copies of the reader settings, its progress and the standard simulator book alias. Both opened at spine 19, page 23, offset 8,774, with identical displayed page text. This verifies the saved reading position on the stand; the next physical opening is not yet observed. Private backup and receipt: `.tmp/rc1-geb-swap-20261211/`.
 
 ## Links
 
