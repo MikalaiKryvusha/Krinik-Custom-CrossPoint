@@ -1,6 +1,6 @@
 # Plan 24 — Rebase the KCCP FreeInk SDK onto the CrossPoint 2.1.0rc pin
 
-> **Created:** 2026-12-10 · **Parent:** [epic 22, phase 2](22_EPIC_crosspoint_210rc_rebase.md#фазы-и-условия-перехода) · **Status:** SDK replay and host checks complete 2026-12-10 16:13 +03:00. Firmware pin integration follows. · **Outbound:** —
+> **Created:** 2026-12-10 · **Parent:** [epic 22, phase 2](22_EPIC_crosspoint_210rc_rebase.md#фазы-и-условия-перехода) · **Status:** SDK replay and host checks complete 2026-12-10 16:13 +03:00. The [firmware replay](25_epic22_p3_firmware_replay.md) has the tested SDK locally. · **Outbound:** —
 
 ## Goal vector
 
@@ -22,7 +22,7 @@
 - [x] Resolve the board and frontlight changes. Keep the KCCP build flags, PWM resolution and raw-duty path alongside the upstream I²C changes.
 - [x] Re-read each staged resolution, complete the SDK replay, and reconcile `git range-diff` against the [conflict inventory](../researches/2026-12-10_crosspoint_210rc_rebase.md). Of 21 original commits, 18 were replayed, one SD change already existed upstream, and two commits cancel each other.
 - [x] Run the [SDK host harnesses](https://github.com/Free-Ink/freeink-sdk/blob/de19f154/docs/testing.md) under the existing native Windows toolchain. [Host report](../testcases/reports/2026-12-10_crosspoint_210rc_sdk.md)
-- [ ] Record the phase verdict with an independent review, show the SDK revision and its ancestor proof, and make the pin available for the isolated firmware replay.
+- [x] Record the phase verdict with an independent review, show the SDK revision and its ancestor proof, and make pin `e0447a9e` available in `.tmp/cp210-rebase/firmware/freeink-sdk`.
 
 ## Verification
 

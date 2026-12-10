@@ -4,5 +4,11 @@
       "at": "2026-11-17T10:36:46+03:00",
       "where": "da382c2f"
     }
+  },
+  "interviews/interview_008_shade_orientation_preview.md": {
+    "Q1": {
+      "at": "2026-12-10T16:37:54+03:00",
+      "where": "firmware 36d93b83, FrontlightPanelActivity::buildPanelScreen"
+    }
   }
 }
