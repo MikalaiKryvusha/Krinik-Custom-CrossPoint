@@ -107,6 +107,16 @@ BMP compile failure and a cached test executable from the parked BMP branch. Dev
 matched the 2026-12-06 frames pixel for pixel on the simulator ([debug4 smoke](../testcases/reports/2026-12-09_kccp114_debug4_smoke.md)).
 Not verified on the reader. The caption half still needs the repaired EPUB on the card; it was not copied.
 
+## RC1 — figure 39 on December 10
+
+`[OWNER]` 2026-12-10 23:56 +03:00 · «рис 39 - оторвана от рисунка подпись. Ты мне книжку не заменил на новую».
+
+The earlier delivery manifest records the repaired EPUB on the reader under a separate name ending in ` (исправленная вёрстка).epub`. The original entry was never replaced. Its recorded sibling matches local SHA-256 `af8ec1f52f1ec7f9fbf8c53e48e272fbb821bddd81771f41c66f1259b3880f2e`. The original fixture hashes to `1fa7c1ca599946572c0c025a99c6d577f2ae79cc9e04345e37b87b3185594e23`. The report about the book not having been copied above describes the earlier debug4 date.
+
+Functional run: opened each book on the ordinary RC1 simulator with the same recovered reader settings and paged through spine 19. In the original EPUB figure 39 (the Rosetta Stone, `i_055.jpg`) fills page 53 and its caption starts on page 54. In the repaired EPUB the picture and both caption lines share page 53. Screenshots: `.tmp/cp210-rebase/rc1-observed-orig-t54thrv2/shots/p052.webp`, `p053.webp`, and `rc1-observed-kel-ml0uyp__/shots/p052.webp`. Figure 40 received a positive owner observation in the full-screen viewer. The owner has not reported the outcome of the separate shade test.
+
+Delivery remains pending under the original filename. On the next mounted reader, identify the active book and preserve the original EPUB, the current reading position, bookmarks and annotations before replacement. Rebuild stale layout caches for that path. Verify the copied file against the repaired SHA-256, preserve the current reading anchor, and check the existing title opens the repaired copy.
+
 ## Links
 
 - `plans/07_EPIC_figure_caption.md` (epic 07 — figure keep-together); `ideas/14_viewer_smart_filter_bw_lowres.md` (the
