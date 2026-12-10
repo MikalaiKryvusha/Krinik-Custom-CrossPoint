@@ -1,0 +1,13 @@
+{
+  "kind": "proofread",
+  "document": "homeworks/10_sparse_diagram_upscale.md",
+  "by": "Mikalai Kryvusha",
+  "at": "2026-12-10T15:49:51.997Z",
+  "atHuman": "10 декабря 2026, 18:49 (+03:00)",
+  "comment": "",
+  "comments": {
+    "p6": "справа лучше",
+    "p8": "слева лучше"
+  },
+  "revAfter": "5566e10ca9e4f6f51d29833ee8ac88fdba82c85675ccef219d753ab2bc5c616f"
+}
