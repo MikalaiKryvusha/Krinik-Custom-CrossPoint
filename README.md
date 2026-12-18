@@ -16,9 +16,8 @@ The firmware, the reader setup and the research behind it — and the improvemen
 <p align="center"><i>❤️ Dedicated to my mother, Sofia Fadeevna Kryvusha — a great reader and lover of books, who gave me my love of reading.</i></p>
 
 <p align="center">
-  <a href="https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.3"><img src="https://img.shields.io/badge/stable-KCCP_1.1.3-1E1E1E.svg" alt="Stable firmware: KCCP 1.1.3"></a>
-  <a href="https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.4-rc1"><img src="https://img.shields.io/badge/RC-KCCP_1.1.4_RC1-2C7BE5.svg" alt="KCCP 1.1.4 RC1"></a>
-  <a href="https://github.com/crosspoint-reader/crosspoint-reader"><img src="https://img.shields.io/badge/based_on-CrossPoint_Reader_2.1.0rc-2C7BE5.svg" alt="RC1 based on CrossPoint Reader 2.1.0rc"></a>
+  <a href="https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.4"><img src="https://img.shields.io/badge/stable-KCCP_1.1.4-1E1E1E.svg" alt="Stable firmware: KCCP 1.1.4"></a>
+  <a href="https://github.com/crosspoint-reader/crosspoint-reader"><img src="https://img.shields.io/badge/based_on-CrossPoint_Reader_2.1.0rc-2C7BE5.svg" alt="KCCP based on CrossPoint Reader 2.1.0rc"></a>
   <img src="https://img.shields.io/badge/device-Xteink_X4_Pro-555D60.svg" alt="Device: Xteink X4 Pro">
   <a href="https://github.com/crosspoint-reader/crosspoint-reader/pulls?q=author%3AMikalaiKryvusha"><img src="https://img.shields.io/badge/upstream_PRs-3_merged_·_5_open-3DDC84.svg" alt="Upstream PRs: 3 merged, 5 open"></a>
   <a href="https://github.com/MikalaiKryvusha/KEINKT"><img src="https://img.shields.io/badge/calibration-KEINKT-0E6B66.svg" alt="Calibration: KEINKT"></a>
@@ -54,9 +53,9 @@ ways — and into contributions to the original CrossPoint.
 
 ✅ — done and tested · 🛠 **DEBUG ONLY:** before a feature — a debugging aid in debug builds, not for release · 📝 **TO DO** — planned.
 "debug → next" — done and tested in a debug build, goes into the next release.
-Versions 1.0.0–1.1.1 were released under the old name *krinik*. The latest stable release is **[KCCP 1.1.3](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.3)**.
+Versions 1.0.0–1.1.1 were released under the old name *krinik*. The latest stable release is **[KCCP 1.1.4](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.4)**.
 
-**[KCCP 1.1.4 RC1](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.4-rc1)** is the first release candidate based on CrossPoint 2.1.0rc. It supports the UC8179 and UC8279 panel controllers. The KCCP Wi-Fi update channel selects the installed edition: ordinary or Mama. [Changes and installation](docs/releases/kccp-1.1.4-rc1.md#english)
+**[KCCP 1.1.4](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.4)** is based on CrossPoint 2.1.0rc. It supports the UC8179 and UC8279 panel controllers. The KCCP Wi-Fi update channel selects the installed edition: ordinary or Mama. The reader prepares the next sleep image while idle. Mama shows a greeting on first sleep, then uses BMP files in `/sleep`. [Changes and installation](docs/releases/kccp-1.1.4.md#english)
 
 | Feature | Status | KCCP |
 |---|---|---|
@@ -108,10 +107,10 @@ Versions 1.0.0–1.1.1 were released under the old name *krinik*. The latest sta
 | A picture and its caption stay on one page in books that mark them as a figure; the caption is centred, without a first-line indent | ✅ | 1.1.3 |
 | A footnote link whose target wraps the whole note opens the note's page | ✅ | 1.1.3 |
 | The back link at the start of a note returns to the text; Back does not walk the same jump again | ✅ | 1.1.3 |
-| Separate ordinary and Mama images, with automatic edition selection on the KCCP update channel | ✅ | 1.1.4 RC1 |
-| In EPUB, headings stay with the paragraph directly after them and skip the reader's first-line indent | ✅ | 1.1.4 RC1 |
-| Settings, File Transfer and Library buttons in the Control Center | ✅ | 1.1.4 RC1 |
-| Full-screen BMP, JPEG and PNG viewer with content-aware enlargement for drawings | ✅ | 1.1.4 RC1 |
+| Separate ordinary and Mama images, with automatic edition selection on the KCCP update channel | ✅ | 1.1.4 |
+| In EPUB, headings stay with the paragraph directly after them and skip the reader's first-line indent | ✅ | 1.1.4 |
+| Settings, File Transfer and Library buttons in the Control Center | ✅ | 1.1.4 |
+| Full-screen BMP, JPEG and PNG viewer with content-aware enlargement for drawings | ✅ | 1.1.4 |
 
 | Planned | Status |
 |---|---|
@@ -125,7 +124,7 @@ Versions 1.0.0–1.1.1 were released under the old name *krinik*. The latest sta
 | Russian translation with short labels — as a pull request to CrossPoint | 📝&nbsp;**TO&nbsp;DO** |
 | LED driver: current and ratings of the frontlight | 📝&nbsp;**TO&nbsp;DO** |
 
-**Install [RC1](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.4-rc1).** From 1.1.3 use the SD card. In 1.1.4-debug9 select Settings → System → Update channel → KCCP, then Check for Updates. The release includes both images, sources and SHA-256 checksums.
+**Install [1.1.4](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.4).** From 1.1.3 use the SD card. From RC1 or debug9 select Settings → System → Update channel → KCCP, then Check for Updates. The release includes both images, sources and SHA-256 checksums.
 
 ### Contribution to CrossPoint
 
@@ -149,8 +148,7 @@ Versions 1.0.0–1.1.1 were released under the old name *krinik*. The latest sta
 
 ### What is in this repo
 
-The firmware code lives in the fork [MikalaiKryvusha/crosspoint-reader](https://github.com/MikalaiKryvusha/crosspoint-reader)
-(SDK: [MikalaiKryvusha/freeink-sdk](https://github.com/MikalaiKryvusha/freeink-sdk)). This repo holds everything around it:
+Download the firmware and SDK sources from the [1.1.4 release](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.4). This repository also contains
 
 - `restore.mjs`, `settings.json`, `fonts/`, `РУКОВОДСТВО.epub`, `КАЛИБРОВКА.epub` — set up a reader exactly like ours in one
   command (guide in Russian: [`legacy/README.ru.md`](legacy/README.ru.md));
@@ -171,7 +169,7 @@ to improve. ❤️
 
 MIT — see [LICENSE](LICENSE), the same licence as the original CrossPoint code. Exceptions keep their own terms: fonts in
 `fonts/` — SIL Open Font License ([OFL.txt](fonts/OFL.txt)); firmware images in `firmware-builds/` — GPLv3, like every
-CrossPoint firmware executable (it includes wolfSSL), with the corresponding firmware and SDK sources attached to the [RC1 release](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.4-rc1).
+CrossPoint firmware executable (it includes wolfSSL), with the corresponding firmware and SDK sources attached to the [1.1.4 release](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.4).
 
 ---
 
@@ -193,9 +191,8 @@ CrossPoint firmware executable (it includes wolfSSL), with the corresponding fir
 <p align="center"><i>❤️ Проект посвящён моей маме — Кривуше Софии Фадеевне, очень большому читателю-книголюбу, которая привила мне любовь к чтению книг.</i></p>
 
 <p align="center">
-  <a href="https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.3"><img src="https://img.shields.io/badge/стабильная-KCCP_1.1.3-1E1E1E.svg" alt="Стабильная прошивка KCCP 1.1.3"></a>
-  <a href="https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.4-rc1"><img src="https://img.shields.io/badge/RC-KCCP_1.1.4_RC1-2C7BE5.svg" alt="KCCP 1.1.4 RC1"></a>
-  <a href="https://github.com/crosspoint-reader/crosspoint-reader"><img src="https://img.shields.io/badge/основа-CrossPoint_Reader_2.1.0rc-2C7BE5.svg" alt="Основа RC1: CrossPoint Reader 2.1.0rc"></a>
+  <a href="https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.4"><img src="https://img.shields.io/badge/стабильная-KCCP_1.1.4-1E1E1E.svg" alt="Стабильная прошивка KCCP 1.1.4"></a>
+  <a href="https://github.com/crosspoint-reader/crosspoint-reader"><img src="https://img.shields.io/badge/основа-CrossPoint_Reader_2.1.0rc-2C7BE5.svg" alt="Основа KCCP: CrossPoint Reader 2.1.0rc"></a>
   <img src="https://img.shields.io/badge/читалка-Xteink_X4_Pro-555D60.svg" alt="Читалка: Xteink X4 Pro">
   <a href="https://github.com/crosspoint-reader/crosspoint-reader/pulls?q=author%3AMikalaiKryvusha"><img src="https://img.shields.io/badge/PR_в_апстрим-3_принято_·_5_открыто-3DDC84.svg" alt="PR в апстрим: 3 принято, 5 открыто"></a>
   <a href="https://github.com/MikalaiKryvusha/KEINKT"><img src="https://img.shields.io/badge/калибровка-KEINKT-0E6B66.svg" alt="Калибровка: KEINKT"></a>
@@ -205,7 +202,7 @@ CrossPoint firmware executable (it includes wolfSSL), with the corresponding fir
 
 > [!TIP]
 > **Проект-побратим — [KEINKT](https://github.com/MikalaiKryvusha/KEINKT), Krinik E-Ink Tools.** Два проекта работают как
-> одно целое: KEINKT Calibrator по фото с телефона измеряет, как ваш экран на самом деле показывает серое, и даёт KCCP кривую
+> одно целое: KEINKT Calibrator по фото с телефона измеряет, как ваш экран показывает серое, и даёт KCCP кривую
 > поправки; KCCP рисует калибровочные карточки, читает кривую и показывает через неё картинки и заставки сна.
 > **[Открыть KEINKT Calibrator →](https://mikalaikryvusha.github.io/KEINKT/calibrator/)**
 
@@ -216,13 +213,12 @@ CrossPoint firmware executable (it includes wolfSSL), with the corresponding fir
 читает на CrossPoint.
 
 **Как всё началось.** С одной картинки на заставке сна: хотелось, чтобы она красиво смотрелась на читалке, и я взялся
-подогнать её цвета под то, как экран на самом деле передаёт тона. Из этой картинки выросла прошивка, улучшенная и развитая
-во многих аспектах, — и вклад в оригинальный CrossPoint.
+подогнать её цвета под то, как экран передаёт тона. Из этой картинки выросла прошивка KCCP. Часть улучшений вошла в оригинальный CrossPoint.
 
 <p align="center">
-  <img src="docs/calibration-off-on.jpg" width="100%" alt="Одни и те же две картинки на Xteink X4 Pro, сфотографированные с выключенной калибровкой (слева: светлые тона выцветают) и с включённой (справа: весь диапазон серого)">
+  <img src="docs/calibration-off-on.jpg" width="100%" alt="Две картинки на Xteink X4 Pro, сфотографированные с выключенной калибровкой (слева: светлые тона выцветают) и с включённой (справа: весь диапазон серого)">
 </p>
-<p align="center"><sub>Одни и те же картинки на читалке, калибровка выключена и включена. Фото настоящего экрана, одна общая нормализация.</sub></p>
+<p align="center"><sub>Сравнение картинок на читалке, калибровка выключена и включена. Фото настоящего экрана, одна общая нормализация.</sub></p>
 
 > **Для Xteink X4 Pro.** KCCP 1.1.4 поддерживает контроллеры экрана UC8179 и UC8279. В симуляторе на обоих проверены калибровка, шторка и выход из сна.
 > Другие платы CrossPoint собираются из того же кода, но я их не тестирую.
@@ -231,9 +227,9 @@ CrossPoint firmware executable (it includes wolfSSL), with the corresponding fir
 
 ✅ — сделано и проверено · 🛠 **ТОЛЬКО ДЛЯ ОТЛАДКИ:** перед фичей — инструмент отладки в отладочных сборках, не для релиза · 📝 **TO DO** — в планах.
 «debug → след.» — сделано и проверено в отладочной сборке, войдёт в следующий релиз.
-Версии 1.0.0–1.1.1 выпускались под прежним именем *krinik*. Последний стабильный релиз — **[KCCP 1.1.3](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.3)**.
+Версии 1.0.0–1.1.1 выпускались под прежним именем *krinik*. Последний стабильный релиз — **[KCCP 1.1.4](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.4)**.
 
-**[KCCP 1.1.4 RC1](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.4-rc1)** — первый кандидат в выпуск на базе CrossPoint 2.1.0rc. Поддерживает контроллеры экрана UC8179 и UC8279. При обновлении по Wi-Fi канал KCCP выбирает образ для установленной сборки, обычной или маминой. [Изменения и установка](docs/releases/kccp-1.1.4-rc1.md#русский)
+**[KCCP 1.1.4](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.4)** работает на базе CrossPoint 2.1.0rc. Поддерживает контроллеры экрана UC8179 и UC8279. При обновлении по Wi-Fi канал KCCP выбирает образ для установленной сборки, обычной или маминой. Во время простоя читалка готовит следующую заставку. В маминой сборке при первом переходе в сон появляется поздравление, затем читалка берёт BMP из папки `/sleep`. [Изменения и установка](docs/releases/kccp-1.1.4.md#русский)
 
 | Фича | Статус | KCCP |
 |---|---|---|
@@ -285,10 +281,10 @@ CrossPoint firmware executable (it includes wolfSSL), with the corresponding fir
 | Картинка и подпись к ней держатся на одной странице в книгах, где они размечены как рисунок; подпись по центру, без красной строки | ✅ | 1.1.3 |
 | Ссылка на сноску, цель которой охватывает всю сноску, открывает страницу сноски | ✅ | 1.1.3 |
 | Обратная ссылка в начале сноски возвращает в текст; «Назад» не проходит этот переход заново | ✅ | 1.1.3 |
-| Отдельные образы для обычной и маминой сборок, канал KCCP выбирает образ установленной сборки | ✅ | 1.1.4 RC1 |
-| В EPUB заголовок переносится с началом абзаца, который идёт сразу за ним, и выводится без красной строки | ✅ | 1.1.4 RC1 |
-| Кнопки «Настройки», «Передача файлов» и «Библиотека» в шторке | ✅ | 1.1.4 RC1 |
-| Полноэкранный просмотр BMP, JPEG и PNG с увеличением мелких подписей и контуров на чертежах | ✅ | 1.1.4 RC1 |
+| Отдельные образы для обычной и маминой сборок, канал KCCP выбирает образ установленной сборки | ✅ | 1.1.4 |
+| В EPUB заголовок переносится с началом абзаца, который идёт сразу за ним, и выводится без красной строки | ✅ | 1.1.4 |
+| Кнопки «Настройки», «Передача файлов» и «Библиотека» в шторке | ✅ | 1.1.4 |
+| Полноэкранный просмотр BMP, JPEG и PNG с увеличением мелких подписей и контуров на чертежах | ✅ | 1.1.4 |
 
 | В планах | Статус |
 |---|---|
@@ -302,7 +298,7 @@ CrossPoint firmware executable (it includes wolfSSL), with the corresponding fir
 | Русский перевод с короткими подписями — пулл-реквестом в CrossPoint | 📝&nbsp;**TO&nbsp;DO** |
 | Драйвер подсветки: ток и номиналы светодиодов | 📝&nbsp;**TO&nbsp;DO** |
 
-**Установка [RC1](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.4-rc1).** С версии 1.1.3 переходите через SD-карту. В 1.1.4-debug9 откройте «Настройки → Система → Канал обновлений», выберите KCCP и нажмите «Проверить обновление». В выпуске есть оба образа, исходники и контрольные суммы SHA-256.
+**Установка [1.1.4](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.4).** С версии 1.1.3 переходите через SD-карту. В RC1 или debug9 откройте «Настройки → Система → Канал обновлений», выберите KCCP и нажмите «Проверить обновление». В выпуске есть оба образа, исходники и контрольные суммы SHA-256.
 
 ### Вклад в CrossPoint
 
@@ -326,8 +322,7 @@ CrossPoint firmware executable (it includes wolfSSL), with the corresponding fir
 
 ### Что в этом репозитории
 
-Код прошивки — в форке [MikalaiKryvusha/crosspoint-reader](https://github.com/MikalaiKryvusha/crosspoint-reader)
-(SDK: [MikalaiKryvusha/freeink-sdk](https://github.com/MikalaiKryvusha/freeink-sdk)). Здесь — всё вокруг неё:
+Исходники прошивки и SDK приложены к [выпуску 1.1.4](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.4). В репозитории KCCP также есть
 
 - `restore.mjs`, `settings.json`, `fonts/`, `РУКОВОДСТВО.epub`, `КАЛИБРОВКА.epub` — настроить читалку точно как наша одной
   командой (инструкция: [`legacy/README.ru.md`](legacy/README.ru.md));
@@ -340,11 +335,11 @@ CrossPoint firmware executable (it includes wolfSSL), with the corresponding fir
 ### Благодарности
 
 **[Ури Таубер](https://github.com/Uri-Tauber)** и **[Джастину Митчеллу](https://github.com/itsthisjustin)**, мейнтейнерам
-CrossPoint Reader, — за то, что позволили внести вклад в их проект и принести пользу всему сообществу читателей, за ревью и
+CrossPoint Reader, за то, что позволили внести вклад в их проект и принести пользу всему сообществу читателей, за ревью и
 принятые пулл-реквесты. И всем, кто делает CrossPoint: без вашей прошивки нечего было бы улучшать. ❤️
 
 ### Лицензия
 
-MIT — см. [LICENSE](LICENSE), та же лицензия, что у оригинального кода CrossPoint. Исключения со своими условиями: шрифты в
+MIT — см. [LICENSE](LICENSE), под этой лицензией вышел и оригинальный код CrossPoint. Исключения со своими условиями: шрифты в
 `fonts/` — SIL Open Font License ([OFL.txt](fonts/OFL.txt)); образы прошивки в `firmware-builds/` — GPLv3, как любой
-исполняемый файл прошивки CrossPoint (в нём wolfSSL), исходники прошивки и SDK для RC1 приложены к [выпуску](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.4-rc1).
+исполняемый файл прошивки CrossPoint (в нём wolfSSL), исходники прошивки и SDK для 1.1.4 приложены к [выпуску](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.4).
