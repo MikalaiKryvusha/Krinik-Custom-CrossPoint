@@ -1,6 +1,7 @@
 # Bug 27 — X4 Pro frontlight goes out on Back from No updates
 
-**Status:** open, restart path reproduced · **Severity:** S2
+**Released in:** [KCCP 1.1.4](../docs/releases/kccp-1.1.4.md)
+**Status:** released, simulator verified, hardware unverified · **Severity:** S2
 **Build:** ordinary KCCP 1.1.4 RC1 · **Environment:** owner's X4 Pro with frontlight on, and ordinary RC1 Windows simulator
 **Evidence:** `[OWNER]` 2026-12-10 23:54 +03:00 · «когда из Обновлений нет перехожу назад - гаснет подсветка и обратно плавно загорается».
 

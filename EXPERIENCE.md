@@ -60,7 +60,7 @@
 >      overwrote-tracked, tool-crash, false-defect, wrong-directory, missing-dependency, own-process-killed,
 >      wrote-outside-project, suite-not-run, owner-as-tester, guessed-instead-of-measured, fixture-not-real-data,
      owner-word-misread, scratch-fixture-availability, native-codec-include-path,
-     metadata-pass-download-redirect-fail, image-rotation-asymmetry, edition-specific-update -->
+     metadata-pass-download-redirect-fail, image-rotation-asymmetry, edition-specific-update, release-source-bytes -->
 >
 > | Class slug | The failure it names |
 > |---|---|
@@ -83,6 +83,13 @@
 > Skill: `/experience` (capture a lesson · recall relevant lessons).
 
 ## Entries
+
+### EXP-0053 · 2026-12-19 · ✅ · #release #git #windows
+class: release-source-bytes
+mechanized: use `git -c core.autocrlf=false -c core.eol=lf archive` for SDK export. Verify extracted bytes against `git ls-tree -r` with `git hash-object --no-filters` for each file.
+**Context:** Windows exported the SDK with CRLF under its text=auto attributes. The first mismatch was .gitattributes.
+**Lesson:** Check the complete archive inventory and blob identities before signing off on the manifest. The two corrected [1.1.4 archives](testcases/reports/2026-12-19_114.md) matched every blob.
+**Repro:** Compare both exports at SDK commit e0447a9e5b84d6f0c64de1a6b6d7237a5ff22bd1 in the Windows checkout.
 
 ### EXP-0052 · 2026-12-10 · ✅ · #ota #release
 class: edition-specific-update
