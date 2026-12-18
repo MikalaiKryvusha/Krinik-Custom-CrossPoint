@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="64" viewBox="0 0 300 64">
+<rect x="1" y="1" width="298" height="62" rx="13" fill="#862358" stroke="#e679ad" stroke-width="2"/>
+<path d="M32 18v20m-9-9 9 9 9-9M20 40v5h24v-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="172" y="39" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold" fill="white">Mama edition</text>
+</svg>
