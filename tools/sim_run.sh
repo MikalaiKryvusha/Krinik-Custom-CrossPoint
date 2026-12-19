@@ -4,7 +4,7 @@
 # Shots are names (home, sleep1…) → qa_runs/<name>/shots/<shot>.bmp, then WebP. Template: qa_runs/sd_template.
 # Env: SD_TEMPLATE (card folder under qa_runs/), SIM_ENV (default simulator_x4_pro, on Windows simulator_x4_pro_win),
 # FW_DIR (default <workspace>/firmware), SIM_TIMEOUT (s), KEEP_BMP. Windows: run from Git Bash; the UCRT64 bin
-# folder (SDL2.dll) is put first in PATH when F:/ai_sandbox/msys64 exists (moved from D:/msys64 2026-11-13).
+# folder (SDL2.dll) is put first in PATH when F:/_devtools/msys64 exists (moved from D:/msys64 2026-11-13).
 set -e
 # Script guard (EXP-0009, EXP-0015). Every input-script item is <ms>:<action>, and its time counts from the last WAIT,
 # so inside one WAIT segment the times must not go down. The simulator silently misreads both slips (a bare `WAIT:…`

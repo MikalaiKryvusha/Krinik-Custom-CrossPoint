@@ -49,9 +49,9 @@ The firmware's own simulator paths may hold more POSIX — found only by compili
   `extra_configs`), so `pr/*` branches stay clean: `simulator_win` / `simulator_x4_pro_win`, simulator lib =
   `symlink://` to `simulator/`. `sdl2-config` is a shell script cmd cannot run → the SDL2 flags are spelled out
   (pkg-config's `-mwindows` left out so the log stays on stdout).
-- Build: `$env:PATH = "F:\ai_sandbox\msys64\ucrt64\bin;" + $env:PATH; .pio-venv\Scripts\pio.exe run -d firmware -e simulator_x4_pro_win`.
-- **Moved 2026-11-13 14:09 +03:00** (the owner's word 14:06: «D:\msys64\ давай переместим в F:\ai_sandbox\»): MSYS2 now lives in
-  **`F:\ai_sandbox\msys64`** — robocopy, 60 379 files / 2 293 125 441 bytes on both sides; the include/lib flags of
+- Build: `$env:PATH = "F:\_devtools\msys64\ucrt64\bin;" + $env:PATH; .pio-venv\Scripts\pio.exe run -d firmware -e simulator_x4_pro_win`.
+- **Moved 2026-11-13 14:09 +03:00** (the owner's word 14:06: «D:\msys64\ давай переместим в F:\_devtools\»): MSYS2 now lives in
+  **`F:\_devtools\msys64`** — robocopy, 60 379 files / 2 293 125 441 bytes on both sides; the include/lib flags of
   `firmware/platformio.local.ini`, `tools/sim_run.sh`, the Start-menu shortcuts and the HKCU uninstall entry point there.
   MSYS2 itself is relocatable (its `/etc/fstab` mounts are relative); the CMake cache of `firmware/build/test` had to be
   re-made (`cmake --fresh`), it stores the compiler's absolute path.
