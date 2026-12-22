@@ -137,7 +137,8 @@ Versions 1.0.0–1.1.1 were released under the old name *krinik*. The latest sta
 | [#4332](https://github.com/crosspoint-reader/crosspoint-reader/pull/4332) | Sleep Image Order: Random or In Order | 💡&nbsp;open |
 | [#4375](https://github.com/crosspoint-reader/crosspoint-reader/pull/4375) | Screen cleaning settings grouped | 💡&nbsp;open |
 | [#4376](https://github.com/crosspoint-reader/crosspoint-reader/pull/4376) | Optional delayed image redraws | 💡&nbsp;open |
-| [#4377](https://github.com/crosspoint-reader/crosspoint-reader/pull/4377) | Calibrate picture and book image tones | 💡&nbsp;open |
+| [#4377](https://github.com/crosspoint-reader/crosspoint-reader/pull/4377) | Calibrate picture and book image tones | closed |
+| [#4934](https://github.com/crosspoint-reader/crosspoint-reader/pull/4934) | Book pictures stay visible in Night Mode | 💡&nbsp;open |
 
 ### Our documents
 
@@ -311,7 +312,8 @@ CrossPoint firmware executable (it includes wolfSSL), with the corresponding fir
 | [#4332](https://github.com/crosspoint-reader/crosspoint-reader/pull/4332) | Порядок заставок сна: случайно или по порядку | 💡&nbsp;открыт |
 | [#4375](https://github.com/crosspoint-reader/crosspoint-reader/pull/4375) | Настройки очисток экрана в одном меню | 💡&nbsp;открыт |
 | [#4376](https://github.com/crosspoint-reader/crosspoint-reader/pull/4376) | Отложенная перерисовка картинок | 💡&nbsp;открыт |
-| [#4377](https://github.com/crosspoint-reader/crosspoint-reader/pull/4377) | Калибровка тонов картинок и иллюстраций в книгах | 💡&nbsp;открыт |
+| [#4377](https://github.com/crosspoint-reader/crosspoint-reader/pull/4377) | Калибровка тонов картинок и иллюстраций в книгах | закрыт |
+| [#4934](https://github.com/crosspoint-reader/crosspoint-reader/pull/4934) | Картинки в книгах видны в ночном режиме | 💡&nbsp;открыт |
 
 ### Наши документы
 

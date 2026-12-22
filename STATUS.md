@@ -6,6 +6,12 @@ work project. From now on it is a standalone project.
 
 ## Where to continue
 
+- **2026-12-23 00:49 +03:00 · Opened upstream [PR #4934](https://github.com/crosspoint-reader/crosspoint-reader/pull/4934)** «keep EPUB images visible in Night Mode» on the owner's order: `[OWNER]`
+  00:49 · chat: «всегда ты заводил» · «и сейчас ты заводи». [Run report](testcases/reports/2026-12-23_pr_night_images.md). **Next chat:**
+  1. `gh pr checks 4934 --repo crosspoint-reader/crosspoint-reader`, then read CodeRabbit and maintainer comments there and on #4377.
+  2. Fix findings in `.tmp/pr11/firmware` (branch `pr/night-mode-images`, d078739a). Replies go out on the owner's word.
+  3. Debt: the full `/fable-judge` pass was skipped: `[OWNER]` 2026-12-23 00:51 · chat: «закрывай чат». An independent code review did run.
+
 - **2026-12-19 00:30 - Release page updated.** Russian first, separate language pages, cover and direct downloads. Verified public rendering, all hashes and both OTA routes again. [PR 5](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/pull/5) tracks the documentation mirror pending review.
 - **2026-12-19 · Published [KCCP 1.1.4](https://github.com/MikalaiKryvusha/Krinik-Custom-CrossPoint/releases/tag/kccp-1.1.4) as Latest** at 00:24 Minsk, tag and main at 08b7fb0. Owner request fulfilled. [Qualification](testcases/reports/2026-12-19_114.md). Anonymous downloads matched all five SHA-256 values. The production parser selected the correct image and size for each edition from public Latest. Both redirects passed replay. README and release pages inspected. GitHub accepted a direct push with a PR-rule bypass warning. Preserve unrelated local changes.
 - Both cards received the idle-preparation builds before publication and were safely ejected. Installation and physical results remain unknown.
@@ -21,6 +27,10 @@ work project. From now on it is a standalone project.
 - **Subagent limit for KCCP.** Read the project-specific settings in AGENTS.md and HOUSE_RULES П9 before launching any agent. At most one at a time.
 
 - **KNOWLEDGE:** the running OTA client produced the persistent device trace; the native codec probe and simulator viewer resolve different levels of the PNGdec report; the translation generator exposes Russian fallback counts. The observations are in the three run reports below and the native codec build recipe is in [EXPERIENCE](EXPERIENCE.md).
+- **Stale MSYS2 path (found 2026-12-22 23:54 +03:00).** `tools/host_tests.sh:14` and `tools/sim_run.sh:24` still add
+  `/f/ai_sandbox/msys64` to PATH, and the CMake cache in `.tmp/cp210-rebase/firmware/build/test` calls ninja from that old folder. The
+  toolchain is in `F:\_devtools\msys64`. The upstream `default` build also fails on this PC before compiling:
+  `ModuleNotFoundError: SCons.Tool.FortranCommon`.
 - **Verification ledger and worktree notes.** The test hook still lists native simulator and direct host invocations that it could not associate with source edits. The checked controller, codec, OTA and localization runs have separate reports. The legacy scratch entries and pre-existing uncommitted KAIF-hook, backlog and review-record edits remain in their worktrees. Reconcile those against their original reports before publishing them.
 
 - **Battery indicator plan written.** `[OWNER]` 2026-12-10 22:58–22:59 +03:00 asked whether the gauge supplies voltage to the processor. X4 Pro reads voltage and charge percentage from the CW2017 over I²C. A device log contains 4,163 mV and 94% in the same sample. The plan in `85dc2db` and `99f5216` describes the implementation and future simulator checks for the three display formats. RC1 shows percentage. Release version remains open. [Idea and plan](ideas/16_battery_indicator_format.md) · [Reader sample](qa_runs/battery_log-2026-11-13-final.csv#L2) · [CW2017 specification](https://www.cellwise-semi.com/Public/assests/menu/20260416/69e07c54c971c.pdf)
@@ -97,9 +107,15 @@ clone, the owner's decision on the laptop bulk, retiring `~/Xteink`) wait there.
 ## Carry-over backlog — moved
 
 The 2026-11-08 laptop backlog moved verbatim to `PROJECT_HISTORY.md` → STATUS trim 7 (its device items shipped in 1.1.3).
-Live from it: upstream PRs #4328 #4332 #4375 #4376 #4377 open (five per author, never closed to free a slot); 04
-`pr/screen-clean-return` waits for a slot; 11–14 and two `lib/hal/` issue drafts wait for the owner's proofreading —
-`qa_runs/prs-2026-11-06/queue.json`, `qa_runs/prs-2026-11-07-batch2/`.
+Upstream PRs, 2026-12-23: #4328 #4332 #4375 #4376 #4934 open, so all five slots are taken. Never close one to free a slot.
+- [#4377](https://github.com/crosspoint-reader/crosspoint-reader/pull/4377) (calibration) was closed unmerged by maintainer Uri-Tauber on 2026-12-22 22:32 +03:00: manual calibration is "too
+  complicated", per-device or per-controller values would be acceptable. Two replies went out: KEINKT calibrates automatically, and the
+  reason is correct grays in images. `[OWNER]` 2026-12-22 23:53 +03:00 · chat: «это не сложно» · «причина есть и огромна».
+- Waiting, checked against `develop` 8be00a4d: 04 conflicts in five files and stacks on #4375 and #4376. 14 conflicts in two files. 12 and
+  13 merge cleanly. 11 became #4934. Texts of 12–14 and two `lib/hal/` issue drafts wait for the owner's proofreading:
+  `qa_runs/prs-2026-11-06/queue.json`, `qa_runs/prs-2026-11-07-batch2/`.
+- Upstream `AGENTS.md` ("Human ownership", since 2026-10-08, by Uri Tauber) says the human writes the PR description, an agent never opens
+  or closes a PR, and hardware testing comes first. The owner was told this before #4934 and had the agent open it.
 
 ## Code map — where the code lives
 

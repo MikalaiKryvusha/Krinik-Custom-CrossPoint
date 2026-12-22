@@ -28,10 +28,11 @@
     "next_selected": true,
     "pr_number": 4377,
     "pr_url": "https://github.com/crosspoint-reader/crosspoint-reader/pull/4377",
-    "state": "OPEN",
+    "state": "CLOSED",
     "published_body": "/Users/kryvusha/Xteink/qa_runs/calibration-photos-2026-11-07/pr4377-body-updated.md",
     "asset_commit": "5b48440",
-    "ci_const_fix": "f90b29b4"
+    "ci_const_fix": "f90b29b4",
+    "closed_at": "2026-12-22T19:32:17Z"
   },
   {
     "id": "03",
@@ -75,15 +76,19 @@
   {
     "id": "11",
     "repo": "/Users/kryvusha/Xteink/pr-fixes/night-epub-images",
-    "branch": "pr/night-epub-images",
-    "sha": "584c04e0e469e639ed0c4d0bc81c27d4304a7963",
-    "title": "fix(reader): dither EPUB images in Night Mode",
+    "branch": "pr/night-mode-images",
+    "sha": "d078739a",
+    "title": "fix: keep EPUB images visible in Night Mode",
     "body": "/Users/kryvusha/Xteink/qa_runs/prs-2026-11-07-batch2/bodies/11-night-epub-images.md",
     "requires_merged": [],
     "destination": "crosspoint-reader/crosspoint-reader",
     "base": "develop",
     "checks": "x4pro, default, simulator_x4_pro SUCCESS; host 898/898 (parallel flakes in ParserStopTest rerun PASS); judge 2026-11-08 reviewed",
-    "owner_text_review": "pending"
+    "owner_text_review": "sent on the owner's order 2026-12-23 00:49 +03:00",
+    "state": "OPEN",
+    "pr_number": 4934,
+    "pr_url": "https://github.com/crosspoint-reader/crosspoint-reader/pull/4934",
+    "published_body": "qa_runs/pr-4934-night-images/body.md"
   },
   {
     "id": "12",

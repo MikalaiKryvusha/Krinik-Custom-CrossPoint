@@ -60,7 +60,8 @@
 >      overwrote-tracked, tool-crash, false-defect, wrong-directory, missing-dependency, own-process-killed,
 >      wrote-outside-project, suite-not-run, owner-as-tester, guessed-instead-of-measured, fixture-not-real-data,
      owner-word-misread, scratch-fixture-availability, native-codec-include-path,
-     metadata-pass-download-redirect-fail, image-rotation-asymmetry, edition-specific-update, release-source-bytes -->
+     metadata-pass-download-redirect-fail, image-rotation-asymmetry, edition-specific-update, release-source-bytes,
+>      queued-change-gone-stale -->
 >
 > | Class slug | The failure it names |
 > |---|---|
@@ -83,6 +84,15 @@
 > Skill: `/experience` (capture a lesson · recall relevant lessons).
 
 ## Entries
+
+### EXP-0054 · 2026-12-23 · ✅ · #upstream #pr #simulator #night
+class: queued-change-gone-stale
+none-cheap: each queued PR touches another path, so the SDK reading stays a judgment step.
+**Context:** a PR branch prepared in November was to be sent in December, 182 commits later.
+**Did:** read the current SDK before sending. `grayscaleWhileInverted` had appeared, so the old condition would have removed working gray on some Picco panels. The upstream simulator draws gray at night on every board, which would have hidden the defect.
+**Lesson:** a clean merge does not prove that a queued fix is still right. Recheck the SDK revision pinned by `develop`, and make the simulator follow the SDK rule before taking before/after pictures.
+**Repro:** `git grep -n grayscaleWhileInverted <sdk commit> -- libs` in `freeink-sdk`; stand scripts in `qa_runs/pr-4934-night-images/`.
+**Trigger:** sending a PR from the queue → read the SDK and upstream changes in the touched path first.
 
 ### EXP-0053 · 2026-12-19 · ✅ · #release #git #windows
 class: release-source-bytes
