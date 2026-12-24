@@ -7,11 +7,12 @@
 set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 FW=${FW_DIR:-$ROOT/firmware}
+FW=$(cd "$FW" && pwd) || exit 2
 KNOWN=${KNOWN:-$ROOT/tools/host_tests_known_failures.txt}
 TMPD=$ROOT/.tmp
 mkdir -p "$TMPD"
 case "$(uname -s)" in MINGW*|MSYS*)
-  [ -d /f/ai_sandbox/msys64/ucrt64/bin ] && PATH=/f/ai_sandbox/msys64/ucrt64/bin:$PATH
+  . "$ROOT/tools/ucrt64.sh"
   TEMP=$(cygpath -w "$TMPD"); TMP=$TEMP; export TEMP TMP ;;
 *) TMPDIR=$TMPD; export TMPDIR ;; esac
 export PATH PYTHONUTF8=1
@@ -37,9 +38,17 @@ if [ -n "${TARGETS:-}" ]; then
   for t in $TARGETS; do
     exe=$(find "$FW/build/test" -type f \( -name "$t.exe" -o -name "$t" \) | head -1)
     [ -n "$exe" ] || { echo "host_tests: no program $t"; exit 2; }
-    (cd "$(dirname "$exe")" && "$exe" --gtest_brief=1 >"$TMPD/host_tests_$t.log" 2>&1)
-    echo "host_tests: $t: $(grep -a -E '^\[  PASSED  \]' "$TMPD/host_tests_$t.log") of $(grep -a -o -E '^\[==========\] [0-9]+ tests' "$TMPD/host_tests_$t.log" | grep -o -E '[0-9]+')"
-    sed -n 's/^\[  FAILED  \] \([^ ]*\) (.*$/\1/p' "$TMPD/host_tests_$t.log" >>"$FAILED_LIST"
+    # [TESTED: 2026-12-24 · testcases/reports/2026-12-24_windows_runners.md] A loader failure, crash or empty selection must not look like a passing test.
+    log=$TMPD/host_tests_$t.log
+    rc=0
+    (cd "$(dirname "$exe")" && "$exe" --gtest_brief=1) >"$log" 2>&1 || rc=$?
+    total=$(sed -n 's/^\[==========\] \([1-9][0-9]*\) tests* from .* ran\..*/\1/p' "$log")
+    if [ -z "$total" ] || [ "$rc" -gt 1 ] || { [ "$rc" -ne 0 ] && ! grep -aq '^\[  FAILED  \] [^ ]* (' "$log"; }; then
+      echo "host_tests: $t did not complete (exit $rc): $log" >&2
+      exit 2
+    fi
+    echo "host_tests: $t: $(grep -a -E '^\[  PASSED  \]' "$log") of $total"
+    sed -n 's/^\[  FAILED  \] \([^ ]*\) (.*$/\1/p' "$log" >>"$FAILED_LIST"
   done
   rm -rf "$TMPD/crosspoint_css_parser_test"
   NEW=$(sort -u "$FAILED_LIST" | grep -vxF -f "$KNOWN" || true)

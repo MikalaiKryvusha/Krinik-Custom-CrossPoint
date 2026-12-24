@@ -27,6 +27,14 @@
 
 ## Entries (newest first)
 
+## 2026-12-24 — Windows test path repaired (STATUS trim 11)
+
+- **Stale MSYS2 path (found 2026-12-22 23:54 +03:00).** `tools/host_tests.sh:14` and `tools/sim_run.sh:24` still add
+  `/f/ai_sandbox/msys64` to PATH, and the CMake cache in `.tmp/cp210-rebase/firmware/build/test` calls ninja from that old folder. The
+  toolchain is in `F:\_devtools\msys64`. The upstream `default` build also fails on this PC before compiling:
+  `ModuleNotFoundError: SCons.Tool.FortranCommon`.
+
+
 ## 2026-12-10 — RC1 release handover
 
 - **1.1.4 prepared locally, 2026-12-10 23:03 +03:00.** Both release images, firmware and SDK sources, and SHA-256 checksums are in [the local package](.tmp/cp210-rebase/release-1.1.4/). Firmware HEAD is still `c48027b5`, SDK `e0447a9e`. The [two-file patch](qa_runs/kccp-1.1.4-local-release/firmware-release.patch) restores the Mama frontlight and updates the source README. It reproduces the packaged firmware tree `f490f9ba`. Russian Display, About, Mama Home, reader routes and local OTA asset selection passed. [Release-pair run](testcases/reports/2026-12-10_114_local_release_pair.md) · [draft notes](docs/releases/kccp-1.1.4.md). The package is local and awaits a publication decision. The owner estimates a full `/resume` entry at about 98,000 tokens.

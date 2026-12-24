@@ -1,0 +1,2 @@
+# Git Bash sources these helpers as well as running scripts directly.
+tools/*.sh text eol=lf

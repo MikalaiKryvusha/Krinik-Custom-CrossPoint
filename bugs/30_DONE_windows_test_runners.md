@@ -1,7 +1,7 @@
 # Bug 30 — unsafe simulator run reset and stale Windows test paths
 
 **Created:** 2026-12-24 22:50 +03:00 · **Source:** project review, STATUS (December 22), EXP-0015/0037
-**Priority:** high · **Fixing:** this session
+**Priority:** high · **Status:** fixed
 
 ## Plan
 
@@ -15,9 +15,9 @@ a readable screenshot and log. Keep the existing WAIT timing guard and the known
 
 **Steps**
 
-- [ ] Reproduce the unsafe reset on a disposable copy. Check both executable toolchain paths.
-- [ ] Confine resets to owned runs and propagate launch failures. Share Windows PATH setup.
-- [ ] Review independently, then run the regression cases, a host target and the simulator.
+- [x] Reproduce the unsafe reset on a disposable copy. Check both executable toolchain paths.
+- [x] Confine resets to owned runs and propagate launch failures. Share Windows PATH setup.
+- [x] Review independently, then run the regression cases, a host target and the simulator.
 
 **Verification.** Use a disposable workspace under `.tmp` for negative paths in
 `tools/check_test_runners.sh`. Record the real Git Bash commands, checks and traces in
@@ -33,3 +33,9 @@ ownership, leave them intact and request a different name.
 swallowed nonzero simulator exits. Both runners still searched the former MSYS2 directory.
 The December 19 change updated only the simulator comment in executable scripts.
 Both local CMake caches still name the former Ninja and C++ paths.
+
+## ✅ STATUS: DONE (2026-12-24 23:00 +03:00)
+
+The guard refuses an unknown directory, a source below the destination or a missing
+name. Page setup now edits the single disposable copy. Both launchers use the same
+UCRT64 path. TARGETS rejects an empty selection. [Report](../testcases/reports/2026-12-24_windows_runners.md).

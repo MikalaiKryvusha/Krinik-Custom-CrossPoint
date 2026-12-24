@@ -84,6 +84,15 @@
 
 ## Entries
 
+### EXP-0055 · 2026-12-24 · ❌→✅ · #windows #simulator #build
+class: overwrote-tracked
+mechanized: tools/check_test_runners.sh exercises nested source cards and books in a temporary tree.
+**Context:** Windows runner maintenance after the MSYS2 move.
+**Tried / did:** Ran the pre-fix launcher with an empty name in an isolated copy.
+**Result:** The template vanished. Refreshing only marked outputs and preparing the book after copying preserved both inputs.
+**Lesson:** Validate every source against the output before reset. Recheck real executables after a toolchain move, including CMake cache paths.
+**Repro:** `sh tools/check_test_runners.sh` and `FW_DIR=firmware TARGETS=AbsoluteGrayscaleTest sh tools/host_tests.sh`. See [bug 30](bugs/30_DONE_windows_test_runners.md).
+
 ### EXP-0052 · 2026-12-10 · ✅ · #ota #release
 class: edition-specific-update
 mechanized: firmware `test/kccp_version/KccpVersionTest.cpp` checks the edition suffixes. The RC1 release harness `.tmp/cp210-rebase/rc1/asset_matrix.py` additionally exercises both missing-image feeds through the production parser.
